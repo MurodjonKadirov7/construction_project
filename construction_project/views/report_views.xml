@@ -13,9 +13,9 @@
                 <field name="is_payment" column_invisible="1"/>
                 <field name="doc_type" widget="badge"/>
                 <field name="document"/>
-                <button name="action_open_document" type="object" icon="fa-external-link" title="Open the Document"
+                <button name="action_open_document" type="object" icon="open_in_new" title="Open the Document"
                         invisible="doc_type == 'payment'"/>
-                <button name="action_open_document" type="object" icon="fa-external-link" title="Open the Document"
+                <button name="action_open_document" type="object" icon="open_in_new" title="Open the Document"
                         invisible="doc_type != 'payment'"
                         groups="account.group_account_invoice,account.group_account_readonly"/>
                 <field name="description" optional="show"/>
@@ -132,9 +132,9 @@
                 <field name="planned" sum="Total"/>
                 <field name="actual" sum="Total"/>
                 <field name="remaining" sum="Total" decoration-danger="remaining &lt; 0"/>
-                <button name="action_open_direct_costs" type="object" icon="fa-wrench"
+                <button name="action_open_direct_costs" type="object" icon="build"
                         title="Services and equipment in the actual cost"/>
-                <button name="action_open_package_costs" type="object" icon="fa-building-o"
+                <button name="action_open_package_costs" type="object" icon="factory"
                         title="Work packages in the actual cost"/>
             </list>
         </field>
@@ -198,13 +198,13 @@
                 <field name="package_id" column_invisible="1"/>
                 <field name="unassigned" column_invisible="1"/>
                 <field name="package_name" decoration-warning="unassigned" decoration-bf="unassigned"/>
-                <button name="action_open_package" type="object" icon="fa-building-o" title="Open the Package"
+                <button name="action_open_package" type="object" icon="factory" title="Open the Package"
                         invisible="not package_id"/>
                 <field name="partner_id"/>
                 <field name="product_id"/>
                 <field name="product_type" optional="hide"/>
                 <field name="purchase_id" optional="show"/>
-                <button name="action_open_purchase" type="object" icon="fa-external-link" title="Open the Purchase"/>
+                <button name="action_open_purchase" type="object" icon="open_in_new" title="Open the Purchase"/>
                 <field name="category_id" optional="hide"/>
                 <field name="share" optional="hide"/>
                 <field name="qty_ordered" optional="show"/>
@@ -284,9 +284,9 @@
                 <field name="location_id"/>
                 <field name="product_id"/>
                 <field name="quantity" sum="Total"/>
-                <field name="product_uom_id" groups="uom.group_uom"/>
+                <field name="uom_id" groups="uom.group_uom"/>
                 <field name="in_date" string="Arrived On"/>
-                <button name="action_construction_history" type="object" icon="fa-history" title="Move History"/>
+                <button name="action_construction_history" type="object" icon="history" title="Move History"/>
             </list>
         </field>
     </record>

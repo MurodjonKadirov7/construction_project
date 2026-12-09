@@ -130,12 +130,12 @@ class ConstructionReceiveWizard(models.TransientModel):
             for move in moves:
                 if float_is_zero(remaining, precision_digits=QTY_DIGITS):
                     break
-                demand = move.product_uom._compute_quantity(
-                    move.product_uom_qty, po_line.product_uom_id
+                demand = move.uom_id._compute_quantity(
+                    move.product_uom_qty, po_line.uom_id
                 )
                 take = min(remaining, demand)
-                to_receive[move] += po_line.product_uom_id._compute_quantity(
-                    take, move.product_uom
+                to_receive[move] += po_line.uom_id._compute_quantity(
+                    take, move.uom_id
                 )
                 remaining -= take
             if not float_is_zero(remaining, precision_digits=QTY_DIGITS):
@@ -190,7 +190,7 @@ class ConstructionReceiveWizardLine(models.TransientModel):
     package_id = fields.Many2one(
         related="po_line_id.construction_package_id", string="Work Package"
     )
-    uom_id = fields.Many2one(related="po_line_id.product_uom_id", string="Unit")
+    uom_id = fields.Many2one(related="po_line_id.uom_id", string="Unit")
     qty_ordered = fields.Float(related="po_line_id.product_qty", string="Ordered")
     qty_received = fields.Float(related="po_line_id.qty_received", string="Received")
     qty_remaining = fields.Float(

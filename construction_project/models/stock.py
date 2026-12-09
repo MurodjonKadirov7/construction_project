@@ -69,12 +69,12 @@ class StockMove(models.Model):
                     % {
                         "product": move.product_id.display_name,
                         "qty": move.quantity,
-                        "uom": move.product_uom.name,
+                        "uom": move.uom_id.name,
                     }
                 )
                 continue
             vals = production._get_move_raw_values(
-                move.product_id, move.quantity, move.product_uom
+                move.product_id, move.quantity, move.uom_id
             )
             vals["location_id"] = move.location_dest_id.id
             production.write({"move_raw_ids": [Command.create(vals)]})
@@ -87,7 +87,7 @@ class StockMove(models.Model):
                 % {
                     "product": move.product_id.display_name,
                     "qty": move.quantity,
-                    "uom": move.product_uom.name,
+                    "uom": move.uom_id.name,
                     "ref": move.reference or move.origin or "",
                 }
             )

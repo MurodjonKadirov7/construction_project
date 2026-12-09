@@ -1,7 +1,7 @@
 # Copyright todoo.uz. License LGPL-3.
 {
     "name": "Construction Project Costing | Project Budget, Job Costing and Vendor Ledger",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting/Accounting",
     "summary": "Construction project costing: one project for purchases, inventory and manufacturing; "
     "project budget vs actual by cost category, job costing of work packages (materials + "
@@ -40,7 +40,7 @@ project cannot be closed while materials are left in its location.
     "depends": ["account", "mail", "product", "purchase_stock", "mrp_account"],
     "data": [
         "security/construction_project_security.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/construction_project_data.xml",
         "views/cost_category_views.xml",
         "views/construction_project_views.xml",

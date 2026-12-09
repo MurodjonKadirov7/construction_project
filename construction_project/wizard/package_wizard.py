@@ -69,7 +69,7 @@ class ConstructionPackageWizard(models.TransientModel):
             {
                 "product_id": product.id,
                 "product_qty": 1.0,
-                "product_uom_id": product.uom_id.id,
+                "uom_id": product.uom_id.id,
                 "picking_type_id": picking_type.id,
                 "location_src_id": project.sudo().material_location_id.id,
                 "location_dest_id": project.sudo().package_location_id.id,

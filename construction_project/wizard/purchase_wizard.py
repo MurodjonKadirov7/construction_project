@@ -59,7 +59,7 @@ class ConstructionPurchaseWizard(models.TransientModel):
                             "product_id": line.product_id.id,
                             "name": line.name,
                             "product_qty": line.quantity,
-                            "product_uom_id": line.uom_id.id,
+                            "uom_id": line.uom_id.id,
                             "price_unit": line.price_unit,
                             "date_planned": self.date_planned,
                             "construction_package_id": line.package_id.id,
@@ -115,7 +115,7 @@ class ConstructionPurchaseWizardLine(models.TransientModel):
     is_storable = fields.Boolean(related="product_id.is_storable")
     name = fields.Char(
         "Description",
-        compute="_compute_from_product",
+        compute="_compute_name",
         store=True,
         readonly=False,
         required=True,
@@ -125,7 +125,7 @@ class ConstructionPurchaseWizardLine(models.TransientModel):
     uom_id = fields.Many2one(
         "uom.uom",
         "Unit",
-        compute="_compute_from_product",
+        compute="_compute_uom_id",
         store=True,
         readonly=False,
         precompute=True,
@@ -148,7 +148,7 @@ class ConstructionPurchaseWizardLine(models.TransientModel):
     category_id = fields.Many2one(
         "construction.cost.category",
         "Cost Category",
-        compute="_compute_from_product",
+        compute="_compute_category_id",
         store=True,
         readonly=False,
         precompute=True,
@@ -157,12 +157,24 @@ class ConstructionPurchaseWizardLine(models.TransientModel):
     )
     amount = fields.Monetary("Amount", compute="_compute_amount")
 
+    # Alohida compute'lar: 20'da create'da umumiy compute maydonlaridan biri berilsa, qolganlari False
+    # bo'ladi (orm/models.py _add_precomputed_values) - kategoriya berilganda tavsif bo'sh qolardi
     @api.depends("product_id")
-    def _compute_from_product(self):
+    def _compute_name(self):
         for line in self:
             product = line.product_id
             line.name = product.display_name if product else line.name
+
+    @api.depends("product_id")
+    def _compute_uom_id(self):
+        for line in self:
+            product = line.product_id
             line.uom_id = product.uom_id if product else line.uom_id
+
+    @api.depends("product_id")
+    def _compute_category_id(self):
+        for line in self:
+            product = line.product_id
             category = (
                 product.product_tmpl_id.with_company(
                     line.wizard_id.company_id

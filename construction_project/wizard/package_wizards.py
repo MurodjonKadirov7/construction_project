@@ -189,7 +189,9 @@ class ConstructionPackageFinishWizard(models.TransientModel):
         for line in self.line_ids:
             line.move_id.quantity = line.consumed
             line.move_id.picked = True
-        res = production.button_mark_done()
+        # Haqiqiy sarf shu oynada kiritildi: 20'da BoM'siz MO ham sarfni rejaga solishtiradi va ogohlantirish
+        # oynasini qaytaradi (mrp/models/mrp_production.py:1923-1948), shuning uchun skip_consumption (:1893)
+        res = production.with_context(skip_consumption=True).button_mark_done()
         if production.state != "done":
             return res
         return {
@@ -214,7 +216,7 @@ class ConstructionPackageFinishWizardLine(models.TransientModel):
     )
     move_id = fields.Many2one("stock.move", "Component", required=True, readonly=True)
     product_id = fields.Many2one(related="move_id.product_id", string="Material")
-    uom_id = fields.Many2one(related="move_id.product_uom", string="Unit")
+    uom_id = fields.Many2one(related="move_id.uom_id", string="Unit")
     planned = fields.Float(related="move_id.product_uom_qty", string="Planned")
     available = fields.Float("In the Location", digits="Product Unit", readonly=True)
     consumed = fields.Float("Actually Consumed", digits="Product Unit")

@@ -168,7 +168,8 @@ class MrpProduction(models.Model):
                 lambda m: m.state != "cancel"
             )
             done_moves = raw_moves.filtered(lambda m: m.state == "done")
-            used = sum(done_moves.mapped("value"))
+            # xom ashyo sarfi chiqim harakati: 20'da qiymati manfiy (stock_account/models/stock_move.py:423-432)
+            used = -sum(done_moves.mapped("value"))
             pending = sum(
                 # mahsulot birligidagi miqdor x qism kompaniyasidagi tannarx
                 m.product_qty

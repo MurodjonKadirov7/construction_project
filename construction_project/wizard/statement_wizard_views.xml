@@ -16,7 +16,7 @@
                     </group>
                 </group>
                 <footer>
-                    <button name="action_print" string="Print" type="object" class="btn-primary" icon="fa-print"/>
+                    <button name="action_print" string="Print" type="object" class="btn-primary" icon="print"/>
                     <button name="action_open" string="Show on Screen" type="object" class="btn-secondary"/>
                     <button string="Discard" class="btn-secondary" special="cancel"/>
                 </footer>

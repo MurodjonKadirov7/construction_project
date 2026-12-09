@@ -5,7 +5,6 @@
         <field name="model">construction.statement.wizard</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">construction_project.report_construction_statement</field>
-        <field name="report_file">construction_project.report_construction_statement</field>
         <field name="print_report_name">'Reconciliation Statement - %s' % object.project_id.name</field>
         <field name="binding_type">report</field>
     </record>
@@ -26,7 +25,7 @@
                         </div>
                         <t t-foreach="wiz._rows_by_partner()" t-as="group">
                             <t t-set="partner" t-value="group[0]"/>
-                            <h5 class="mt-4"><span t-esc="partner.display_name"/></h5>
+                            <h5 class="mt-4"><span t-out="partner.display_name"/></h5>
                             <table class="table table-sm table-bordered">
                                 <thead>
                                     <tr>
@@ -41,7 +40,7 @@
                                     <tr t-if="wiz.date_from">
                                         <td colspan="3"><i>Opening balance</i></td>
                                         <td colspan="2" class="text-end">
-                                            <span t-esc="group[1]"
+                                            <span t-out="group[1]"
                                                   t-options="{'widget': 'monetary', 'display_currency': currency}"/>
                                         </td>
                                     </tr>
@@ -62,15 +61,15 @@
                                 <tfoot>
                                     <tr class="fw-bold">
                                         <td colspan="3">Turnover</td>
-                                        <td class="text-end"><span t-esc="group[3]"
+                                        <td class="text-end"><span t-out="group[3]"
                                             t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
-                                        <td class="text-end"><span t-esc="group[4]"
+                                        <td class="text-end"><span t-out="group[4]"
                                             t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
                                     </tr>
                                     <tr class="fw-bold">
                                         <td colspan="3">Closing balance</td>
                                         <td colspan="2" class="text-end">
-                                            <span t-esc="abs(group[5])"
+                                            <span t-out="abs(group[5])"
                                                   t-options="{'widget': 'monetary', 'display_currency': currency}"/>
                                             <t t-if="group[5] &gt; 0"> - we owe</t>
                                             <t t-elif="group[5] &lt; 0"> - advance with the vendor</t>

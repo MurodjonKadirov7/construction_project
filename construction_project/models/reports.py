@@ -120,7 +120,7 @@ class ConstructionVendorLedger(models.Model):
         "stock.move": [
             "state",
             "quantity",
-            "product_uom",
+            "uom_id",
             "date",
             "purchase_line_id",
             "location_dest_id",
@@ -129,7 +129,7 @@ class ConstructionVendorLedger(models.Model):
         "purchase.order.line": [
             "construction_contract_total",
             "product_qty",
-            "product_uom_id",
+            "uom_id",
             "qty_received",
             "construction_received_total",
             "name",
@@ -196,7 +196,7 @@ class ConstructionVendorLedger(models.Model):
                            ap.memo AS description, ap.construction_purchase_id AS purchase_id,
                            -ap.amount_company_currency_signed AS paid, 0.0 AS received
                       FROM account_payment ap
-                     WHERE ap.construction_project_id IS NOT NULL AND ap.state IN ('in_process', 'paid')
+                     WHERE ap.construction_project_id IS NOT NULL AND ap.state IN ('paid', 'reconciled')
                     UNION ALL
                     SELECT sm.id * 10 + 2, po.construction_project_id, po.partner_id, po.company_id, sm.date::date,
                            CASE WHEN dl.usage = 'supplier' THEN 'return' ELSE 'receipt' END,
@@ -208,8 +208,8 @@ class ConstructionVendorLedger(models.Model):
                       JOIN purchase_order_line pol ON pol.id = sm.purchase_line_id
                       JOIN purchase_order po ON po.id = pol.order_id
                       JOIN stock_location dl ON dl.id = sm.location_dest_id
-                      JOIN uom_uom mu ON mu.id = sm.product_uom
-                      JOIN uom_uom lu ON lu.id = pol.product_uom_id
+                      JOIN uom_uom mu ON mu.id = sm.uom_id
+                      JOIN uom_uom lu ON lu.id = pol.uom_id
                  LEFT JOIN stock_picking sp ON sp.id = sm.picking_id
                      WHERE sm.state = 'done' AND po.construction_project_id IS NOT NULL
                     UNION ALL
@@ -431,11 +431,11 @@ class ConstructionServiceReport(models.Model):
 
     def action_open_purchase(self):
         self.ensure_one()
-        return self.purchase_id.get_formview_action()
+        return self.purchase_id.get_record_default_action()
 
     def action_open_package(self):
         self.ensure_one()
-        return self.package_id.get_formview_action()
+        return self.package_id.get_record_default_action()
 
     def _query(self):
         return """

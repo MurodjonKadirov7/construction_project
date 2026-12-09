@@ -27,40 +27,5 @@
         <field name="comment">Manages cost categories and their accounts, cancels, closes and reopens projects.</field>
     </record>
 
-    <!-- Ko'p kompaniyali rejim -->
-    <record id="construction_project_rule_company" model="ir.rule">
-        <field name="name">Construction project: multi-company</field>
-        <field name="model_id" ref="model_construction_project"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
-    <record id="construction_cost_category_rule_company" model="ir.rule">
-        <field name="name">Construction cost category: multi-company</field>
-        <field name="model_id" ref="model_construction_cost_category"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
-    <record id="construction_budget_line_rule_company" model="ir.rule">
-        <field name="name">Construction budget line: multi-company</field>
-        <field name="model_id" ref="model_construction_budget_line"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
-    <record id="construction_vendor_ledger_rule_company" model="ir.rule">
-        <field name="name">Construction vendor ledger: multi-company</field>
-        <field name="model_id" ref="model_construction_vendor_ledger"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
-    <record id="construction_budget_report_rule_company" model="ir.rule">
-        <field name="name">Construction budget vs actual: multi-company</field>
-        <field name="model_id" ref="model_construction_budget_report"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
-    <record id="construction_service_share_rule_company" model="ir.rule">
-        <field name="name">Construction service share: multi-company</field>
-        <field name="model_id" ref="model_construction_service_share"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
-    <record id="construction_service_report_rule_company" model="ir.rule">
-        <field name="name">Construction service status: multi-company</field>
-        <field name="model_id" ref="model_construction_service_report"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
+    <!-- Ko'p kompaniyali cheklovlar security/ir.access.csv da (20'da ir.rule yo'q) -->
 </odoo>

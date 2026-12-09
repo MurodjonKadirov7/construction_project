@@ -86,6 +86,15 @@ class ConstructionCommon(AccountTestInvoicingCommon):
         res = production.button_mark_done()
         self.assertIs(res, True, "The package must be finished (no extra dialog may open)")
 
+    def _scrap(self, product, qty):
+        """Write off material left in the project location. Odoo 20 has no stock.scrap model: a scrap is a
+        stock.move with is_scrap (stock/models/stock_move.py:139, :2964; stock/tests/test_move.py:4477-4482)."""
+        location = self.project.sudo().material_location_id
+        return self.env['stock.move'].create({
+            'is_scrap': True, 'product_id': product.id, 'quantity': qty,
+            'location_id': location.id, 'location_dest_id': self.env.company.scrap_location_id.id,
+        })._action_scrap()
+
     def _project(self):
         self.env.invalidate_all()
         return self.project

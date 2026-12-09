@@ -13,7 +13,7 @@
                     <button name="action_new_package" string="New Work Package" type="object" class="btn-primary"
                             invisible="state not in ('draft', 'progress')"/>
                     <button name="action_print_statement" string="Reconciliation Statement" type="object"
-                            icon="fa-print"/>
+                            icon="print"/>
                     <button name="action_start" string="Start" type="object"
                             invisible="state != 'draft'"/>
                     <button name="action_open_close_wizard" string="Close Project" type="object"
@@ -30,25 +30,25 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_purchases" type="object" class="oe_stat_button"
-                                icon="fa-shopping-cart">
+                                icon="shopping_cart">
                             <field name="purchase_count" widget="statinfo" string="Purchases"/>
                         </button>
                         <button name="action_open_productions" type="object" class="oe_stat_button"
-                                icon="fa-building">
+                                icon="factory">
                             <field name="production_count" widget="statinfo" string="Work Packages"/>
                         </button>
-                        <button name="action_open_payments" type="object" class="oe_stat_button" icon="fa-money">
+                        <button name="action_open_payments" type="object" class="oe_stat_button" icon="payments">
                             <field name="payment_count" widget="statinfo" string="Payments"/>
                         </button>
-                        <button name="action_open_materials" type="object" class="oe_stat_button" icon="fa-cubes">
+                        <button name="action_open_materials" type="object" class="oe_stat_button" icon="inventory_2">
                             <div class="o_stat_info"><span class="o_stat_text">Materials</span></div>
                         </button>
                         <button name="action_open_ledger" type="object" class="oe_stat_button"
-                                icon="fa-balance-scale">
+                                icon="balance">
                             <div class="o_stat_info"><span class="o_stat_text">Vendor Ledger</span></div>
                         </button>
                         <button name="action_open_budget_report" type="object" class="oe_stat_button"
-                                icon="fa-bar-chart">
+                                icon="bar_chart">
                             <div class="o_stat_info"><span class="o_stat_text">Budget vs Actual</span></div>
                         </button>
                     </div>
@@ -83,7 +83,7 @@
                             <label for="actual_total"/>
                             <div class="d-flex align-items-center">
                                 <field name="actual_total" class="fw-bold" nolabel="1"/>
-                                <button name="action_open_budget_report" type="object" icon="fa-external-link"
+                                <button name="action_open_budget_report" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Budget vs Actual"/>
                             </div>
                             <field name="budget_left" decoration-danger="budget_left &lt; 0"/>
@@ -94,19 +94,19 @@
                             <label for="package_done_cost"/>
                             <div class="d-flex align-items-center">
                                 <field name="package_done_cost" nolabel="1"/>
-                                <button name="action_open_packages_done" type="object" icon="fa-external-link"
+                                <button name="action_open_packages_done" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Finished Packages"/>
                             </div>
                             <label for="package_wip_cost"/>
                             <div class="d-flex align-items-center">
                                 <field name="package_wip_cost" nolabel="1"/>
-                                <button name="action_open_packages_wip" type="object" icon="fa-external-link"
+                                <button name="action_open_packages_wip" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Packages in Progress"/>
                             </div>
                             <label for="direct_cost"/>
                             <div class="d-flex align-items-center">
                                 <field name="direct_cost" nolabel="1"/>
-                                <button name="action_open_direct_costs" type="object" icon="fa-external-link"
+                                <button name="action_open_direct_costs" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Direct Costs"/>
                             </div>
                         </group>
@@ -116,31 +116,31 @@
                             <label for="ordered_total"/>
                             <div class="d-flex align-items-center">
                                 <field name="ordered_total" nolabel="1"/>
-                                <button name="action_open_ordered" type="object" icon="fa-external-link"
+                                <button name="action_open_ordered" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Confirmed Purchases"/>
                             </div>
                             <label for="received_total"/>
                             <div class="d-flex align-items-center">
                                 <field name="received_total" nolabel="1"/>
-                                <button name="action_open_received" type="object" icon="fa-external-link"
+                                <button name="action_open_received" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Received"/>
                             </div>
                             <label for="paid_total"/>
                             <div class="d-flex align-items-center">
                                 <field name="paid_total" nolabel="1"/>
-                                <button name="action_open_payments" type="object" icon="fa-external-link"
+                                <button name="action_open_payments" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Payments"/>
                             </div>
                             <label for="debt_total"/>
                             <div class="d-flex align-items-center">
                                 <field name="debt_total" decoration-danger="debt_total &gt; 0" nolabel="1"/>
-                                <button name="action_open_ledger" type="object" icon="fa-external-link"
+                                <button name="action_open_ledger" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Vendor Ledger"/>
                             </div>
                             <label for="advance_total"/>
                             <div class="d-flex align-items-center">
                                 <field name="advance_total" decoration-warning="advance_total &gt; 0" nolabel="1"/>
-                                <button name="action_open_ledger" type="object" icon="fa-external-link"
+                                <button name="action_open_ledger" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Vendor Ledger"/>
                             </div>
                         </group>
@@ -148,20 +148,20 @@
                             <label for="material_received"/>
                             <div class="d-flex align-items-center">
                                 <field name="material_received" nolabel="1"/>
-                                <button name="action_open_material_moves" type="object" icon="fa-external-link"
+                                <button name="action_open_material_moves" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Materials Received"/>
                             </div>
                             <label for="material_used"/>
                             <div class="d-flex align-items-center">
                                 <field name="material_used" nolabel="1"/>
-                                <button name="action_open_material_used" type="object" icon="fa-external-link"
+                                <button name="action_open_material_used" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Materials Consumed"/>
                             </div>
                             <label for="material_on_hand"/>
                             <div class="d-flex align-items-center">
                                 <field name="material_on_hand" decoration-warning="material_on_hand &gt; 0"
                                        nolabel="1"/>
-                                <button name="action_open_materials" type="object" icon="fa-external-link"
+                                <button name="action_open_materials" type="object" icon="open_in_new"
                                         class="btn-link p-0 ms-2" title="Materials in the Location"/>
                             </div>
                             <div colspan="2" class="text-muted small">
@@ -175,7 +175,7 @@
                             <field name="purchase_ids" readonly="1">
                                 <list decoration-muted="state == 'cancel'" decoration-info="state in ('draft', 'sent')">
                                     <field name="name"/>
-                                    <button name="get_formview_action" type="object" icon="fa-external-link"
+                                    <button name="get_record_default_action" type="object" icon="open_in_new"
                                             title="Open the Purchase"/>
                                     <field name="partner_id"/>
                                     <field name="partner_ref" optional="hide"/>
@@ -187,10 +187,10 @@
                                     <field name="construction_received_percent" widget="progressbar" string="Received"/>
                                     <field name="state" widget="badge" decoration-success="state in ('purchase', 'done')"
                                            decoration-info="state in ('draft', 'sent')"/>
-                                    <button name="button_confirm" type="object" string="Confirm" icon="fa-check"
+                                    <button name="button_confirm" type="object" string="Confirm" icon="check"
                                             invisible="state not in ('draft', 'sent')"/>
                                     <button name="action_construction_receive" type="object" string="Receive"
-                                            icon="fa-truck"
+                                            icon="local_shipping"
                                             invisible="state != 'purchase' or construction_received_percent &gt;= 99.99"/>
                                 </list>
                             </field>
@@ -199,7 +199,7 @@
                             <field name="production_ids" readonly="1">
                                 <list decoration-muted="state == 'cancel'" decoration-success="state == 'done'">
                                     <field name="name"/>
-                                    <button name="get_formview_action" type="object" icon="fa-external-link"
+                                    <button name="get_record_default_action" type="object" icon="open_in_new"
                                             title="Open the Package"/>
                                     <field name="product_id" string="Work Package"/>
                                     <field name="construction_category_id" optional="hide"/>
@@ -215,11 +215,11 @@
                                            decoration-info="state in ('draft', 'confirmed')"
                                            decoration-warning="state in ('progress', 'to_close')"/>
                                     <button name="action_construction_add_service" type="object" string="Add Service"
-                                            icon="fa-wrench" invisible="state in ('done', 'cancel')"/>
+                                            icon="build" invisible="state in ('done', 'cancel')"/>
                                     <button name="action_construction_add_material" type="object" string="Add Material"
-                                            icon="fa-plus" invisible="state in ('done', 'cancel')"/>
+                                            icon="add" invisible="state in ('done', 'cancel')"/>
                                     <button name="action_construction_finish" type="object" string="Finish"
-                                            icon="fa-flag-checkered" invisible="state in ('done', 'cancel')"/>
+                                            icon="flag" invisible="state in ('done', 'cancel')"/>
                                 </list>
                             </field>
                         </page>
@@ -229,12 +229,12 @@
                                     <field name="package_id" column_invisible="1"/>
                                     <field name="unassigned" column_invisible="1"/>
                                     <field name="package_name" decoration-warning="unassigned" decoration-bf="unassigned"/>
-                                    <button name="action_open_package" type="object" icon="fa-building-o"
+                                    <button name="action_open_package" type="object" icon="factory"
                                             title="Open the Package" invisible="not package_id"/>
                                     <field name="partner_id"/>
                                     <field name="product_id"/>
                                     <field name="purchase_id" optional="show"/>
-                                    <button name="action_open_purchase" type="object" icon="fa-external-link"
+                                    <button name="action_open_purchase" type="object" icon="open_in_new"
                                             title="Open the Purchase"/>
                                     <field name="share" optional="hide"/>
                                     <field name="qty_ordered" optional="show"/>
@@ -251,7 +251,7 @@
                                 A service does not go to stock, so what is “left” of it is the work still to do:
                                 contract - done. Work done is entered with “Receive” on the project.
                                 A service that belongs to several packages is split by percentage with the
-                                <i class="fa fa-pie-chart"/> button on the purchase line. We owe = work done (taxes
+                                <i class="oi" data-icon="pie_chart"/> button on the purchase line. We owe = work done (taxes
                                 included) - paid.
                             </div>
                         </page>
@@ -261,7 +261,7 @@
                                     <field name="date"/>
                                     <field name="doc_type" widget="badge"/>
                                     <field name="document"/>
-                                    <button name="action_open_document" type="object" icon="fa-external-link"
+                                    <button name="action_open_document" type="object" icon="open_in_new"
                                             title="Open the Document"
                                             groups="account.group_account_invoice,account.group_account_readonly"/>
                                     <field name="partner_id"/>
@@ -284,9 +284,9 @@
                                     <field name="product_id"/>
                                     <field name="quantity" sum="Total"/>
                                     <field name="reserved_quantity" string="Reserved for Packages" optional="show"/>
-                                    <field name="product_uom_id"/>
+                                    <field name="uom_id"/>
                                     <field name="in_date" string="Arrived On"/>
-                                    <button name="action_construction_history" type="object" icon="fa-history"
+                                    <button name="action_construction_history" type="object" icon="history"
                                             title="Move History"/>
                                 </list>
                             </field>
@@ -306,9 +306,9 @@
                                     <field name="actual" sum="Total"/>
                                     <field name="remaining" sum="Total" decoration-danger="remaining &lt; 0"/>
                                     <field name="percent" widget="progressbar"/>
-                                    <button name="action_open_direct_costs" type="object" icon="fa-wrench"
+                                    <button name="action_open_direct_costs" type="object" icon="build"
                                             title="Services and equipment in the actual cost" invisible="not id"/>
-                                    <button name="action_open_package_costs" type="object" icon="fa-building-o"
+                                    <button name="action_open_package_costs" type="object" icon="factory"
                                             title="Work packages in the actual cost" invisible="not id"/>
                                 </list>
                             </field>

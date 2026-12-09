@@ -267,7 +267,8 @@ class ConstructionProject(models.Model):
                 ]
             ).mapped("value")
         )
-        returned = sum(
+        # 20'da chiqim harakatlarining qiymati manfiy (stock_account/models/stock_move.py:423-432)
+        returned = -sum(
             Move.search(
                 storable
                 + [
@@ -276,7 +277,7 @@ class ConstructionProject(models.Model):
                 ]
             ).mapped("value")
         )
-        used = sum(
+        used = -sum(
             Move.search(
                 storable
                 + [

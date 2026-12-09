@@ -205,7 +205,7 @@ class TestConstructionUI(ConstructionCommon):
         self.assertEqual(project.payment_count, 2)
 
         # Loyiha kartasini rahbar ochadi (barcha tablar, hisoblangan maydonlar)
-        self._run_action(pm, project.get_formview_action(), 'Project form')
+        self._run_action(pm, project.get_record_default_action(), 'Project form')
         # Kartadagi har bir tugma va raqam
         for method in ['action_open_purchases', 'action_open_productions', 'action_open_payments',
                        'action_open_materials', 'action_open_ledger', 'action_open_budget_report',
@@ -218,9 +218,9 @@ class TestConstructionUI(ConstructionCommon):
 
         # Tablardagi “ochish” tugmalari
         for po in project.purchase_ids:
-            self._run_action(pm, po.with_user(pm).get_formview_action(), 'Purchases tab')
+            self._run_action(pm, po.with_user(pm).get_record_default_action(), 'Purchases tab')
         for mo in project.production_ids:
-            self._run_action(pm, mo.with_user(pm).get_formview_action(), 'Work packages tab')
+            self._run_action(pm, mo.with_user(pm).get_record_default_action(), 'Work packages tab')
         for row in project.service_report_ids:
             self._run_action(pm, row.with_user(pm).action_open_purchase(), 'Service -> purchase')
             if row.package_id:
@@ -256,6 +256,9 @@ class TestConstructionUI(ConstructionCommon):
             report_action['report_name'], report_action['context'].get('active_ids') or stf.record.ids,
             data=report_action.get('data'))
         self.assertIn(b'Reconciliation Statement', html)
+        # t-out qiymatlari chiqadi (20'da t-esc yo'q: e'tiborsiz qoladi va t-options keyingi t-field'ga o'tadi)
+        self.assertIn(self.supplier.display_name.encode(), html)
+        self.assertIn(b'Closing balance', html)
 
         # Yopish: rahbar yopa olmaydi; administrator - qoldiq material to'sqinlik qiladi
         with self.assertRaises(AccessError):
@@ -303,12 +306,11 @@ class TestConstructionUI(ConstructionCommon):
 
         # Sotuvchiga 10 m² qaytarish (standart qaytarish oynasi)
         picking = order.picking_ids.filtered(lambda p: p.state == 'done')
-        rf = Form(self.env['stock.return.picking'].with_user(pm).with_context(
-            active_id=picking.id, active_ids=picking.ids, active_model='stock.picking'))
-        with rf.product_return_moves.edit(0) as line:
-            line.quantity = 10
-        res = rf.save().action_create_returns()
-        ret = self.env['stock.picking'].browse(res['res_id'])
+        # 20'da qaytarish oynasi yo'q: picking._create_return() (stock/models/stock_picking.py:976,
+        # purchase_stock/tests/test_create_picking.py:606-609)
+        ret = picking.with_user(pm)._create_return()
+        ret.move_ids.product_uom_qty = 10
+        ret.action_assign()
         ret.move_ids.quantity = 10
         ret.move_ids.picked = True
         ret.button_validate()
@@ -346,10 +348,7 @@ class TestConstructionUI(ConstructionCommon):
         self.assertAlmostEqual(project.material_on_hand, 45)
 
         # Yopish -> qayta ochish (administrator)
-        scrap = self.env['stock.scrap'].create({
-            'product_id': self.tile.id, 'scrap_qty': 5,
-            'location_id': self.project.sudo().material_location_id.id})
-        scrap.action_validate()
+        self._scrap(self.tile, 5)
         cf = self._form_wizard(self.manager, self.project.with_user(self.manager).action_open_close_wizard())
         self.assertFalse(cf.has_blockers)
         if cf.has_warnings:

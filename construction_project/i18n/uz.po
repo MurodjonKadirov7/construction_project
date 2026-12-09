@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: todoo.uz\n"
 "Language-Team: Uzbek\n"
@@ -10,6 +10,58 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: construction_project
+#: model:ir.module.module,description:base.module_construction_project
+msgid ""
+"\n"
+"Construction Project Costing\n"
+"============================\n"
+"Everything that belongs to a project such as opening a new shop or branch is\n"
+"collected in one place:\n"
+"\n"
+"* **Purchases** - standard Purchase orders with a project: goods are received\n"
+"  into the project's own materials location; equipment and services get the\n"
+"  project's analytic account.\n"
+"* **Work packages** - every part of the build (roof, floor, electrical) is one\n"
+"  manufacturing order. Materials bought for a package are added to its\n"
+"  components automatically; contractor services are added to its cost, also\n"
+"  when one service is split between several packages by percentage.\n"
+"* **Payments** - standard bank and cash payments carry the project and,\n"
+"  optionally, the purchase order they pay.\n"
+"* **Vendor ledger** - for every vendor and contractor: money paid against goods\n"
+"  and services received, with a running balance (our debt or their advance) and\n"
+"  a printable reconciliation statement.\n"
+"* **Budget vs actual** - planned amounts by cost category against the actual\n"
+"  cost.\n"
+"\n"
+"A material bought for the project is stock and only appears in the vendor\n"
+"ledger; it becomes project cost once, when a work package consumes it. A\n"
+"project cannot be closed while materials are left in its location.\n"
+msgstr ""
+"\n"
+"Loyiha xarajatlari hisobi\n"
+"=========================\n"
+"Yangi do'kon yoki filial ochish kabi loyihaga tegishli hamma narsa bitta joyda\n"
+"yig'iladi:\n"
+"\n"
+"* **Xaridlar** - loyiha tanlangan standart xarid buyurtmalari: tovarlar loyihaning\n"
+"  o'z materiallar lokatsiyasiga qabul qilinadi; jihoz va xizmatlar loyiha\n"
+"  analitikasi bilan yoziladi.\n"
+"* **Ish paketlari** - qurilishning har bir qismi (tom, pol, elektr) bitta\n"
+"  ishlab chiqarish buyurtmasi. Paket uchun sotib olingan materiallar uning\n"
+"  komponentlariga avtomatik qo'shiladi; usta xizmatlari paket tannarxiga\n"
+"  kiradi, bitta xizmat bir nechta paketga foizda bo'linganda ham.\n"
+"* **To'lovlar** - standart bank va naqd to'lovlarda loyiha va, ixtiyoriy,\n"
+"  to'lanayotgan xarid buyurtmasi ko'rsatiladi.\n"
+"* **Sverka** - har bir yetkazib beruvchi va usta bo'yicha: berilgan pul va qabul\n"
+"  qilingan tovar va xizmatlar, yig'ma qoldiq (bizning qarzimiz yoki ulardagi\n"
+"  avans) va chop etiladigan akt sverki.\n"
+"* **Byudjet va fakt** - xarajat moddalari bo'yicha reja va haqiqiy tannarx.\n"
+"\n"
+"Loyiha uchun sotib olingan material zaxira hisoblanadi va faqat sverkada\n"
+"ko'rinadi; ish paketi uni sarf qilganda loyiha tannarxiga bir marta kiradi.\n"
+"Lokatsiyada material qolgan ekan, loyihani yopib bo'lmaydi.\n"
 
 #. module: construction_project
 #. odoo-python
@@ -64,12 +116,8 @@ msgstr "- bizning qarzimiz"
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/stock.py:0
-msgid ""
-"<b>%(product)s</b> was received (%(qty)s %(uom)s), but the work package is "
-"already closed: the material stays in the project location."
-msgstr ""
-"<b>%(product)s</b> qabul qilindi (%(qty)s %(uom)s), lekin ish paketi "
-"allaqachon yopilgan - material loyiha lokatsiyasida qoldi."
+msgid "<b>%(product)s</b> was received (%(qty)s %(uom)s), but the work package is already closed: the material stays in the project location."
+msgstr "<b>%(product)s</b> qabul qilindi (%(qty)s %(uom)s), lekin ish paketi allaqachon yopilgan - material loyiha lokatsiyasida qoldi."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form
@@ -122,21 +170,12 @@ msgid ""
 "A <b>material</b> is received into the project location; with a package chosen it goes to that\n"
 "                    package's components. A <b>service</b> with a package chosen goes to the package cost, otherwise\n"
 "                    to the chosen cost category."
-msgstr ""
-"<b>Material</b> loyiha lokatsiyasiga qabul qilinadi; paket tanlansa - o'sha "
-"paketning komponentiga tushadi. <b>Xizmat</b> paket tanlansa - paket "
-"tannarxiga, aks holda tanlangan xarajat moddasiga tushadi."
+msgstr "<b>Material</b> loyiha lokatsiyasiga qabul qilinadi; paket tanlansa - o'sha paketning komponentiga tushadi. <b>Xizmat</b> paket tanlansa - paket tannarxiga, aks holda tanlangan xarajat moddasiga tushadi."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_service_report__unassigned
-msgid ""
-"A construction service (or part of it) not given to any work package yet: "
-"split it with “Add Service” on the package. Equipment, design and "
-"advertising are not given to packages."
-msgstr ""
-"Qurilish xizmati (yoki uning bir qismi) hali hech bir ish paketiga "
-"berilmagan: paketdagi «Xizmat qo'shish» orqali taqsimlang. Jihoz, dizayn, "
-"reklama paketga berilmaydi."
+msgid "A construction service (or part of it) not given to any work package yet: split it with “Add Service” on the package. Equipment, design and advertising are not given to packages."
+msgstr "Qurilish xizmati (yoki uning bir qismi) hali hech bir ish paketiga berilmagan: paketdagi «Xizmat qo'shish» orqali taqsimlang. Jihoz, dizayn, reklama paketga berilmaydi."
 
 #. module: construction_project
 #: model:ir.model.constraint,message:construction_project.constraint_construction_cost_category_code_company_uniq
@@ -145,12 +184,8 @@ msgstr "Bu kod bilan xarajat moddasi allaqachon mavjud."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_purchase_wizard_line__package_id
-msgid ""
-"A material bought for this package is added to its components when received."
-" A service goes to its cost."
-msgstr ""
-"Material shu paketga atalgan bo'lsa: qabul qilinganda paket komponentiga "
-"qo'shiladi. Xizmat bo'lsa: paket tannarxiga kiradi."
+msgid "A material bought for this package is added to its components when received. A service goes to its cost."
+msgstr "Material shu paketga atalgan bo'lsa: qabul qilinganda paket komponentiga qo'shiladi. Xizmat bo'lsa: paket tannarxiga kiradi."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
@@ -158,11 +193,7 @@ msgid ""
 "A product and a manufacturing order (MO) are created for the package. Its components are taken\n"
 "                    from the project location. Choose this package on a purchase order line and the goods are added\n"
 "                    to its components when they are received."
-msgstr ""
-"Paket uchun mahsulot va ishlab chiqarish buyurtmasi (MO) avtomatik "
-"yaratiladi. Komponentlar loyiha lokatsiyasidan olinadi. Xarid buyurtmasi "
-"qatorida shu paketni tanlasangiz, tovar qabul qilinganda paket "
-"komponentlariga o'zi qo'shiladi."
+msgstr "Paket uchun mahsulot va ishlab chiqarish buyurtmasi (MO) avtomatik yaratiladi. Komponentlar loyiha lokatsiyasidan olinadi. Xarid buyurtmasi qatorida shu paketni tanlasangiz, tovar qabul qilinganda paket komponentlariga o'zi qo'shiladi."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
@@ -170,14 +201,9 @@ msgid ""
 "A service does not go to stock, so what is “left” of it is the work still to do:\n"
 "                                contract - done. Work done is entered with “Receive” on the project.\n"
 "                                A service that belongs to several packages is split by percentage with the\n"
-"                                <i class=\"fa fa-pie-chart\"/> button on the purchase line. We owe = work done (taxes\n"
+"                                <i class=\"oi\" data-icon=\"pie_chart\"/> button on the purchase line. We owe = work done (taxes\n"
 "                                included) - paid."
-msgstr ""
-"Xizmat omborga kirmaydi, shuning uchun uning «qoldig'i» - bajarilishi qolgan"
-" ish: shartnoma - bajarilgan. Bajarilgan ish loyihadagi «Qabul qilish» "
-"tugmasi orqali kiritiladi. Bir nechta paketga tegishli xizmat xarid "
-"qatoridagi <i class=\"fa fa-pie-chart\"/> tugmasi bilan foizda bo'linadi. "
-"Qarz = bajarilgan ish (soliq bilan) - to'langan."
+msgstr "Xizmat omborga kirmaydi, shuning uchun uning «qoldig'i» - bajarilishi qolgan ish: shartnoma - bajarilgan. Bajarilgan ish loyihadagi «Qabul qilish» tugmasi orqali kiritiladi. Bir nechta paketga tegishli xizmat xarid qatoridagi <i class=\"oi\" data-icon=\"pie_chart\"/> tugmasi bilan foizda bo'linadi. Qarz = bajarilgan ish (soliq bilan) - to'langan."
 
 #. module: construction_project
 #: model:ir.model.constraint,message:construction_project.constraint_construction_service_share_percent_range
@@ -185,8 +211,7 @@ msgid "A share must be greater than 0 and at most 100."
 msgstr "Ulush 0 dan katta va 100 dan oshmasligi kerak."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_purchase_wizard_line__is_storable
-#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_is_storable
+#: model:ir.model.fields,help:construction_project.field_construction_purchase_wizard_line__is_storable model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_is_storable
 msgid "A storable product is a product for which you manage stock."
 msgstr "Omborda saqlanadigan mahsulot - qoldig'i yuritiladigan mahsulot."
 
@@ -197,16 +222,11 @@ msgstr "Bitta qatorda bir paket ikki marta yozilmaydi."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_mrp_production__construction_expected_cost
-msgid ""
-"About what the package will cost when finished: consumed and waiting "
-"materials + services done and left to do."
-msgstr ""
-"Paket tugaganda taxminan qancha bo'ladi: sarflangan va kutilayotgan "
-"materiallar + bajarilgan va bajarilishi qolgan xizmatlar."
+msgid "About what the package will cost when finished: consumed and waiting materials + services done and left to do."
+msgstr "Paket tugaganda taxminan qancha bo'ladi: sarflangan va kutilayotgan materiallar + bajarilgan va bajarilishi qolgan xizmatlar."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_display
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_display model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_id
 msgid "Account"
 msgstr "Schyot"
 
@@ -231,6 +251,11 @@ msgid "Activity Exception Decoration"
 msgstr "Faoliyat istisnosi belgisi"
 
 #. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Faoliyat rejalari"
+
+#. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_state
 msgid "Activity State"
 msgstr "Faoliyat holati"
@@ -241,14 +266,12 @@ msgid "Activity Type Icon"
 msgstr "Faoliyat turi belgisi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__actual
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__actual
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__actual model:ir.model.fields,field_description:construction_project.field_construction_budget_report__actual
 msgid "Actual"
 msgstr "Fakt"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__actual_total
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__actual_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__actual_total model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__actual_total
 msgid "Actual Cost"
 msgstr "Fakt xarajat"
 
@@ -264,10 +287,7 @@ msgstr "Haqiqatda sarf qilindi"
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/mrp_production.py:0
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+#: code:addons/construction_project/models/mrp_production.py:0 model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
 msgid "Add Material"
 msgstr "Material qo'shish"
 
@@ -283,10 +303,7 @@ msgstr "Ish paketiga material qo'shish qatori"
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/mrp_production.py:0
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+#: code:addons/construction_project/models/mrp_production.py:0 model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
 msgid "Add Service"
 msgstr "Xizmat qo'shish"
 
@@ -306,8 +323,7 @@ msgid "Administrator"
 msgstr "Administrator"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__advance_total
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__advance_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__advance_total model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__advance_total
 msgid "Advances Paid"
 msgstr "Berilgan avanslar"
 
@@ -326,8 +342,7 @@ msgstr "Reklama va peshtaxta"
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form
 msgid "All clear: no open document, debt, advance or unused material."
-msgstr ""
-"Hammasi joyida: ochiq hujjat, qarz, avans va ishlatilmagan material yo'q."
+msgstr "Hammasi joyida: ochiq hujjat, qarz, avans va ishlatilmagan material yo'q."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form
@@ -360,8 +375,7 @@ msgid "Arrived Now"
 msgstr "Hozir keldi"
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Arrived On"
 msgstr "Kelgan sana"
 
@@ -386,19 +400,12 @@ msgid "Blocking the Closing"
 msgstr "Yopishga to'sqinlik qiladi"
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_receive_wizard_line__package_id
-#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_package_id
-msgid ""
-"Bought for this work package: goods are added to its components when "
-"received, a service is added to its cost."
-msgstr ""
-"Shu paket uchun sotib olinmoqda: tovar qabul qilinganda paket komponentiga "
-"qo'shiladi, xizmat paket tannarxiga kiradi."
+#: model:ir.model.fields,help:construction_project.field_construction_receive_wizard_line__package_id model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_package_id
+msgid "Bought for this work package: goods are added to its components when received, a service is added to its cost."
+msgstr "Shu paket uchun sotib olinmoqda: tovar qabul qilinganda paket komponentiga qo'shiladi, xizmat paket tannarxiga kiradi."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__budget_total
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__budget_total
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__budget_total model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__budget_total model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Budget"
 msgstr "Byudjet"
 
@@ -418,12 +425,7 @@ msgid "Budget Used (%)"
 msgstr "Byudjet ishlatildi (%)"
 
 #. module: construction_project
-#: model:ir.actions.act_window,name:construction_project.construction_budget_report_action
-#: model:ir.ui.menu,name:construction_project.menu_construction_report_budget
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_graph
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_pivot
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.actions.act_window,name:construction_project.construction_budget_report_action model:ir.ui.menu,name:construction_project.menu_construction_report_budget model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_graph model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_pivot model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Budget vs Actual"
 msgstr "Byudjet va fakt"
 
@@ -450,8 +452,7 @@ msgid "Cancel"
 msgstr "Bekor qilish"
 
 #. module: construction_project
-#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__cancel
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__cancel model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Cancelled"
 msgstr "Bekor qilingan"
 
@@ -469,14 +470,8 @@ msgstr "Modda turi"
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/purchase_order.py:0
-msgid ""
-"Choose a cost category for line “%s” (for example “Construction and Repair "
-"Work”, equipment or advertising) or link it to a work package. A service "
-"that will be given to packages later waits in this category."
-msgstr ""
-"«%s» qatori uchun xarajat moddasini tanlang (masalan, «Qurilish va ta'mir "
-"ishlari», jihoz yoki reklama) yoki uni ish paketiga bog'lang. Paketga keyin "
-"beriladigan xizmat shu moddada bo'sh turadi."
+msgid "Choose a cost category for line “%s” (for example “Construction and Repair Work”, equipment or advertising) or link it to a work package. A service that will be given to packages later waits in this category."
+msgstr "«%s» qatori uchun xarajat moddasini tanlang (masalan, «Qurilish va ta'mir ishlari», jihoz yoki reklama) yoki uni ish paketiga bog'lang. Paketga keyin beriladigan xizmat shu moddada bo'sh turadi."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.view_account_payment_form_construction
@@ -499,25 +494,18 @@ msgstr "Avval buyurtmada loyihani tanlang."
 msgid ""
 "Choose the project on the order: goods are received into the project location, lines linked\n"
 "               to a work package go to that package."
-msgstr ""
-"Buyurtmada loyihani tanlang: tovar loyiha lokatsiyasiga qabul qilinadi, ish "
-"paketiga bog'langan qatorlar o'sha paketga tushadi."
+msgstr "Buyurtmada loyihani tanlang: tovar loyiha lokatsiyasiga qabul qilinadi, ish paketiga bog'langan qatorlar o'sha paketga tushadi."
 
 #. module: construction_project
 #: model_terms:ir.actions.act_window,help:construction_project.construction_production_action
 msgid ""
 "Click “New Work Package” on the project, for example “Roof” or “Floor”. The app creates the\n"
 "               product and the manufacturing order of the package itself."
-msgstr ""
-"Loyiha kartasida «Yangi ish paketi» tugmasini bosing: masalan, «Tom» yoki "
-"«Pol». Ilova paket uchun mahsulot va ishlab chiqarish buyurtmasini o'zi "
-"yaratadi."
+msgstr "Loyiha kartasida «Yangi ish paketi» tugmasini bosing: masalan, «Tom» yoki «Pol». Ilova paket uchun mahsulot va ishlab chiqarish buyurtmasini o'zi yaratadi."
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/construction_project.py:0
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: code:addons/construction_project/models/construction_project.py:0 model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Close Project"
 msgstr "Loyihani yopish"
 
@@ -527,9 +515,7 @@ msgid "Close a Construction Project"
 msgstr "Loyihani yopish"
 
 #. module: construction_project
-#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__done
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__done model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
 msgid "Closed"
 msgstr "Yopilgan"
 
@@ -564,15 +550,7 @@ msgid "Combo"
 msgstr "Kombo"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__company_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__company_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__company_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__company_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__company_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__company_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__company_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__company_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__company_id model:ir.model.fields,field_description:construction_project.field_construction_budget_report__company_id model:ir.model.fields,field_description:construction_project.field_construction_cost_category__company_id model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__company_id model:ir.model.fields,field_description:construction_project.field_construction_project__company_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__company_id model:ir.model.fields,field_description:construction_project.field_construction_service_report__company_id model:ir.model.fields,field_description:construction_project.field_construction_service_share__company_id model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__company_id
 msgid "Company"
 msgstr "Kompaniya"
 
@@ -584,12 +562,8 @@ msgstr "Komponent"
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/stock.py:0
-msgid ""
-"Component added from a purchase: <b>%(product)s</b> - %(qty)s %(uom)s "
-"(%(ref)s)."
-msgstr ""
-"Xariddan komponent qo'shildi: <b>%(product)s</b> - %(qty)s %(uom)s "
-"(%(ref)s)."
+msgid "Component added from a purchase: <b>%(product)s</b> - %(qty)s %(uom)s (%(ref)s)."
+msgstr "Xariddan komponent qo'shildi: <b>%(product)s</b> - %(qty)s %(uom)s (%(ref)s)."
 
 #. module: construction_project
 #: model:ir.ui.menu,name:construction_project.menu_construction_config
@@ -628,9 +602,7 @@ msgid "Construction Budget vs Actual"
 msgstr "Loyiha byudjeti va fakti"
 
 #. module: construction_project
-#: model:ir.model,name:construction_project.model_construction_cost_category
-#: model:ir.model.fields,field_description:construction_project.field_product_product__construction_category_id
-#: model:ir.model.fields,field_description:construction_project.field_product_template__construction_category_id
+#: model:ir.model,name:construction_project.model_construction_cost_category model:ir.model.fields,field_description:construction_project.field_product_product__construction_category_id model:ir.model.fields,field_description:construction_project.field_product_template__construction_category_id
 msgid "Construction Cost Category"
 msgstr "Loyiha xarajat moddasi"
 
@@ -646,12 +618,7 @@ msgid "Construction Materials Location"
 msgstr "Loyiha materiallari lokatsiyasi"
 
 #. module: construction_project
-#: model:ir.model,name:construction_project.model_construction_project
-#: model:ir.model.fields,field_description:construction_project.field_account_payment__construction_project_id
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_project_id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_project_id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_project_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model,name:construction_project.model_construction_project model:ir.model.fields,field_description:construction_project.field_account_payment__construction_project_id model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_project_id model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_project_id model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_project_id model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Construction Project"
 msgstr "Loyiha"
 
@@ -661,12 +628,13 @@ msgid "Construction Project Budget Line"
 msgstr "Loyiha byudjeti qatori"
 
 #. module: construction_project
+#: model:ir.module.module,shortdesc:base.module_construction_project
+msgid "Construction Project Costing | Project Budget, Job Costing and Vendor Ledger"
+msgstr "Loyiha xarajatlari hisobi | Loyiha byudjeti, ish tannarxi va sverka"
+
+#. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/construction_project.py:0
-#: model:account.analytic.plan,name:construction_project.analytic_plan_construction
-#: model:ir.actions.act_window,name:construction_project.construction_project_action
-#: model:res.groups.privilege,name:construction_project.res_groups_privilege_construction
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_list
+#: code:addons/construction_project/models/construction_project.py:0 model:account.analytic.plan,name:construction_project.analytic_plan_construction model:ir.actions.act_window,name:construction_project.construction_project_action model:res.groups.privilege,name:construction_project.res_groups_privilege_construction model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_list
 msgid "Construction Projects"
 msgstr "Loyihalar"
 
@@ -697,6 +665,11 @@ msgid "Construction and Repair Work"
 msgstr "Qurilish va ta'mir ishlari"
 
 #. module: construction_project
+#: model:ir.module.module,summary:base.module_construction_project
+msgid "Construction project costing: one project for purchases, inventory and manufacturing; project budget vs actual by cost category, job costing of work packages (materials + contractor services), vendor ledger with debts and advances, reconciliation statement, project materials location and project closing checks"
+msgstr "Loyiha xarajatlari hisobi: xarid, ombor va ishlab chiqarish bitta loyiha ostida; xarajat moddalari bo'yicha byudjet va fakt, ish paketlari tannarxi (material + usta xizmati), qarz va avanslar bilan sverka, akt sverki, loyiha materiallari lokatsiyasi va loyihani yopishdan oldingi tekshiruvlar"
+
+#. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
 msgid "Construction service not given to any work package yet"
 msgstr "Qurilish xizmati, lekin hali hech bir paketga berilmagan"
@@ -713,10 +686,7 @@ msgid "Consumption cannot be negative."
 msgstr "Sarf manfiy bo'lishi mumkin emas."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__contract_amount
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__contract_amount
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__contract_amount
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__contract_amount model:ir.model.fields,field_description:construction_project.field_construction_service_report__contract_amount model:ir.model.fields,field_description:construction_project.field_construction_service_share__contract_amount model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
 msgid "Contract"
 msgstr "Shartnoma"
 
@@ -738,9 +708,7 @@ msgstr "Shartnoma - bajarilgan: hali qilinishi kerak bo'lgan ish."
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_mrp_production__construction_service_pending
 msgid "Contracted but not yet done (not received) services, without taxes."
-msgstr ""
-"Shartnoma qilingan, lekin hali bajarilmagan (qabul qilinmagan) xizmatlar, "
-"soliqsiz."
+msgstr "Shartnoma qilingan, lekin hali bajarilmagan (qabul qilinmagan) xizmatlar, soliqsiz."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
@@ -748,35 +716,19 @@ msgid "Cost Breakdown"
 msgstr "Tannarx tarkibi"
 
 #. module: construction_project
-#: model:ir.actions.act_window,name:construction_project.construction_cost_category_action
-#: model:ir.ui.menu,name:construction_project.menu_construction_config_category
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_cost_category_view_list
+#: model:ir.actions.act_window,name:construction_project.construction_cost_category_action model:ir.ui.menu,name:construction_project.menu_construction_config_category model_terms:ir.ui.view,arch_db:construction_project.construction_cost_category_view_list
 msgid "Cost Categories"
 msgstr "Xarajat moddalari"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__category_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__category_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__name
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__category_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__category_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__category_id
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_category_id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_category_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_search
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__category_id model:ir.model.fields,field_description:construction_project.field_construction_budget_report__category_id model:ir.model.fields,field_description:construction_project.field_construction_cost_category__name model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__category_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__category_id model:ir.model.fields,field_description:construction_project.field_construction_service_report__category_id model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_category_id model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_category_id model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_search model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
 msgid "Cost Category"
 msgstr "Xarajat moddasi"
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_product_product__construction_category_id
-#: model:ir.model.fields,help:construction_project.field_product_template__construction_category_id
-msgid ""
-"Cost category set automatically on project purchase lines of this product "
-"(equipment and services). Not needed for stored materials."
-msgstr ""
-"Loyiha xaridida shu mahsulot qatoriga avtomatik qo'yiladigan xarajat moddasi"
-" (jihoz va xizmatlar uchun). Omborda saqlanadigan materiallarga kerak emas."
+#: model:ir.model.fields,help:construction_project.field_product_product__construction_category_id model:ir.model.fields,help:construction_project.field_product_template__construction_category_id
+msgid "Cost category set automatically on project purchase lines of this product (equipment and services). Not needed for stored materials."
+msgstr "Loyiha xaridida shu mahsulot qatoriga avtomatik qo'yiladigan xarajat moddasi (jihoz va xizmatlar uchun). Omborda saqlanadigan materiallarga kerak emas."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
@@ -805,72 +757,26 @@ msgstr "Birinchi loyihani yarating"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_project__analytic_account_id
-msgid ""
-"Created automatically with the project. Equipment and service purchases are "
-"posted with this analytic account."
-msgstr ""
-"Loyiha yaratilganda avtomatik ochiladi. Xizmat va jihoz xaridlari shu "
-"analitika bilan yoziladi."
+msgid "Created automatically with the project. Equipment and service purchases are posted with this analytic account."
+msgstr "Loyiha yaratilganda avtomatik ochiladi. Xizmat va jihoz xaridlari shu analitika bilan yoziladi."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__create_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__create_uid model:ir.model.fields,field_description:construction_project.field_construction_cost_category__create_uid model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__create_uid model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__create_uid model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__create_uid model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__create_uid model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__create_uid model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__create_uid model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__create_uid model:ir.model.fields,field_description:construction_project.field_construction_project__create_uid model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__create_uid model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__create_uid model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__create_uid model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__create_uid model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__create_uid model:ir.model.fields,field_description:construction_project.field_construction_service_share__create_uid model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__create_uid
 msgid "Created by"
 msgstr "Yaratdi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__create_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__create_date model:ir.model.fields,field_description:construction_project.field_construction_cost_category__create_date model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__create_date model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__create_date model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__create_date model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__create_date model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__create_date model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__create_date model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__create_date model:ir.model.fields,field_description:construction_project.field_construction_project__create_date model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__create_date model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__create_date model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__create_date model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__create_date model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__create_date model:ir.model.fields,field_description:construction_project.field_construction_service_share__create_date model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__create_date
 msgid "Created on"
 msgstr "Yaratilgan sana"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__currency_id model:ir.model.fields,field_description:construction_project.field_construction_budget_report__currency_id model:ir.model.fields,field_description:construction_project.field_construction_project__currency_id model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__currency_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__currency_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__currency_id model:ir.model.fields,field_description:construction_project.field_construction_service_report__currency_id model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__currency_id model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__currency_id
 msgid "Currency"
 msgstr "Valyuta"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__date
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
-#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__date model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
 msgid "Date"
 msgstr "Sana"
 
@@ -880,9 +786,7 @@ msgid "Default unit of measure used for all stock operations."
 msgstr "Barcha ombor operatsiyalarida ishlatiladigan asosiy o'lchov birligi."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__name
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__description
-#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__name model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__description model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
 msgid "Description"
 msgstr "Mazmuni"
 
@@ -893,8 +797,7 @@ msgid "Design and Planning"
 msgstr "Dizayn va loyihalash"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__direct_cost
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__direct_cost model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Direct Costs"
 msgstr "To'g'ridan xarajatlar"
 
@@ -905,63 +808,22 @@ msgid "Direct Costs: %s"
 msgstr "To'g'ridan xarajatlar: %s"
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
 msgid "Discard"
 msgstr "Bekor"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_account_payment__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_sql_report__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__display_name
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__display_name
-#: model:ir.model.fields,field_description:construction_project.field_product_template__display_name
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order__display_name
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_location__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_move__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:construction_project.field_account_payment__display_name model:ir.model.fields,field_description:construction_project.field_construction_budget_line__display_name model:ir.model.fields,field_description:construction_project.field_construction_budget_report__display_name model:ir.model.fields,field_description:construction_project.field_construction_cost_category__display_name model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__display_name model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__display_name model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__display_name model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__display_name model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__display_name model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__display_name model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__display_name model:ir.model.fields,field_description:construction_project.field_construction_project__display_name model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__display_name model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__display_name model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__display_name model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__display_name model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__display_name model:ir.model.fields,field_description:construction_project.field_construction_service_report__display_name model:ir.model.fields,field_description:construction_project.field_construction_service_share__display_name model:ir.model.fields,field_description:construction_project.field_construction_sql_report__display_name model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__display_name model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__display_name model:ir.model.fields,field_description:construction_project.field_mrp_production__display_name model:ir.model.fields,field_description:construction_project.field_product_template__display_name model:ir.model.fields,field_description:construction_project.field_purchase_order__display_name model:ir.model.fields,field_description:construction_project.field_purchase_order_line__display_name model:ir.model.fields,field_description:construction_project.field_stock_location__display_name model:ir.model.fields,field_description:construction_project.field_stock_move__display_name model:ir.model.fields,field_description:construction_project.field_stock_quant__display_name
 msgid "Display Name"
 msgstr "Ko'rinadigan nom"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__document
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__document model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_form model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
 msgid "Document"
 msgstr "Hujjat"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__done_amount
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__done_amount
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__done_amount
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__done_amount model:ir.model.fields,field_description:construction_project.field_construction_service_report__done_amount model:ir.model.fields,field_description:construction_project.field_construction_service_share__done_amount model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
 msgid "Done"
 msgstr "Bajarildi"
 
@@ -1003,20 +865,14 @@ msgstr "Qaysi materialdan qancha berilishini yozing."
 msgid ""
 "Enter how much was actually used. Leftover material stays in the project location and can be\n"
 "                    given to another package. Received services are added to the package cost."
-msgstr ""
-"Haqiqatda qancha ishlatilganini yozing. Ortgan material loyiha lokatsiyasida"
-" qoladi - uni boshqa paketga berish mumkin. Qabul qilingan xizmatlar paket "
-"tannarxiga qo'shiladi."
+msgstr "Haqiqatda qancha ishlatilganini yozing. Ortgan material loyiha lokatsiyasida qoladi - uni boshqa paketga berish mumkin. Qabul qilingan xizmatlar paket tannarxiga qo'shiladi."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
 msgid ""
 "Enter the quantity that arrived in “Arrived Now”. Goods are received into the project location\n"
 "                    (when partial, the rest waits for the next receipt); a service is marked as received."
-msgstr ""
-"«Hozir keldi» ustuniga kelgan miqdorni yozing. Tovar loyiha lokatsiyasiga "
-"qabul qilinadi (qisman kelgan bo'lsa, qolgani keyingi qabulga qoladi), "
-"xizmat - qabul qilingan deb belgilanadi."
+msgstr "«Hozir keldi» ustuniga kelgan miqdorni yozing. Tovar loyiha lokatsiyasiga qabul qilinadi (qisman kelgan bo'lsa, qolgani keyingi qabulga qoladi), xizmat - qabul qilingan deb belgilanadi."
 
 #. module: construction_project
 #. odoo-python
@@ -1030,8 +886,7 @@ msgid "Enter your materials"
 msgstr "Materiallarni kiriting"
 
 #. module: construction_project
-#: model:ir.model.fields.selection,name:construction_project.selection__construction_service_report__product_type__consu
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_service_report__product_type__consu model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
 msgid "Equipment"
 msgstr "Jihoz"
 
@@ -1042,22 +897,15 @@ msgstr "Jihoz / asosiy vosita"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_project__direct_cost
-msgid ""
-"Equipment and services not linked to a work package (design, advertising, "
-"permits...)."
-msgstr ""
-"Ish paketiga bog'lanmagan jihoz va xizmatlar (dizayn, reklama, "
-"ruxsatnoma...)."
+msgid "Equipment and services not linked to a work package (design, advertising, permits...)."
+msgstr "Ish paketiga bog'lanmagan jihoz va xizmatlar (dizayn, reklama, ruxsatnoma...)."
 
 #. module: construction_project
 #: model_terms:ir.actions.act_window,help:construction_project.construction_cost_category_action
 msgid ""
 "Every cost category has a type that decides how its purchases are counted, and an account\n"
 "               for information. “Create Default Categories” at the top creates the usual ones."
-msgstr ""
-"Har bir moddaning turi bor - xaridlar qanday hisoblanishini u belgilaydi - "
-"va ma'lumot uchun schyoti bor. Tepadagi «Standart moddalarni yaratish» "
-"tugmasi asosiy moddalarni avtomatik yaratadi."
+msgstr "Har bir moddaning turi bor - xaridlar qanday hisoblanishini u belgilaydi - va ma'lumot uchun schyoti bor. Tepadagi «Standart moddalarni yaratish» tugmasi asosiy moddalarni avtomatik yaratadi."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
@@ -1081,11 +929,14 @@ msgstr "Kutilayotgan jami"
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/mrp_production.py:0
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: code:addons/construction_project/models/mrp_production.py:0 model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Finish"
 msgstr "Yakunlash"
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Finish Package"
+msgstr "Paketni yakunlash"
 
 #. module: construction_project
 #: model:ir.model,name:construction_project.model_construction_package_finish_wizard
@@ -1103,31 +954,19 @@ msgid "Finish the Work Package"
 msgstr "Ish paketini yakunlash"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__package_done_cost
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__package_done_cost model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Finished Packages"
 msgstr "Tugallangan paketlar"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_mrp_production__construction_material_cost
-msgid ""
-"Finished package: the actual value consumed. Package in progress: an "
-"estimate at the current cost."
-msgstr ""
-"Tugallangan paketda - haqiqiy sarf qiymati; jarayondagi paketda - joriy "
-"tannarx bo'yicha taxmin."
+msgid "Finished package: the actual value consumed. Package in progress: an estimate at the current cost."
+msgstr "Tugallangan paketda - haqiqiy sarf qiymati; jarayondagi paketda - joriy tannarx bo'yicha taxmin."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_project__actual_total
-#: model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__actual_total
-msgid ""
-"Finished work packages + services received for packages in progress + direct"
-" costs (equipment, design, advertising...). Unused materials are not "
-"included."
-msgstr ""
-"Tugallangan ish paketlari + jarayondagi paketlarning qabul qilingan "
-"xizmatlari + to'g'ridan-to'g'ri xarajatlar (jihoz, dizayn, reklama...). "
-"Ishlatilmagan material bunga kirmaydi."
+#: model:ir.model.fields,help:construction_project.field_construction_project__actual_total model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__actual_total
+msgid "Finished work packages + services received for packages in progress + direct costs (equipment, design, advertising...). Unused materials are not included."
+msgstr "Tugallangan ish paketlari + jarayondagi paketlarning qabul qilingan xizmatlari + to'g'ridan-to'g'ri xarajatlar (jihoz, dizayn, reklama...). Ishlatilmagan material bunga kirmaydi."
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_project__message_follower_ids
@@ -1140,33 +979,21 @@ msgid "Followers (Partners)"
 msgstr "Obunachilar (hamkorlar)"
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_project__activity_type_icon
-msgid "Font awesome icon e.g. fa-tasks"
-msgstr "Font Awesome belgisi, masalan fa-tasks"
-
-#. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_purchase_wizard_line__category_id
 msgid "For equipment and services not linked to a work package."
 msgstr "Ish paketiga bog'lanmagan jihoz va xizmatlar uchun."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_category_id
-msgid ""
-"For equipment and services not linked to a work package: the project budget "
-"category it goes to."
-msgstr ""
-"Ish paketiga bog'lanmagan jihoz va xizmatlar uchun: loyiha byudjetining "
-"qaysi moddasiga tushadi."
+msgid "For equipment and services not linked to a work package: the project budget category it goes to."
+msgstr "Ish paketiga bog'lanmagan jihoz va xizmatlar uchun: loyiha byudjetining qaysi moddasiga tushadi."
 
 #. module: construction_project
 #: model_terms:ir.actions.act_window,help:construction_project.construction_project_action
 msgid ""
 "For example “Opening the Downtown Branch”: enter the budget by cost category, then link purchase\n"
 "               orders, work packages and payments to the project."
-msgstr ""
-"Masalan, «Chilonzor filialini ochish»: byudjetni moddalar bo'yicha kiriting,"
-" keyin xarid buyurtmalari, ish paketlari va to'lovlarni shu loyihaga "
-"bog'lang."
+msgstr "Masalan, «Chilonzor filialini ochish»: byudjetni moddalar bo'yicha kiriting, keyin xarid buyurtmalari, ish paketlari va to'lovlarni shu loyihaga bog'lang."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
@@ -1174,11 +1001,7 @@ msgid ""
 "For example, one contractor did both the roof and the floor: roof 60%, floor 40%. The shares\n"
 "                    must not exceed 100%: the part below 100% waits in the cost category and is given later with\n"
 "                    “Add Service” on the package. The amount done goes to the packages' cost in these percentages."
-msgstr ""
-"Masalan, bitta usta ham tom, ham pol qilgan bo'lsa: tom 60%, pol 40%. "
-"Ulushlar 100% dan oshmasligi kerak: 100% ga yetmagan qismi xarajat moddasida"
-" bo'sh turadi va keyin paketdagi «Xizmat qo'shish» orqali beriladi. "
-"Bajarilgan ish summasi shu foizlarda paketlar tannarxiga tushadi."
+msgstr "Masalan, bitta usta ham tom, ham pol qilgan bo'lsa: tom 60%, pol 40%. Ulushlar 100% dan oshmasligi kerak: 100% ga yetmagan qismi xarajat moddasida bo'sh turadi va keyin paketdagi «Xizmat qo'shish» orqali beriladi. Bajarilgan ish summasi shu foizlarda paketlar tannarxiga tushadi."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_project__code
@@ -1192,18 +1015,11 @@ msgstr "Masalan: Tom, Pol, Elektr tarmog'i, Fasad"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_cost_category__account_id
-msgid ""
-"For information: the account this category usually ends up in. Purchase, "
-"inventory and manufacturing entries are posted by Odoo from the product and "
-"product category accounts."
-msgstr ""
-"Ma'lumot uchun: modda odatda qaysi schyotda aks etadi. Xarid, ombor va "
-"ishlab chiqarish provodkalarini Odoo mahsulot va toifa schyotlari bo'yicha "
-"yozadi."
+msgid "For information: the account this category usually ends up in. Purchase, inventory and manufacturing entries are posted by Odoo from the product and product category accounts."
+msgstr "Ma'lumot uchun: modda odatda qaysi schyotda aks etadi. Xarid, ombor va ishlab chiqarish provodkalarini Odoo mahsulot va toifa schyotlari bo'yicha yozadi."
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_form_construction
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.purchase_order_form_construction
 msgid "For which package"
 msgstr "Qaysi paket uchun"
 
@@ -1233,8 +1049,7 @@ msgid "Give"
 msgstr "Berish"
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
 msgid "Give to the Package"
 msgstr "Paketga berish"
 
@@ -1249,34 +1064,21 @@ msgid "Goods Returned"
 msgstr "Tovar qaytarildi"
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_service_share__project_id
-#: model:ir.model.fields,help:construction_project.field_purchase_order__construction_project_id
-#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_project_id
-msgid ""
-"Goods are received into the project location; equipment and services are "
-"posted with the project analytic account; the amount shows in the project "
-"vendor ledger."
-msgstr ""
-"Tovarlar loyiha lokatsiyasiga qabul qilinadi; jihoz va xizmatlar loyiha "
-"analitikasi bilan yoziladi; summa loyiha sverkasida ko'rinadi."
+#: model:ir.model.fields,help:construction_project.field_construction_service_share__project_id model:ir.model.fields,help:construction_project.field_purchase_order__construction_project_id model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_project_id
+msgid "Goods are received into the project location; equipment and services are posted with the project analytic account; the amount shows in the project vendor ledger."
+msgstr "Tovarlar loyiha lokatsiyasiga qabul qilinadi; jihoz va xizmatlar loyiha analitikasi bilan yoziladi; summa loyiha sverkasida ko'rinadi."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_receive_wizard_line__product_type
 msgid ""
 "Goods are tangible materials and merchandise you provide.\n"
 "A service is a non-material product you provide."
-msgstr ""
-"Tovar - siz beradigan moddiy mahsulot. Xizmat - siz beradigan nomoddiy "
-"mahsulot."
+msgstr "Tovar - siz beradigan moddiy mahsulot. Xizmat - siz beradigan nomoddiy mahsulot."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_project__material_location_id
-msgid ""
-"Goods bought for the project are received here and work packages consume "
-"them from here."
-msgstr ""
-"Loyiha uchun sotib olingan tovarlar shu yerga qabul qilinadi va ish "
-"paketlarida shu yerdan sarf qilinadi."
+msgid "Goods bought for the project are received here and work packages consume them from here."
+msgstr "Loyiha uchun sotib olingan tovarlar shu yerga qabul qilinadi va ish paketlarida shu yerdan sarf qilinadi."
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__has_blockers
@@ -1299,35 +1101,7 @@ msgid "I have seen the warnings, close anyway"
 msgstr "Ogohlantirishlarni ko'rdim, baribir yopilsin"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_account_payment__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_sql_report__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__id
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__id
-#: model:ir.model.fields,field_description:construction_project.field_product_template__id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order__id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_location__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_move__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_quant__id
+#: model:ir.model.fields,field_description:construction_project.field_account_payment__id model:ir.model.fields,field_description:construction_project.field_construction_budget_line__id model:ir.model.fields,field_description:construction_project.field_construction_budget_report__id model:ir.model.fields,field_description:construction_project.field_construction_cost_category__id model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__id model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__id model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__id model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__id model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__id model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__id model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__id model:ir.model.fields,field_description:construction_project.field_construction_project__id model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__id model:ir.model.fields,field_description:construction_project.field_construction_service_report__id model:ir.model.fields,field_description:construction_project.field_construction_service_share__id model:ir.model.fields,field_description:construction_project.field_construction_sql_report__id model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__id model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__id model:ir.model.fields,field_description:construction_project.field_mrp_production__id model:ir.model.fields,field_description:construction_project.field_product_template__id model:ir.model.fields,field_description:construction_project.field_purchase_order__id model:ir.model.fields,field_description:construction_project.field_purchase_order_line__id model:ir.model.fields,field_description:construction_project.field_stock_location__id model:ir.model.fields,field_description:construction_project.field_stock_move__id model:ir.model.fields,field_description:construction_project.field_stock_quant__id
 msgid "ID"
 msgstr "ID"
 
@@ -1347,8 +1121,7 @@ msgid "If checked, new messages require your attention."
 msgstr "Belgilansa, yangi xabarlar e'tiboringizni talab qiladi."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_project__message_has_error
-#: model:ir.model.fields,help:construction_project.field_construction_project__message_has_sms_error
+#: model:ir.model.fields,help:construction_project.field_construction_project__message_has_error model:ir.model.fields,help:construction_project.field_construction_project__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Belgilansa, ba'zi xabarlarda yetkazish xatosi bor."
 
@@ -1364,8 +1137,8 @@ msgstr "Lokatsiyada"
 
 #. module: construction_project
 #: model:ir.model,name:construction_project.model_stock_location
-msgid "Inventory Locations"
-msgstr "Ombor lokatsiyalari"
+msgid "Inventory Location"
+msgstr "Ombor lokatsiyasi"
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_project__message_is_follower
@@ -1378,44 +1151,12 @@ msgid "Is a Payment"
 msgstr "To'lov"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__write_uid
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__write_uid model:ir.model.fields,field_description:construction_project.field_construction_cost_category__write_uid model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__write_uid model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__write_uid model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__write_uid model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__write_uid model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__write_uid model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__write_uid model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__write_uid model:ir.model.fields,field_description:construction_project.field_construction_project__write_uid model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__write_uid model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__write_uid model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__write_uid model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__write_uid model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__write_uid model:ir.model.fields,field_description:construction_project.field_construction_service_share__write_uid model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Oxirgi o'zgartirgan"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__write_date
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__write_date model:ir.model.fields,field_description:construction_project.field_construction_cost_category__write_date model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__write_date model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__write_date model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__write_date model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__write_date model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__write_date model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__write_date model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__write_date model:ir.model.fields,field_description:construction_project.field_construction_project__write_date model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__write_date model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__write_date model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__write_date model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__write_date model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__write_date model:ir.model.fields,field_description:construction_project.field_construction_service_share__write_date model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__write_date
 msgid "Last Updated on"
 msgstr "Oxirgi o'zgartirilgan sana"
 
@@ -1425,9 +1166,7 @@ msgid "Leave empty for all vendors."
 msgstr "Bo'sh qoldirilsa - barcha kontragentlar."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__remaining_amount
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__remaining_amount
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__remaining_amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__remaining_amount model:ir.model.fields,field_description:construction_project.field_construction_service_report__remaining_amount model:ir.model.fields,field_description:construction_project.field_construction_service_share__remaining_amount
 msgid "Left to Do"
 msgstr "Bajarilishi qoldi"
 
@@ -1437,8 +1176,7 @@ msgid "Line amount with taxes, in company currency."
 msgstr "Qator summasi, soliq bilan, kompaniya valyutasida."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__contract_amount
-#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_contract_amount
+#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__contract_amount model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_contract_amount
 msgid "Line amount without taxes, in company currency."
 msgstr "Qator summasi, soliqsiz, kompaniya valyutasida."
 
@@ -1448,8 +1186,7 @@ msgid "Lines"
 msgstr "Qatorlar"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__location_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__location_id model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_search
 msgid "Location"
 msgstr "Lokatsiya"
 
@@ -1465,12 +1202,8 @@ msgstr "Tizim komponentlarni qidiradigan lokatsiya."
 
 #. module: construction_project
 #: model:res.groups,comment:construction_project.group_construction_manager
-msgid ""
-"Manages cost categories and their accounts, cancels, closes and reopens "
-"projects."
-msgstr ""
-"Xarajat moddalari va schyotlarni boshqaradi, loyihani bekor qiladi, yopadi "
-"va qayta ochadi."
+msgid "Manages cost categories and their accounts, cancels, closes and reopens projects."
+msgstr "Xarajat moddalari va schyotlarni boshqaradi, loyihani bekor qiladi, yopadi va qayta ochadi."
 
 #. module: construction_project
 #: model:ir.model,name:construction_project.model_mrp_production
@@ -1478,9 +1211,7 @@ msgid "Manufacturing Order"
 msgstr "Ishlab chiqarish buyurtmasi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__product_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__product_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__product_id model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__product_id model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_search
 msgid "Material"
 msgstr "Material"
 
@@ -1490,8 +1221,7 @@ msgid "Material (goes to stock)"
 msgstr "Material (qoldiqqa tushadi)"
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_budget_report__category_type
-#: model:ir.model.fields,help:construction_project.field_construction_cost_category__type
+#: model:ir.model.fields,help:construction_project.field_construction_budget_report__category_type model:ir.model.fields,help:construction_project.field_construction_cost_category__type
 msgid ""
 "Material - goes to the project stock when bought and becomes cost when a work package consumes it.\n"
 "Equipment - furniture, shelving, devices: project cost when received, not kept in the project stock.\n"
@@ -1514,6 +1244,11 @@ msgid "Material Control"
 msgstr "Material nazorati"
 
 #. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols belgisi, masalan checklist"
+
+#. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/wizard/package_wizards.py:0
 msgid "Material added from the location: %s"
@@ -1521,24 +1256,17 @@ msgstr "Lokatsiyadan material qo'shildi: %s"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_budget_line__category_id
-msgid ""
-"Material categories are not budgeted: materials become the actual cost of "
-"the construction work category when a work package consumes them."
-msgstr ""
-"Material moddalari byudjetga kiritilmaydi: material ish paketida sarf "
-"qilinganda qurilish moddasining fakti bo'ladi."
+msgid "Material categories are not budgeted: materials become the actual cost of the construction work category when a work package consumes them."
+msgstr "Material moddalari byudjetga kiritilmaydi: material ish paketida sarf qilinganda qurilish moddasining fakti bo'ladi."
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/construction_project.py:0
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_material_cost
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: code:addons/construction_project/models/construction_project.py:0 model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_material_cost model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Materials"
 msgstr "Materiallar"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_used
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_used model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Materials Consumed"
 msgstr "Sarf qilingan material"
 
@@ -1554,8 +1282,7 @@ msgid "Materials Location"
 msgstr "Materiallar lokatsiyasi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_received
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_received model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Materials Received"
 msgstr "Qabul qilingan material"
 
@@ -1566,8 +1293,7 @@ msgid "Materials Received: %s"
 msgstr "Kelgan materiallar: %s"
 
 #. module: construction_project
-#: model:ir.actions.act_window,name:construction_project.construction_product_action
-#: model:ir.ui.menu,name:construction_project.menu_construction_config_product
+#: model:ir.actions.act_window,name:construction_project.construction_product_action model:ir.ui.menu,name:construction_project.menu_construction_config_product
 msgid "Materials and Products"
 msgstr "Materiallar va mahsulotlar"
 
@@ -1578,26 +1304,17 @@ msgid ""
 "                        the components automatically when received. A service does not go to stock - it is followed\n"
 "                        as “contract / done / left to do”: work done is entered with “Receive” on the project and goes\n"
 "                        to the package cost."
-msgstr ""
-"Materiallar loyiha lokatsiyasidan sarf qilinadi: shu paket uchun sotib "
-"olingan tovar qabul qilinganda komponentlarga avtomatik qo'shiladi. Xizmat "
-"omborga kirmaydi - uning holati «shartnoma / bajarildi / bajarilishi qoldi» "
-"bilan kuzatiladi: bajarilgan ish loyihadagi «Qabul qilish» orqali kiritiladi"
-" va paket tannarxiga tushadi."
+msgstr "Materiallar loyiha lokatsiyasidan sarf qilinadi: shu paket uchun sotib olingan tovar qabul qilinganda komponentlarga avtomatik qo'shiladi. Xizmat omborga kirmaydi - uning holati «shartnoma / bajarildi / bajarilishi qoldi» bilan kuzatiladi: bajarilgan ish loyihadagi «Qabul qilish» orqali kiritiladi va paket tannarxiga tushadi."
 
 #. module: construction_project
 #: model_terms:ir.actions.act_window,help:construction_project.construction_material_quant_action
 msgid ""
 "Materials bought for a project but not yet consumed by a work package show here.\n"
 "               Those waiting more than 14 days are red."
-msgstr ""
-"Loyihaga sotib olingan, lekin hali ish paketida sarf qilinmagan materiallar "
-"shu yerda ko'rinadi. 14 kundan ortiq yotganlari qizil rangda."
+msgstr "Loyihaga sotib olingan, lekin hali ish paketida sarf qilinmagan materiallar shu yerda ko'rinadi. 14 kundan ortiq yotganlari qizil rangda."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__line_ids
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_quant_ids
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__line_ids model:ir.model.fields,field_description:construction_project.field_construction_project__material_quant_ids model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Materials in the Location"
 msgstr "Lokatsiyadagi materiallar"
 
@@ -1606,32 +1323,22 @@ msgstr "Lokatsiyadagi materiallar"
 msgid ""
 "Materials in the location that are not reserved for any package. Enter in “Give” how much goes\n"
 "                    to this package."
-msgstr ""
-"Lokatsiyada turgan, hech qaysi paketga band qilinmagan materiallar. «Berish»"
-" ustuniga shu paketga qancha berilishini yozing."
+msgstr "Lokatsiyada turgan, hech qaysi paketga band qilinmagan materiallar. «Berish» ustuniga shu paketga qancha berilishini yozing."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_mrp_production__construction_material_pending
-msgid ""
-"Materials in the package components that are not consumed yet (at the "
-"current cost)."
-msgstr ""
-"Paket komponentlarida turgan, hali sarf qilinmagan materiallar (joriy "
-"tannarx bo'yicha)."
+msgid "Materials in the package components that are not consumed yet (at the current cost)."
+msgstr "Paket komponentlarida turgan, hali sarf qilinmagan materiallar (joriy tannarx bo'yicha)."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid ""
 "Materials in the project location. “Reserved for Packages” is the quantity set aside\n"
 "                                for work packages; the rest is free and can be given to any package with “Add Material”."
-msgstr ""
-"Lokatsiyadagi materiallar. «Paketlarga band» - ish paketlari uchun "
-"ajratilgan miqdor; qolgani bo'sh: uni «Material qo'shish» orqali istalgan "
-"paketga berish mumkin."
+msgstr "Lokatsiyadagi materiallar. «Paketlarga band» - ish paketlari uchun ajratilgan miqdor; qolgani bo'sh: uni «Material qo'shish» orqali istalgan paketga berish mumkin."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_on_hand
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__material_on_hand
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_on_hand model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__material_on_hand
 msgid "Materials on Hand"
 msgstr "Lokatsiyadagi qoldiq"
 
@@ -1640,10 +1347,7 @@ msgstr "Lokatsiyadagi qoldiq"
 msgid ""
 "Materials such as tiles, cement and cable are stored products in the “Project Materials”\n"
 "               category. For services and equipment choose a “Construction Cost Category”."
-msgstr ""
-"Kafel, sement, kabel kabi materiallar «Loyiha materiallari» toifasida, "
-"omborda saqlanadigan mahsulot sifatida yaratiladi. Xizmat va jihozlar uchun "
-"«Loyiha xarajat moddasi»ni tanlang."
+msgstr "Kafel, sement, kabel kabi materiallar «Loyiha materiallari» toifasida, omborda saqlanadigan mahsulot sifatida yaratiladi. Xizmat va jihozlar uchun «Loyiha xarajat moddasi»ni tanlang."
 
 #. module: construction_project
 #. odoo-python
@@ -1677,8 +1381,7 @@ msgid "More about the project..."
 msgstr "Loyiha haqida qo'shimcha ma'lumot..."
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Move History"
 msgstr "Harakatlar tarixi"
 
@@ -1699,17 +1402,13 @@ msgstr "Yangi xarid"
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/construction_project.py:0
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+#: code:addons/construction_project/models/construction_project.py:0 model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
 msgid "New Purchase Order"
 msgstr "Yangi xarid buyurtmasi"
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/construction_project.py:0
-#: model:ir.model,name:construction_project.model_construction_package_wizard
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: code:addons/construction_project/models/construction_project.py:0 model:ir.model,name:construction_project.model_construction_package_wizard model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "New Work Package"
 msgstr "Yangi ish paketi"
 
@@ -1727,6 +1426,11 @@ msgstr "Keyingi faoliyat qisqacha"
 #: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_type_id
 msgid "Next Activity Type"
 msgstr "Keyingi faoliyat turi"
+
+#. module: construction_project
+#: model:res.groups.privilege,placeholder:construction_project.res_groups_privilege_construction
+msgid "No"
+msgstr "Yo'q"
 
 #. module: construction_project
 #: model_terms:ir.actions.act_window,help:construction_project.construction_budget_report_action
@@ -1786,9 +1490,7 @@ msgid "Note"
 msgstr "Izoh"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__note
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__note
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__note model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__note model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Notes"
 msgstr "Izoh"
 
@@ -1800,12 +1502,8 @@ msgstr "Izoh..."
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/construction_project.py:0
-msgid ""
-"Nothing is waiting to be received: all confirmed purchase orders are fully "
-"received."
-msgstr ""
-"Kelishi kutilayotgan tovar yoki xizmat yo'q: barcha tasdiqlangan buyurtmalar"
-" to'liq qabul qilingan."
+msgid "Nothing is waiting to be received: all confirmed purchase orders are fully received."
+msgstr "Kelishi kutilayotgan tovar yoki xizmat yo'q: barcha tasdiqlangan buyurtmalar to'liq qabul qilingan."
 
 #. module: construction_project
 #: model_terms:ir.actions.act_window,help:construction_project.construction_vendor_ledger_action
@@ -1854,22 +1552,17 @@ msgid "Open"
 msgstr "Faol"
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list
 msgid "Open the Document"
 msgstr "Hujjatni ochish"
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
 msgid "Open the Package"
 msgstr "Paketni ochish"
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
 msgid "Open the Purchase"
 msgstr "Xaridni ochish"
 
@@ -1889,8 +1582,7 @@ msgid "Optional: which purchase it pays"
 msgstr "Ixtiyoriy: qaysi xarid uchun"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__order_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__order_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__order_id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__order_id
 msgid "Order"
 msgstr "Buyurtma"
 
@@ -1900,8 +1592,7 @@ msgid "Order amount, without taxes."
 msgstr "Buyurtma summasi, soliqsiz."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__ordered_total
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__qty_ordered
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__ordered_total model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__qty_ordered
 msgid "Ordered"
 msgstr "Buyurtma qilingan"
 
@@ -1932,17 +1623,12 @@ msgid "Package Name"
 msgstr "Paket nomi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__package_wip_cost
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__package_wip_cost model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Packages in Progress"
 msgstr "Jarayondagi paketlar"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__paid_total
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__paid_amount
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__paid
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_paid_amount
-#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__paid_total model:ir.model.fields,field_description:construction_project.field_construction_service_report__paid_amount model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__paid model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_paid_amount model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
 msgid "Paid"
 msgstr "To'landi"
 
@@ -1952,7 +1638,7 @@ msgid "Parent location of the company's construction project locations."
 msgstr "Kompaniya loyihalari lokatsiyalarining ota-lokatsiyasi."
 
 #. module: construction_project
-#: model:ir.model.fields.selection,name:construction_project.selection__construction_vendor_ledger__doc_type__payment
+#: model:ir.model,name:construction_project.model_account_payment model:ir.model.fields.selection,name:construction_project.selection__construction_vendor_ledger__doc_type__payment
 msgid "Payment"
 msgstr "To'lov"
 
@@ -1962,11 +1648,7 @@ msgid "Payment Count"
 msgstr "To'lovlar soni"
 
 #. module: construction_project
-#: model:ir.model,name:construction_project.model_account_payment
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__payment_ids
-#: model:ir.ui.menu,name:construction_project.menu_construction_payment
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__payment_ids model:ir.ui.menu,name:construction_project.menu_construction_payment model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
 msgid "Payments"
 msgstr "To'lovlar"
 
@@ -1975,10 +1657,7 @@ msgstr "To'lovlar"
 msgid ""
 "Payments and the goods and services received on project purchases show here by vendor.\n"
 "               A positive balance means we owe the vendor; a negative one means an advance was paid."
-msgstr ""
-"To'lovlar va loyiha xaridlari bo'yicha qabul qilingan tovar/xizmatlar shu "
-"yerda kontragentlar kesimida ko'rinadi. Qoldiq musbat bo'lsa - biz "
-"qarzdormiz, manfiy bo'lsa - avans berilgan."
+msgstr "To'lovlar va loyiha xaridlari bo'yicha qabul qilingan tovar/xizmatlar shu yerda kontragentlar kesimida ko'rinadi. Qoldiq musbat bo'lsa - biz qarzdormiz, manfiy bo'lsa - avans berilgan."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
@@ -1986,10 +1665,7 @@ msgid ""
 "Payments are entered in Accounting (bank or cash) with this project in the\n"
 "                                “Construction Project” field. The tag can be changed later - the change is kept in the\n"
 "                                payment history."
-msgstr ""
-"To'lov Buxgalteriyada (bank yoki naqd) kiritiladi va hujjatdagi «Loyiha» "
-"maydonida shu loyiha tanlanadi. Belgini keyin ham o'zgartirsa bo'ladi - "
-"o'zgarish to'lov tarixida saqlanadi."
+msgstr "To'lov Buxgalteriyada (bank yoki naqd) kiritiladi va hujjatdagi «Loyiha» maydonida shu loyiha tanlanadi. Belgini keyin ham o'zgartirsa bo'ladi - o'zgarish to'lov tarixida saqlanadi."
 
 #. module: construction_project
 #: model_terms:ir.actions.act_window,help:construction_project.construction_payment_action
@@ -1997,10 +1673,7 @@ msgid ""
 "Payments are entered in Accounting (bank or cash): choose the project in the “Construction\n"
 "               Project” field of the payment and it shows here and in the vendor ledger. The project can be\n"
 "               changed after the payment is posted."
-msgstr ""
-"To'lov Buxgalteriyada (bank yoki naqd) kiritiladi: hujjatdagi «Loyiha» "
-"maydonida loyihani tanlang - to'lov shu yerda va sverkada ko'rinadi. "
-"Loyihani to'lov tasdiqlangandan keyin ham o'zgartirsa bo'ladi."
+msgstr "To'lov Buxgalteriyada (bank yoki naqd) kiritiladi: hujjatdagi «Loyiha» maydonida loyihani tanlang - to'lov shu yerda va sverkada ko'rinadi. Loyihani to'lov tasdiqlangandan keyin ham o'zgartirsa bo'ladi."
 
 #. module: construction_project
 #. odoo-python
@@ -2021,10 +1694,7 @@ msgid "Permits and Paperwork"
 msgstr "Ruxsatnomalar va hujjatlar"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__amount
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__planned
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__planned
-#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__draft
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__amount model:ir.model.fields,field_description:construction_project.field_construction_budget_report__planned model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__planned model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__draft
 msgid "Planned"
 msgstr "Reja"
 
@@ -2044,9 +1714,7 @@ msgid "Print"
 msgstr "Chop etish"
 
 #. module: construction_project
-#: model:ir.model,name:construction_project.model_product_template
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__product_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__product_id
+#: model:ir.model,name:construction_project.model_product_template model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__product_id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__product_id
 msgid "Product"
 msgstr "Mahsulot"
 
@@ -2056,21 +1724,7 @@ msgid "Production Count"
 msgstr "Paketlar soni"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__name
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__project_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__project_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_search
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__project_id model:ir.model.fields,field_description:construction_project.field_construction_budget_report__project_id model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__project_id model:ir.model.fields,field_description:construction_project.field_construction_project__name model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__project_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__project_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__project_id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__project_id model:ir.model.fields,field_description:construction_project.field_construction_service_report__project_id model:ir.model.fields,field_description:construction_project.field_construction_service_share__project_id model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__project_id model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__project_id model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_search model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
 msgid "Project"
 msgstr "Loyiha"
 
@@ -2080,8 +1734,7 @@ msgid "Project Cost"
 msgstr "Loyiha xarajati"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__currency_id
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__currency_id model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_currency_id
 msgid "Project Currency"
 msgstr "Loyiha valyutasi"
 
@@ -2091,19 +1744,17 @@ msgid "Project Location"
 msgstr "Loyiha lokatsiyasi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__user_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__user_id model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
 msgid "Project Manager"
 msgstr "Loyiha rahbari"
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
+#: model:product.category,name:construction_project.product_category_material model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
 msgid "Project Materials"
 msgstr "Loyiha materiallari"
 
 #. module: construction_project
-#: model:ir.actions.act_window,name:construction_project.construction_payment_action
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__payment_line_ids
+#: model:ir.actions.act_window,name:construction_project.construction_payment_action model:ir.model.fields,field_description:construction_project.field_construction_project__payment_line_ids
 msgid "Project Payments"
 msgstr "Loyiha to'lovlari"
 
@@ -2131,27 +1782,18 @@ msgstr "Loyiha to'lovlari, kompaniya valyutasida."
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/construction_project.py:0
-msgid ""
-"Project “%s” has confirmed documents. Cancel them first or finish the "
-"project with “Close Project”."
-msgstr ""
-"«%s» loyihasida tasdiqlangan hujjatlar bor. Avval ularni bekor qiling yoki "
-"loyihani «Loyihani yopish» orqali yakunlang."
+msgid "Project “%s” has confirmed documents. Cancel them first or finish the project with “Close Project”."
+msgstr "«%s» loyihasida tasdiqlangan hujjatlar bor. Avval ularni bekor qiling yoki loyihani «Loyihani yopish» orqali yakunlang."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/construction_project.py:0
-msgid ""
-"Project “%s” has documents and cannot be deleted. An administrator can "
-"cancel it."
-msgstr ""
-"«%s» loyihasida hujjatlar bor - uni o'chirib bo'lmaydi. Administrator uni "
-"bekor qilishi mumkin."
+msgid "Project “%s” has documents and cannot be deleted. An administrator can cancel it."
+msgstr "«%s» loyihasida hujjatlar bor - uni o'chirib bo'lmaydi. Administrator uni bekor qilishi mumkin."
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/construction_project.py:0
-#: code:addons/construction_project/models/purchase_order.py:0
+#: code:addons/construction_project/models/construction_project.py:0 code:addons/construction_project/models/purchase_order.py:0
 msgid "Project “%s” is closed or cancelled."
 msgstr "«%s» loyihasi yopilgan yoki bekor qilingan."
 
@@ -2166,19 +1808,12 @@ msgid "Purchase Count"
 msgstr "Xaridlar soni"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__po_line_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__po_line_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__line_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__line_id
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__po_line_id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__po_line_id model:ir.model.fields,field_description:construction_project.field_construction_service_report__line_id model:ir.model.fields,field_description:construction_project.field_construction_service_share__line_id model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
 msgid "Purchase Line"
 msgstr "Xarid qatori"
 
 #. module: construction_project
-#: model:ir.model,name:construction_project.model_purchase_order
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__purchase_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__purchase_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+#: model:ir.model,name:construction_project.model_purchase_order model:ir.model.fields,field_description:construction_project.field_construction_service_report__purchase_id model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__purchase_id model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
 msgid "Purchase Order"
 msgstr "Xarid buyurtmasi"
 
@@ -2209,14 +1844,12 @@ msgid "Purchase orders not confirmed: %s."
 msgstr "Tasdiqlanmagan xarid buyurtmalari: %s."
 
 #. module: construction_project
-#: model:ir.ui.menu,name:construction_project.menu_construction_purchase
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.ui.menu,name:construction_project.menu_construction_purchase model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Purchases"
 msgstr "Xaridlar"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_purchase_line_ids
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_purchase_line_ids model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
 msgid "Purchases Linked to the Package"
 msgstr "Paketga to'liq bog'langan xaridlar"
 
@@ -2225,6 +1858,11 @@ msgstr "Paketga to'liq bog'langan xaridlar"
 #: code:addons/construction_project/models/construction_project.py:0
 msgid "Purchases: %s"
 msgstr "Xaridlar: %s"
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_stock_quant
+msgid "Quant"
+msgstr "Qoldiq"
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__quantity
@@ -2242,21 +1880,13 @@ msgid "Quantity: Done"
 msgstr "Hajmi: bajarildi"
 
 #. module: construction_project
-#: model:ir.model,name:construction_project.model_stock_quant
-msgid "Quants"
-msgstr "Qoldiqlar"
-
-#. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
 msgid "Quotation or invoice number"
 msgstr "Taklif yoki hisob-faktura raqami"
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/construction_project.py:0
-#: code:addons/construction_project/wizard/receive_wizard.py:0
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
+#: code:addons/construction_project/models/construction_project.py:0 code:addons/construction_project/wizard/receive_wizard.py:0 model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
 msgid "Receive"
 msgstr "Qabul qilish"
 
@@ -2277,12 +1907,7 @@ msgid "Receive: %s"
 msgstr "Qabul qilish: %s"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__received_total
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__qty_received
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__received
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
-#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__received_total model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__qty_received model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__received model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
 msgid "Received"
 msgstr "Qabul qilindi"
 
@@ -2306,9 +1931,7 @@ msgstr "Qabul qilingan (soliq bilan)"
 msgid ""
 "Received = consumed + on hand in the location.\n"
 "                                Materials should not wait in stock: use them in work packages."
-msgstr ""
-"Qabul qilingan = sarf qilingan + lokatsiyadagi qoldiq. Qoldiq omborda yotib "
-"qolmasligi kerak: uni ish paketlarida ishlating."
+msgstr "Qabul qilingan = sarf qilingan + lokatsiyadagi qoldiq. Qoldiq omborda yotib qolmasligi kerak: uni ish paketlarida ishlating."
 
 #. module: construction_project
 #. odoo-python
@@ -2330,20 +1953,12 @@ msgstr "Qabul qilindi: %s."
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/construction_project.py:0
-#: model:ir.actions.act_window,name:construction_project.construction_statement_wizard_action
-#: model:ir.actions.report,name:construction_project.action_report_construction_statement
-#: model:ir.model,name:construction_project.model_construction_statement_wizard
-#: model:ir.ui.menu,name:construction_project.menu_construction_report_statement
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+#: code:addons/construction_project/models/construction_project.py:0 model:ir.actions.act_window,name:construction_project.construction_statement_wizard_action model:ir.actions.report,name:construction_project.action_report_construction_statement model:ir.model,name:construction_project.model_construction_statement_wizard model:ir.ui.menu,name:construction_project.menu_construction_report_statement model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
 msgid "Reconciliation Statement"
 msgstr "Akt sverki"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__remaining
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__remaining
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__remaining model:ir.model.fields,field_description:construction_project.field_construction_budget_report__remaining
 msgid "Remaining"
 msgstr "Qoldiq"
 
@@ -2371,23 +1986,16 @@ msgstr "Mas'ul foydalanuvchi"
 #. odoo-python
 #: code:addons/construction_project/wizard/close_wizard.py:0
 msgid "Review the warnings and tick “I have seen the warnings, close anyway”."
-msgstr ""
-"Ogohlantirishlarni ko'rib chiqing va «Ogohlantirishlarni ko'rdim, baribir "
-"yopilsin» belgisini qo'ying."
+msgstr "Ogohlantirishlarni ko'rib chiqing va «Ogohlantirishlarni ko'rdim, baribir yopilsin» belgisini qo'ying."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_vendor_ledger__balance
-msgid ""
-"Running balance: positive - we owe the vendor; negative - an advance was "
-"paid to the vendor."
-msgstr ""
-"Yig'ma qoldiq: musbat - biz qarzdormiz; manfiy - kontragentga avans "
-"berilgan."
+msgid "Running balance: positive - we owe the vendor; negative - an advance was paid to the vendor."
+msgstr "Yig'ma qoldiq: musbat - biz qarzdormiz; manfiy - kontragentga avans berilgan."
 
 #. module: construction_project
 #: model:res.groups,comment:construction_project.group_construction_user
-msgid ""
-"Runs construction projects: purchase orders, receipts and work packages."
+msgid "Runs construction projects: purchase orders, receipts and work packages."
 msgstr "Loyihalarni yuritadi: xarid buyurtmalari, qabul va ish paketlari."
 
 #. module: construction_project
@@ -2406,16 +2014,12 @@ msgid "Save as Draft"
 msgstr "Qoralama saqlash"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__sequence
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__sequence
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__sequence model:ir.model.fields,field_description:construction_project.field_construction_cost_category__sequence
 msgid "Sequence"
 msgstr "Tartib"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__product_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__product_id
-#: model:ir.model.fields.selection,name:construction_project.selection__construction_cost_category__type__service
-#: model:ir.model.fields.selection,name:construction_project.selection__construction_service_report__product_type__service
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__product_id model:ir.model.fields,field_description:construction_project.field_construction_service_share__product_id model:ir.model.fields.selection,name:construction_project.selection__construction_cost_category__type__service model:ir.model.fields.selection,name:construction_project.selection__construction_service_report__product_type__service
 msgid "Service"
 msgstr "Xizmat"
 
@@ -2435,10 +2039,7 @@ msgid "Service Share of a Work Package"
 msgstr "Xizmatning ish paketlariga taqsimoti"
 
 #. module: construction_project
-#: model:ir.actions.act_window,name:construction_project.construction_service_report_action
-#: model:ir.ui.menu,name:construction_project.menu_construction_report_service
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_pivot
+#: model:ir.actions.act_window,name:construction_project.construction_service_report_action model:ir.ui.menu,name:construction_project.menu_construction_report_service model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_pivot
 msgid "Service Status"
 msgstr "Xizmatlar holati"
 
@@ -2449,9 +2050,7 @@ msgid "Service added: %s"
 msgstr "Xizmat qo'shildi: %s"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__service_report_ids
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__service_report_ids model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
 msgid "Services"
 msgstr "Xizmatlar"
 
@@ -2477,16 +2076,11 @@ msgstr "Foizda berilgan xizmatlar (shu paket ulushi)"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_mrp_production__construction_service_at_done
-msgid ""
-"Services added to the finished package value when it was finished. Services "
-"received later are added to the package cost separately."
-msgstr ""
-"Paket tugallanganda tayyor paket qiymatiga qo'shilgan xizmatlar. Keyin qabul"
-" qilingan xizmatlar paket tannarxiga alohida qo'shib hisoblanadi."
+msgid "Services added to the finished package value when it was finished. Services received later are added to the package cost separately."
+msgstr "Paket tugallanganda tayyor paket qiymatiga qo'shilgan xizmatlar. Keyin qabul qilingan xizmatlar paket tannarxiga alohida qo'shib hisoblanadi."
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Services and equipment in the actual cost"
 msgstr "Faktdagi xizmat va jihozlar"
 
@@ -2495,10 +2089,7 @@ msgstr "Faktdagi xizmat va jihozlar"
 msgid ""
 "Services and equipment on confirmed project purchase orders show here: how much is contracted,\n"
 "               how much is done, what is left and how much is paid."
-msgstr ""
-"Loyihaga bog'langan xarid buyurtmasidagi xizmat va jihozlar tasdiqlangandan "
-"keyin shu yerda ko'rinadi: qancha shartnoma qilingan, qanchasi bajarilgan, "
-"qanchasi qolgan va qancha to'langan."
+msgstr "Loyihaga bog'langan xarid buyurtmasidagi xizmat va jihozlar tasdiqlangandan keyin shu yerda ko'rinadi: qancha shartnoma qilingan, qanchasi bajarilgan, qanchasi qolgan va qancha to'langan."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
@@ -2508,22 +2099,12 @@ msgid ""
 "                    to this package - the rest stays free for the next packages. The work done goes to the package\n"
 "                    cost in this percentage. If a service is missing here: when buying it, leave “Work Package”\n"
 "                    empty on the line and choose the “Construction and Repair Work” category."
-msgstr ""
-"Loyihada sotib olingan, hali hech bir paketga berilmagan xizmatlar (masalan,"
-" ustaning butun do'kon uchun umumiy shartnomasi). «Shu paketga» ustuniga "
-"xizmatning necha foizi shu paketga tegishli ekanini yozing - qolgani keyingi"
-" paketlar uchun bo'sh qoladi. Bajarilgan ish shu foizda paket tannarxiga "
-"tushadi. Ro'yxatda xizmat bo'lmasa: xarid qilayotganda qatorda «Ish "
-"paketi»ni bo'sh qoldirib, «Qurilish va ta'mir ishlari» moddasini tanlang."
+msgstr "Loyihada sotib olingan, hali hech bir paketga berilmagan xizmatlar (masalan, ustaning butun do'kon uchun umumiy shartnomasi). «Shu paketga» ustuniga xizmatning necha foizi shu paketga tegishli ekanini yozing - qolgani keyingi paketlar uchun bo'sh qoladi. Bajarilgan ish shu foizda paket tannarxiga tushadi. Ro'yxatda xizmat bo'lmasa: xarid qilayotganda qatorda «Ish paketi»ni bo'sh qoldirib, «Qurilish va ta'mir ishlari» moddasini tanlang."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_project__package_wip_cost
-msgid ""
-"Services received for work packages that are not finished yet. Materials "
-"become cost when the package is finished."
-msgstr ""
-"Hali tugallanmagan ish paketlari uchun qabul qilingan xizmatlar. Materiallar"
-" paket tugallanganda sarf qilinadi."
+msgid "Services received for work packages that are not finished yet. Materials become cost when the package is finished."
+msgstr "Hali tugallanmagan ish paketlari uchun qabul qilingan xizmatlar. Materiallar paket tugallanganda sarf qilinadi."
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_service_cost
@@ -2536,26 +2117,19 @@ msgid "Services: Left to Do"
 msgstr "Xizmatlar: bajarilishi qoldi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__share
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__percent
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__share model:ir.model.fields,field_description:construction_project.field_construction_service_share__percent
 msgid "Share (%)"
 msgstr "Ulushi (%)"
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__free_percent
-#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_free_percent
-msgid ""
-"Share not given to any work package yet: give it with “Add Service” on the "
-"package."
-msgstr ""
-"Hali hech bir ish paketiga berilmagan ulush: paketdagi «Xizmat qo'shish» "
-"orqali beriladi."
+#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__free_percent model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_free_percent
+msgid "Share not given to any work package yet: give it with “Add Service” on the package."
+msgstr "Hali hech bir ish paketiga berilmagan ulush: paketdagi «Xizmat qo'shish» orqali beriladi."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_purchase_order__construction_received_percent
 msgid "Share of the order amount already received (goods and services)."
-msgstr ""
-"Buyurtma summasining qancha qismi qabul qilingan (tovar va xizmatlar)."
+msgstr "Buyurtma summasining qancha qismi qabul qilingan (tovar va xizmatlar)."
 
 #. module: construction_project
 #. odoo-python
@@ -2575,12 +2149,8 @@ msgstr "Ekranda ko'rish"
 
 #. module: construction_project
 #: model_terms:ir.actions.act_window,help:construction_project.construction_budget_report_action
-msgid ""
-"Shows here once a budget is entered, purchases are received and work "
-"packages are finished."
-msgstr ""
-"Byudjet kiritilgandan, xaridlar qabul qilingandan va ish paketlari "
-"tugallangandan keyin shu yerda ko'rinadi."
+msgid "Shows here once a budget is entered, purchases are received and work packages are finished."
+msgstr "Byudjet kiritilgandan, xaridlar qabul qilingandan va ish paketlari tugallangandan keyin shu yerda ko'rinadi."
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_project__address
@@ -2594,16 +2164,11 @@ msgstr "Hozirgacha ketgan"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_mrp_production__construction_total_cost
-msgid ""
-"Spent so far: consumed materials (in progress: estimate of the components) "
-"and services done."
-msgstr ""
-"Hozirgacha ketgan: sarflangan materiallar (jarayonda - komponentlar taxmini)"
-" va bajarilgan xizmatlar."
+msgid "Spent so far: consumed materials (in progress: estimate of the components) and services done."
+msgstr "Hozirgacha ketgan: sarflangan materiallar (jarayonda - komponentlar taxmini) va bajarilgan xizmatlar."
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_form_construction
-#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_form_construction model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
 msgid "Split between Packages"
 msgstr "Paketlarga bo'lish"
 
@@ -2624,8 +2189,7 @@ msgid "Split between several work packages by percentage"
 msgstr "Bir nechta ish paketiga foizda bo'lish"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__date_start
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__date_start model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Start"
 msgstr "Boshlash"
 
@@ -2635,8 +2199,7 @@ msgid "Start Date"
 msgstr "Boshlanish sanasi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__state
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__state model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
 msgid "Status"
 msgstr "Holati"
 
@@ -2655,11 +2218,8 @@ msgstr ""
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_project__service_report_ids
-msgid ""
-"Status of services and equipment: contracted, done, left to do, paid, owed."
-msgstr ""
-"Xizmat va jihozlar holati: shartnoma, bajarildi, bajarilishi qoldi, "
-"to'landi, qarz."
+msgid "Status of services and equipment: contracted, done, left to do, paid, owed."
+msgstr "Xizmat va jihozlar holati: shartnoma, bajarildi, bajarilishi qoldi, to'landi, qarz."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
@@ -2697,28 +2257,18 @@ msgstr "Byudjetdan oshib ketilgan: %s."
 #. odoo-python
 #: code:addons/construction_project/wizard/package_wizard.py:0
 msgid "The company has no manufacturing operation type (Manufacturing)."
-msgstr ""
-"Kompaniyada ishlab chiqarish operatsiyasi turi topilmadi (Manufacturing)."
+msgstr "Kompaniyada ishlab chiqarish operatsiyasi turi topilmadi (Manufacturing)."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/mrp_production.py:0
-msgid ""
-"The components of “%(package)s” must be taken from the project location "
-"(%(location)s)."
-msgstr ""
-"«%(package)s» komponentlari loyiha lokatsiyasidan olinishi kerak "
-"(%(location)s)."
+msgid "The components of “%(package)s” must be taken from the project location (%(location)s)."
+msgstr "«%(package)s» komponentlari loyiha lokatsiyasidan olinishi kerak (%(location)s)."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_package_finish_wizard__service_cost
-#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_service_cost
-msgid ""
-"The done part of the services linked to (or split to) the package, without "
-"taxes."
-msgstr ""
-"Paketga bog'langan (yoki foizda bo'lingan) xizmatlarning bajarilgan qismi, "
-"soliqsiz."
+#: model:ir.model.fields,help:construction_project.field_construction_package_finish_wizard__service_cost model:ir.model.fields,help:construction_project.field_mrp_production__construction_service_cost
+msgid "The done part of the services linked to (or split to) the package, without taxes."
+msgstr "Paketga bog'langan (yoki foizda bo'lingan) xizmatlarning bajarilgan qismi, soliqsiz."
 
 #. module: construction_project
 #. odoo-python
@@ -2733,12 +2283,8 @@ msgstr "Paket tannarxi loyiha byudjetining shu moddasiga tushadi."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_service_report__paid_amount
-msgid ""
-"The part of the payments of the order that falls on this line (in proportion"
-" to its amount)."
-msgstr ""
-"Buyurtmaga qilingan to'lovlarning shu qatorga to'g'ri keladigan ulushi "
-"(summasiga mutanosib)."
+msgid "The part of the payments of the order that falls on this line (in proportion to its amount)."
+msgstr "Buyurtmaga qilingan to'lovlarning shu qatorga to'g'ri keladigan ulushi (summasiga mutanosib)."
 
 #. module: construction_project
 #. odoo-python
@@ -2759,8 +2305,7 @@ msgstr "Loyiha allaqachon yopilgan yoki bekor qilingan."
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_account_payment__construction_project_id
 msgid "The project this payment is for. It can be changed after posting."
-msgstr ""
-"To'lov qaysi loyiha uchun. Tasdiqlangandan keyin ham o'zgartirsa bo'ladi."
+msgstr "To'lov qaysi loyiha uchun. Tasdiqlangandan keyin ham o'zgartirsa bo'ladi."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
@@ -2769,11 +2314,8 @@ msgstr "Loyiha bekor qilinadi. Davom etasizmi?"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_project__location_id
-msgid ""
-"The project's place in the warehouse; it holds “Materials” and “Built "
-"Packages”."
-msgstr ""
-"Loyihaning ombordagi joyi: ichida «Materiallar» va «Qurilgan paketlar»."
+msgid "The project's place in the warehouse; it holds “Materials” and “Built Packages”."
+msgstr "Loyihaning ombordagi joyi: ichida «Materiallar» va «Qurilgan paketlar»."
 
 #. module: construction_project
 #. odoo-python
@@ -2783,8 +2325,7 @@ msgstr "«%s» qatorida soni noldan katta bo'lishi kerak."
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/mrp_production.py:0
-#: code:addons/construction_project/wizard/package_wizards.py:0
+#: code:addons/construction_project/models/mrp_production.py:0 code:addons/construction_project/wizard/package_wizards.py:0
 msgid "The work package is already closed."
 msgstr "Ish paketi allaqachon yopilgan."
 
@@ -2795,14 +2336,8 @@ msgstr "Bu modda loyiha byudjetida allaqachon bor."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_package_finish_wizard_line__planned
-msgid ""
-"This is the quantity of product that is planned to be moved.Lowering this "
-"quantity does not generate a backorder.Changing this quantity on assigned "
-"moves affects the product reservation, and should be done with care."
-msgstr ""
-"Bu - ko'chirilishi rejalashtirilgan mahsulot miqdori. Uni kamaytirish qoldiq"
-" buyurtma yaratmaydi. Band qilingan harakatlarda bu miqdorni o'zgartirish "
-"mahsulot bandligiga ta'sir qiladi, ehtiyotkorlik bilan o'zgartiring."
+msgid "This is the quantity of product that is planned to be moved.Lowering this quantity does not generate a backorder.Changing this quantity on assigned moves affects the product reservation, and should be done with care."
+msgstr "Bu - ko'chirilishi rejalashtirilgan mahsulot miqdori. Uni kamaytirish qoldiq buyurtma yaratmaydi. Band qilingan harakatlarda bu miqdorni o'zgartirish mahsulot bandligiga ta'sir qiladi, ehtiyotkorlik bilan o'zgartiring."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_service_share__contract_amount
@@ -2825,16 +2360,7 @@ msgid "To This Package (%)"
 msgstr "Shu paketga (%)"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__amount_total
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction
-#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__amount_total model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
 msgid "Total"
 msgstr "Jami"
 
@@ -2854,11 +2380,7 @@ msgid "Turnover"
 msgstr "Jami aylanma"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__type
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__product_type
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__product_type
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__doc_type
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_cost_category_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__type model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__product_type model:ir.model.fields,field_description:construction_project.field_construction_service_report__product_type model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__doc_type model_terms:ir.ui.view,arch_db:construction_project.construction_cost_category_view_search
 msgid "Type"
 msgstr "Turi"
 
@@ -2879,10 +2401,7 @@ msgid "Unfinished work packages: %s."
 msgstr "Tugallanmagan ish paketlari: %s."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__uom_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__uom_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__uom_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__uom_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__uom_id model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__uom_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__uom_id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__uom_id
 msgid "Unit"
 msgstr "Birlik"
 
@@ -2892,20 +2411,15 @@ msgid "Unit Price"
 msgstr "Narxi"
 
 #. module: construction_project
-#: model:ir.actions.act_window,name:construction_project.construction_material_quant_action
-#: model:ir.ui.menu,name:construction_project.menu_construction_report_material
+#: model:ir.actions.act_window,name:construction_project.construction_material_quant_action model:ir.ui.menu,name:construction_project.menu_construction_report_material
 msgid "Unused Materials"
 msgstr "Ishlatilmagan materiallar"
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/wizard/close_wizard.py:0
-msgid ""
-"Unused material is left in the project location (%s). Move it to another "
-"project or to the main stock, or scrap it."
-msgstr ""
-"Loyiha lokatsiyasida ishlatilmagan material bor (%s). Uni boshqa loyihaga "
-"yoki asosiy omborga o'tkazing, yoki hisobdan chiqaring."
+msgid "Unused material is left in the project location (%s). Move it to another project or to the main stock, or scrap it."
+msgstr "Loyiha lokatsiyasida ishlatilmagan material bor (%s). Uni boshqa loyihaga yoki asosiy omborga o'tkazing, yoki hisobdan chiqaring."
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__percent
@@ -2929,42 +2443,21 @@ msgstr "Paketga haqiqatda sarf qilingan materiallar qiymati."
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_received_total
-msgid ""
-"Value of the received quantity with taxes, in company currency: vendor "
-"ledger."
-msgstr ""
-"Qabul qilingan miqdor qiymati, soliq bilan, kompaniya valyutasida - sverka "
-"uchun."
+msgid "Value of the received quantity with taxes, in company currency: vendor ledger."
+msgstr "Qabul qilingan miqdor qiymati, soliq bilan, kompaniya valyutasida - sverka uchun."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__done_amount
-#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_received_amount
-msgid ""
-"Value of the received quantity without taxes, in company currency: project "
-"cost."
-msgstr ""
-"Qabul qilingan miqdor qiymati, soliqsiz, kompaniya valyutasida - loyiha "
-"tannarxi uchun."
+#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__done_amount model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_received_amount
+msgid "Value of the received quantity without taxes, in company currency: project cost."
+msgstr "Qabul qilingan miqdor qiymati, soliqsiz, kompaniya valyutasida - loyiha tannarxi uchun."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__partner_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__partner_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__partner_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__partner_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__partner_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__partner_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__partner_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__partner_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__partner_id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__partner_id model:ir.model.fields,field_description:construction_project.field_construction_service_report__partner_id model:ir.model.fields,field_description:construction_project.field_construction_service_share__partner_id model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__partner_id model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__partner_id model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
 msgid "Vendor"
 msgstr "Kontragent"
 
 #. module: construction_project
-#: model:ir.actions.act_window,name:construction_project.construction_vendor_ledger_action
-#: model:ir.ui.menu,name:construction_project.menu_construction_report_ledger
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_pivot
+#: model:ir.actions.act_window,name:construction_project.construction_vendor_ledger_action model:ir.ui.menu,name:construction_project.menu_construction_report_ledger model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_pivot
 msgid "Vendor Ledger"
 msgstr "Sverka"
 
@@ -2991,17 +2484,13 @@ msgid "Vendors are not fully paid: %s."
 msgstr "Kontragentlarga to'lanmagan qarz bor: %s."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_project__debt_total
-#: model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__debt_total
+#: model:ir.model.fields,help:construction_project.field_construction_project__debt_total model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__debt_total
 msgid "Vendors who delivered goods or services that are not fully paid."
-msgstr ""
-"Tovar yoki xizmatni bergan, lekin puli to'liq to'lanmagan kontragentlar."
+msgstr "Tovar yoki xizmatni bergan, lekin puli to'liq to'lanmagan kontragentlar."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_project__advance_total
-#: model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__advance_total
-msgid ""
-"Vendors who were paid but have not delivered the goods or services yet."
+#: model:ir.model.fields,help:construction_project.field_construction_project__advance_total model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__advance_total
+msgid "Vendors who were paid but have not delivered the goods or services yet."
 msgstr "Pul olgan, lekin hali tovar yoki xizmat bilan yopmagan kontragentlar."
 
 #. module: construction_project
@@ -3020,22 +2509,9 @@ msgid "Warnings"
 msgstr "Ogohlantirishlar"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__debt_total
-#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__debt_total
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__debt
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__debt_total model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__debt_total model:ir.model.fields,field_description:construction_project.field_construction_service_report__debt model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
 msgid "We Owe"
 msgstr "Bizning qarzimiz"
-
-#. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__website_message_ids
-msgid "Website Messages"
-msgstr "Veb-sayt xabarlari"
-
-#. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_project__website_message_ids
-msgid "Website communication history"
-msgstr "Veb-sayt orqali yozishmalar tarixi"
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
@@ -3044,13 +2520,8 @@ msgstr "Loyiha qanchaga tushmoqda"
 
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_share_ids
-msgid ""
-"When one service belongs to several work packages: the share of each package"
-" in percent. The amount done goes to the packages' cost in these "
-"percentages."
-msgstr ""
-"Bitta xizmat bir nechta ish paketiga tegishli bo'lsa: har bir paket ulushi "
-"foizda. Bajarilgan summa shu foizlarda paketlar tannarxiga tushadi."
+msgid "When one service belongs to several work packages: the share of each package in percent. The amount done goes to the packages' cost in these percentages."
+msgstr "Bitta xizmat bir nechta ish paketiga tegishli bo'lsa: har bir paket ulushi foizda. Bajarilgan summa shu foizlarda paketlar tannarxiga tushadi."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
@@ -3058,11 +2529,7 @@ msgid "Who you buy from"
 msgstr "Kimdan sotib olinadi"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__wizard_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__wizard_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__wizard_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__wizard_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__wizard_id model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__wizard_id model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__wizard_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__wizard_id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__wizard_id
 msgid "Wizard"
 msgstr "Oyna"
 
@@ -3072,32 +2539,17 @@ msgid "Work Left to Do"
 msgstr "Bajarilishi qolgan"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__production_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__production_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__production_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__package_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__package_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__package_id
-#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__package_id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_package_id
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__production_id model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__production_id model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__production_id model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__package_id model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__package_id model:ir.model.fields,field_description:construction_project.field_construction_service_report__package_id model:ir.model.fields,field_description:construction_project.field_construction_service_share__package_id model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_package_id model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction
 msgid "Work Package"
 msgstr "Ish paketi"
 
 #. module: construction_project
-#: model:ir.ui.menu,name:construction_project.menu_construction_report_package
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction
+#: model:ir.ui.menu,name:construction_project.menu_construction_report_package model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction
 msgid "Work Package Costs"
 msgstr "Paketlar tannarxi"
 
 #. module: construction_project
-#: model:ir.actions.act_window,name:construction_project.construction_production_action
-#: model:ir.model.fields,field_description:construction_project.field_construction_project__production_ids
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_package_text
-#: model:ir.ui.menu,name:construction_project.menu_construction_production
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model:ir.actions.act_window,name:construction_project.construction_production_action model:ir.model.fields,field_description:construction_project.field_construction_project__production_ids model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_package_text model:ir.ui.menu,name:construction_project.menu_construction_production model:product.category,name:construction_project.product_category_package model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Work Packages"
 msgstr "Ish paketlari"
 
@@ -3110,23 +2562,17 @@ msgstr "Ish paketlari: %s"
 #. module: construction_project
 #: model:ir.model.fields,help:construction_project.field_construction_service_report__debt
 msgid "Work done (taxes included) - paid. Negative means an advance was paid."
-msgstr ""
-"Bajarilgan ish (soliq bilan) - to'langan. Manfiy bo'lsa - avans berilgan."
+msgstr "Bajarilgan ish (soliq bilan) - to'langan. Manfiy bo'lsa - avans berilgan."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/mrp_production.py:0
-msgid ""
-"Work package finished. Cost: <b>%(total)s</b> (materials %(materials)s, "
-"services %(services)s)."
-msgstr ""
-"Ish paketi tugallandi. Tannarx: <b>%(total)s</b> (materiallar %(materials)s,"
-" xizmatlar %(services)s)."
+msgid "Work package finished. Cost: <b>%(total)s</b> (materials %(materials)s, services %(services)s)."
+msgstr "Ish paketi tugallandi. Tannarx: <b>%(total)s</b> (materiallar %(materials)s, xizmatlar %(services)s)."
 
 #. module: construction_project
 #. odoo-python
-#: code:addons/construction_project/models/purchase_order.py:0
-#: code:addons/construction_project/models/service_share.py:0
+#: code:addons/construction_project/models/purchase_order.py:0 code:addons/construction_project/models/service_share.py:0
 msgid "Work package “%(package)s” does not belong to project “%(project)s”."
 msgstr "«%(package)s» ish paketi «%(project)s» loyihasiga tegishli emas."
 
@@ -3137,28 +2583,20 @@ msgid "Work package “%s” is already closed."
 msgstr "«%s» ish paketi allaqachon yopilgan."
 
 #. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list
-#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Work packages in the actual cost"
 msgstr "Faktdagi ish paketlari"
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/reports.py:0
-msgid ""
-"You are not allowed to open “%s” (payments are visible to accounting users)."
-msgstr ""
-"«%s» hujjatini ochish uchun huquqingiz yo'q (to'lovlarni buxgalteriya "
-"foydalanuvchilari ko'radi)."
+msgid "You are not allowed to open “%s” (payments are visible to accounting users)."
+msgstr "«%s» hujjatini ochish uchun huquqingiz yo'q (to'lovlarni buxgalteriya foydalanuvchilari ko'radi)."
 
 #. module: construction_project
-#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__partner_id
-#: model:ir.model.fields,help:construction_project.field_construction_receive_wizard_line__partner_id
-#: model:ir.model.fields,help:construction_project.field_construction_service_share__partner_id
+#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__partner_id model:ir.model.fields,help:construction_project.field_construction_receive_wizard_line__partner_id model:ir.model.fields,help:construction_project.field_construction_service_share__partner_id
 msgid "You can find a vendor by its Name, TIN, Email or Internal Reference."
-msgstr ""
-"Yetkazib beruvchini nomi, STIR, email yoki ichki kodi bo'yicha topish "
-"mumkin."
+msgstr "Yetkazib beruvchini nomi, STIR, email yoki ichki kodi bo'yicha topish mumkin."
 
 #. module: construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
@@ -3189,91 +2627,53 @@ msgstr "berilmagan %s%%"
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/purchase_order.py:0
-msgid ""
-"“%(line)s”: the package shares must not exceed 100%% in total (now "
-"%(total)s%%)."
-msgstr ""
-"«%(line)s»: paketlar ulushlari yig'indisi 100%% dan oshmasligi kerak (hozir "
-"%(total)s%%)."
+msgid "“%(line)s”: the package shares must not exceed 100%% in total (now %(total)s%%)."
+msgstr "«%(line)s»: paketlar ulushlari yig'indisi 100%% dan oshmasligi kerak (hozir %(total)s%%)."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/wizard/package_wizards.py:0
-msgid ""
-"“%(product)s” (%(order)s): %(free)s%% is free, you entered %(percent)s%%."
-msgstr ""
-"«%(product)s» (%(order)s): bo'sh %(free)s%%, siz %(percent)s%% yozdingiz."
+msgid "“%(product)s” (%(order)s): %(free)s%% is free, you entered %(percent)s%%."
+msgstr "«%(product)s» (%(order)s): bo'sh %(free)s%%, siz %(percent)s%% yozdingiz."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/wizard/receive_wizard.py:0
-msgid ""
-"“%(product)s” (%(order)s): %(remaining)s is expected, you entered %(qty)s. "
-"Order the extra quantity separately."
-msgstr ""
-"«%(product)s» (%(order)s): kutilayotgan %(remaining)s, siz %(qty)s "
-"yozdingiz. Ortiqchasini alohida buyurtma qiling."
+msgid "“%(product)s” (%(order)s): %(remaining)s is expected, you entered %(qty)s. Order the extra quantity separately."
+msgstr "«%(product)s» (%(order)s): kutilayotgan %(remaining)s, siz %(qty)s yozdingiz. Ortiqchasini alohida buyurtma qiling."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/purchase_order.py:0
-msgid ""
-"“%(product)s” is a stored product, but its category (“%(category)s”) uses "
-"the standard price. Move the product to the “Project Materials” category so "
-"that project materials are valued at their purchase price."
-msgstr ""
-"«%(product)s» omborda saqlanadigan mahsulot, lekin uning toifasi "
-"(«%(category)s») standart narx bilan baholanadi. Loyiha materiallari xarid "
-"narxida hisoblanishi uchun mahsulotni «Loyiha materiallari» toifasiga "
-"o'tkazing."
+msgid "“%(product)s” is a stored product, but its category (“%(category)s”) uses the standard price. Move the product to the “Project Materials” category so that project materials are valued at their purchase price."
+msgstr "«%(product)s» omborda saqlanadigan mahsulot, lekin uning toifasi («%(category)s») standart narx bilan baholanadi. Loyiha materiallari xarid narxida hisoblanishi uchun mahsulotni «Loyiha materiallari» toifasiga o'tkazing."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/wizard/package_wizards.py:0
-msgid ""
-"“%(product)s”: %(available)s is free in the location, you entered %(qty)s."
-msgstr ""
-"«%(product)s»: lokatsiyada bo'sh %(available)s bor, siz %(qty)s yozdingiz."
+msgid "“%(product)s”: %(available)s is free in the location, you entered %(qty)s."
+msgstr "«%(product)s»: lokatsiyada bo'sh %(available)s bor, siz %(qty)s yozdingiz."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/wizard/package_wizards.py:0
-msgid ""
-"“%(product)s”: %(available)s is in the location, %(qty)s entered as "
-"consumed."
+msgid "“%(product)s”: %(available)s is in the location, %(qty)s entered as consumed."
 msgstr "«%(product)s»: lokatsiyada %(available)s bor, sarf %(qty)s yozilgan."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/budget_line.py:0
-msgid ""
-"“%s” is a material category: do not put it in the budget. Materials are "
-"counted in the construction work category."
-msgstr ""
-"«%s» material moddasi - uni byudjetga kiritmang. Materiallar qurilish ishi "
-"moddasida hisobga olinadi."
+msgid "“%s” is a material category: do not put it in the budget. Materials are counted in the construction work category."
+msgstr "«%s» material moddasi - uni byudjetga kiritmang. Materiallar qurilish ishi moddasida hisobga olinadi."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/purchase_order.py:0
-msgid ""
-"“%s” is a stored material: it is not split between packages by percentage - "
-"a package takes the quantity it needs from the location (“Add Material”)."
-msgstr ""
-"«%s» omborda saqlanadigan material: u paketlarga foizda bo'linmaydi - paket "
-"kerakli miqdorni lokatsiyadan oladi («Material qo'shish»)."
+msgid "“%s” is a stored material: it is not split between packages by percentage - a package takes the quantity it needs from the location (“Add Material”)."
+msgstr "«%s» omborda saqlanadigan material: u paketlarga foizda bo'linmaydi - paket kerakli miqdorni lokatsiyadan oladi («Material qo'shish»)."
 
 #. module: construction_project
 #. odoo-python
 #: code:addons/construction_project/models/purchase_order.py:0
-msgid ""
-"“%s”: a line is linked either to one work package or split between several "
-"packages by percentage, not both."
-msgstr ""
-"«%s»: qator yo bitta ish paketiga, yo foizda bir nechta paketga bog'lanadi -"
-" ikkalasi birga bo'lmaydi."
-
-#. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
-msgid "Finish Package"
-msgstr "Paketni yakunlash"
+msgid "“%s”: a line is linked either to one work package or split between several packages by percentage, not both."
+msgstr "«%s»: qator yo bitta ish paketiga, yo foizda bir nechta paketga bog'lanadi - ikkalasi birga bo'lmaydi."

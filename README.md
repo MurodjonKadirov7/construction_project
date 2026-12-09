@@ -1,6 +1,6 @@
 # Construction Project Costing
 
-A free Odoo 19 module for projects such as opening a new shop or branch:
+A free Odoo 20 module for projects such as opening a new shop or branch:
 purchases, inventory and manufacturing under one project, with the budget
 against the actual cost, the cost of every part of the build and a vendor
 ledger of debts and advances.
@@ -30,7 +30,7 @@ ledger of debts and advances.
 
 Requirements and languages:
 
-- Odoo 19 Community and Enterprise. Depends on `account`, `mail`,
+- Odoo 20 Community and Enterprise. Depends on `account`, `mail`,
   `product`, `purchase_stock` and `mrp_account`.
 - Translations: English, Russian, Uzbek.
 

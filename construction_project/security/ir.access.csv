@@ -1,0 +1,41 @@
+id,name,model_id,group_id/id,operation,domain
+access_construction_project_user,construction.project user,construction.project,group_construction_user,cru,
+access_construction_project_manager,construction.project manager,construction.project,group_construction_manager,crud,
+access_construction_project_purchase,construction.project purchase,construction.project,purchase.group_purchase_user,r,
+access_construction_project_stock,construction.project stock,construction.project,stock.group_stock_user,r,
+access_construction_project_mrp,construction.project mrp,construction.project,mrp.group_mrp_user,r,
+access_construction_project_account,construction.project account,construction.project,account.group_account_invoice,r,
+access_construction_cost_category_user,construction.cost.category user,construction.cost.category,group_construction_user,r,
+access_construction_cost_category_manager,construction.cost.category manager,construction.cost.category,group_construction_manager,crud,
+access_construction_cost_category_purchase,construction.cost.category purchase,construction.cost.category,purchase.group_purchase_user,r,
+access_construction_cost_category_stock,construction.cost.category stock,construction.cost.category,stock.group_stock_user,r,
+access_construction_cost_category_mrp,construction.cost.category mrp,construction.cost.category,mrp.group_mrp_user,r,
+access_construction_budget_line_user,construction.budget.line user,construction.budget.line,group_construction_user,crud,
+access_construction_budget_report_user,construction.budget.report user,construction.budget.report,group_construction_user,r,
+access_construction_vendor_ledger_user,construction.vendor.ledger user,construction.vendor.ledger,group_construction_user,r,
+access_construction_service_share_user,construction.service.share user,construction.service.share,group_construction_user,crud,
+access_construction_service_share_purchase,construction.service.share purchase,construction.service.share,purchase.group_purchase_user,crud,
+access_construction_service_share_mrp,construction.service.share mrp,construction.service.share,mrp.group_mrp_user,r,
+access_construction_service_report_user,construction.service.report user,construction.service.report,group_construction_user,r,
+access_construction_product_template_manager,product.template construction manager,product.template,group_construction_manager,cru,
+access_construction_product_product_manager,product.product construction manager,product.product,group_construction_manager,cru,
+access_construction_package_wizard_user,construction.package.wizard user,construction.package.wizard,group_construction_user,cru,
+access_construction_package_material_wizard_user,construction.package.material.wizard user,construction.package.material.wizard,group_construction_user,crud,
+access_construction_package_material_wizard_line_user,construction.package.material.wizard.line user,construction.package.material.wizard.line,group_construction_user,crud,
+access_construction_package_finish_wizard_user,construction.package.finish.wizard user,construction.package.finish.wizard,group_construction_user,crud,
+access_construction_package_finish_wizard_line_user,construction.package.finish.wizard.line user,construction.package.finish.wizard.line,group_construction_user,crud,
+access_construction_package_service_wizard_user,construction.package.service.wizard user,construction.package.service.wizard,group_construction_user,crud,
+access_construction_package_service_wizard_line_user,construction.package.service.wizard.line user,construction.package.service.wizard.line,group_construction_user,crud,
+access_construction_purchase_wizard_user,construction.purchase.wizard user,construction.purchase.wizard,group_construction_user,crud,
+access_construction_purchase_wizard_line_user,construction.purchase.wizard.line user,construction.purchase.wizard.line,group_construction_user,crud,
+access_construction_receive_wizard_user,construction.receive.wizard user,construction.receive.wizard,group_construction_user,crud,
+access_construction_receive_wizard_line_user,construction.receive.wizard.line user,construction.receive.wizard.line,group_construction_user,crud,
+access_construction_statement_wizard_user,construction.statement.wizard user,construction.statement.wizard,group_construction_user,cru,
+access_construction_project_close_wizard_manager,construction.project.close.wizard manager,construction.project.close.wizard,group_construction_manager,cru,
+construction_project_rule_company,Construction project: multi-company,construction.project,,crud,"[('company_id', 'in', company_ids)]"
+construction_cost_category_rule_company,Construction cost category: multi-company,construction.cost.category,,crud,"[('company_id', 'in', company_ids)]"
+construction_budget_line_rule_company,Construction budget line: multi-company,construction.budget.line,,crud,"[('company_id', 'in', company_ids)]"
+construction_vendor_ledger_rule_company,Construction vendor ledger: multi-company,construction.vendor.ledger,,crud,"[('company_id', 'in', company_ids)]"
+construction_budget_report_rule_company,Construction budget vs actual: multi-company,construction.budget.report,,crud,"[('company_id', 'in', company_ids)]"
+construction_service_share_rule_company,Construction service share: multi-company,construction.service.share,,crud,"[('company_id', 'in', company_ids)]"
+construction_service_report_rule_company,Construction service status: multi-company,construction.service.report,,crud,"[('company_id', 'in', company_ids)]"

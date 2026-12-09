@@ -410,4 +410,4 @@ class PurchaseOrderLine(models.Model):
 
     def action_construction_open_order(self):
         self.ensure_one()
-        return self.order_id.get_formview_action()
+        return self.order_id.get_record_default_action()

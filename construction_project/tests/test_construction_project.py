@@ -131,7 +131,8 @@ class TestConstructionProject(ConstructionCommon):
     def test_06_project_tag_can_change_after_posting(self):
         other = self.env['construction.project'].create({'name': 'Uptown branch (test)'})
         payment = self._cash_payment(self.contractor, 300.0, construction_project_id=self.project.id)
-        self.assertIn(payment.state, ('in_process', 'paid'))
+        # 20'da to'lov holatlari: paid / reconciled (account/models/account_payment.py:37-44)
+        self.assertIn(payment.state, ('paid', 'reconciled'))
         self.assertAlmostEqual(self._project().paid_total, 300)
 
         # O'zgarish tarixi (tracking) test muhitida o'chirilgan; maydonda tracking=True borligini tekshiramiz
@@ -182,10 +183,7 @@ class TestConstructionProject(ConstructionCommon):
         self.assertTrue(wizard.has_blockers, "The glue is still in the location")
 
         # Qolgan yelimni hisobdan chiqarish (scrap) - lokatsiya bo'shaydi
-        scrap = self.env['stock.scrap'].create({
-            'product_id': self.glue.id, 'scrap_qty': 2,
-            'location_id': self.project.sudo().material_location_id.id})
-        scrap.action_validate()
+        self._scrap(self.glue, 2)
         wizard = self.env['construction.project.close.wizard'].create({'project_id': self.project.id})
         self.assertFalse(wizard.has_blockers)
         self.assertTrue(wizard.has_warnings, "The supplier is not paid")
@@ -400,8 +398,8 @@ class TestConstructionProject(ConstructionCommon):
         order amount."""
         box = self.env['uom.uom'].create({
             'name': 'Box of 10 (test)', 'relative_factor': 10, 'relative_uom_id': self.tile.uom_id.id})
-        order = self._po([(self.tile, 3, 90.0, {'product_uom_id': box.id})])
-        self.assertEqual(order.picking_ids.move_ids.product_uom, self.tile.uom_id)
+        order = self._po([(self.tile, 3, 90.0, {'uom_id': box.id})])
+        self.assertEqual(order.picking_ids.move_ids.uom_id, self.tile.uom_id)
         self.assertEqual(order.picking_ids.move_ids.product_uom_qty, 30)
         self._receive(order)
         project = self._project()
@@ -497,3 +495,18 @@ class TestConstructionProject(ConstructionCommon):
         report = self.env['construction.service.report'].fields_get(['qty_ordered', 'qty_done'], ['aggregator'])
         self.assertFalse(report['qty_ordered'].get('aggregator'))
         self.assertFalse(report['qty_done'].get('aggregator'))
+
+    def test_24_purchase_wizard_line_with_category_gets_description_and_unit(self):
+        """Odoo 20 leaves the other fields of a shared compute empty when one of them is given at create
+        (orm/models.py _add_precomputed_values): a line created with a cost category must still get the
+        product's description and unit."""
+        wizard = self.env['construction.purchase.wizard'].create({
+            'project_id': self.project.id, 'partner_id': self.contractor.id,
+            'line_ids': [Command.create({'product_id': self.labour.id, 'quantity': 2, 'price_unit': 50.0,
+                                         'category_id': self.c_construction.id})],
+        })
+        line = wizard.line_ids
+        self.assertEqual(line.name, self.labour.display_name)
+        self.assertEqual(line.uom_id, self.labour.uom_id)
+        self.assertEqual(line.category_id, self.c_construction)
+        self.assertEqual(line.price_unit, 50.0)

@@ -10,7 +10,8 @@
                        readonly="state not in ('draft', 'sent', 'to approve')"
                        placeholder="Choose if the purchase is for a project"/>
             </xpath>
-            <xpath expr="//field[@name='order_line']/list/field[@name='name']" position="after">
+            <!-- 20'da mahsulot va tavsif <column name="product_and_description"> ichida (purchase_views.xml) -->
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="after">
                 <field name="construction_project_id" column_invisible="1"/>
                 <field name="construction_share_ids" column_invisible="1"/>
                 <field name="construction_is_storable" column_invisible="1"/>
@@ -20,7 +21,7 @@
                 <field name="construction_package_text" string="Split between Packages"
                        column_invisible="not parent.construction_project_id"
                        optional="show" invisible="not construction_share_ids"/>
-                <button name="action_construction_split" type="object" icon="fa-pie-chart"
+                <button name="action_construction_split" type="object" icon="pie_chart"
                         title="Split between several work packages by percentage"
                         column_invisible="not parent.construction_project_id"
                         invisible="not id or not product_id or construction_is_storable"/>

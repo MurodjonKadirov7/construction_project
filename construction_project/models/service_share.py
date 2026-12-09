@@ -60,7 +60,7 @@ class ConstructionServiceShare(models.Model):
 
     def action_open_order(self):
         self.ensure_one()
-        return self.line_id.order_id.get_formview_action()
+        return self.line_id.order_id.get_record_default_action()
 
     _percent_range = models.Constraint(
         "CHECK(percent > 0 AND percent <= 100)",

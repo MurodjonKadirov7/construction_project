@@ -6,12 +6,12 @@
         <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_construction_add_material" type="object" string="Add Material" icon="fa-cubes"
+                <button name="action_construction_add_material" type="object" string="Add Material" icon="inventory_2"
                         invisible="not construction_project_id or state in ('done', 'cancel')"/>
-                <button name="action_construction_add_service" type="object" string="Add Service" icon="fa-wrench"
+                <button name="action_construction_add_service" type="object" string="Add Service" icon="build"
                         invisible="not construction_project_id or state in ('done', 'cancel')"/>
                 <button name="action_construction_finish" type="object" string="Finish Package"
-                        icon="fa-flag-checkered" invisible="not construction_project_id or state in ('done', 'cancel')"/>
+                        icon="flag" invisible="not construction_project_id or state in ('done', 'cancel')"/>
             </xpath>
             <xpath expr="//field[@name='user_id']" position="before">
                 <field name="construction_project_id" invisible="not construction_project_id"/>
@@ -43,7 +43,7 @@
                     <field name="construction_purchase_line_ids" readonly="1">
                         <list>
                             <field name="order_id"/>
-                            <button name="action_construction_open_order" type="object" icon="fa-external-link"
+                            <button name="action_construction_open_order" type="object" icon="open_in_new"
                                     title="Open the Purchase"/>
                             <field name="partner_id"/>
                             <field name="name"/>
@@ -61,7 +61,7 @@
                             <field name="partner_id"/>
                             <field name="product_id"/>
                             <field name="line_id" string="Purchase Line" optional="hide"/>
-                            <button name="action_open_order" type="object" icon="fa-external-link"
+                            <button name="action_open_order" type="object" icon="open_in_new"
                                     title="Open the Purchase"/>
                             <field name="percent"/>
                             <field name="currency_id" column_invisible="1"/>
