@@ -32,10 +32,13 @@ class ConstructionBudgetLine(models.Model):
     )
     percent = fields.Float("Used (%)", compute="_compute_actual", compute_sudo=True)
 
-    _project_category_uniq = models.Constraint(
-        "unique(project_id, category_id)",
-        "This cost category is already in the project budget.",
-    )
+    _sql_constraints = [
+        (
+            "project_category_uniq",
+            "unique(project_id, category_id)",
+            "This cost category is already in the project budget.",
+        ),
+    ]
 
     @api.depends("amount", "category_id", "project_id")
     def _compute_actual(self):

@@ -3,11 +3,11 @@
     <h1 style="font-size:40px;font-weight:800;color:#714B67;margin:0 0 10px;">Construction Project Costing</h1>
     <p style="font-size:19px;color:#4b5563;max-width:900px;margin:0 auto 18px;line-height:1.6;">
       Opening a shop, a branch or an office is a project: dozens of purchases, contractors, materials and payments.
-      In Odoo 19 this module keeps them under one project and shows, at any moment, the budget against the actual
+      In Odoo 18 this module keeps them under one project and shows, at any moment, the budget against the actual
       cost, the cost of every part of the build, whom you owe and who holds your advance.
     </p>
     <div>
-      <span style="display:inline-block;background-color:#714B67;color:#ffffff;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Odoo 19</span><span style="display:inline-block;background-color:#714B67;color:#ffffff;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Free</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Construction project costing</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Project budget</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Budget vs actual</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Job costing</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Vendor ledger</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Reconciliation statement</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">EN &middot; RU &middot; UZ</span>
+      <span style="display:inline-block;background-color:#714B67;color:#ffffff;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Odoo 18</span><span style="display:inline-block;background-color:#714B67;color:#ffffff;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Free</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Construction project costing</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Project budget</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Budget vs actual</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Job costing</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Vendor ledger</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Reconciliation statement</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">EN &middot; RU &middot; UZ</span>
     </div>
   </div>
 
@@ -85,7 +85,7 @@
   <h2 style="text-align:center;font-size:30px;font-weight:700;margin-bottom:10px;">How it works</h2>
   <p style="text-align:center;color:#4b5563;max-width:860px;margin:0 auto 32px;line-height:1.7;">
     All screenshots come from one demo project, <b>Riverside Store Opening</b>, built with the module itself in
-    Odoo 19: three work packages, nine vendors and contractors, cash and bank payments.
+    Odoo 18: three work packages, nine vendors and contractors, cash and bank payments.
   </p>
   <div style="margin-bottom:44px;">
     <h3 style="color:#714B67;font-weight:700;font-size:22px;margin-bottom:8px;">
@@ -203,14 +203,14 @@
   <div style="overflow-x:auto;margin-bottom:32px;">
     <table class="table" style="margin:0;">
       <tbody>
-      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:24%;"><b>Odoo version</b></td><td style="padding:12px 16px;">19.0, Community and Enterprise</td></tr>
+      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:24%;"><b>Odoo version</b></td><td style="padding:12px 16px;">18.0, Community and Enterprise</td></tr>
       <tr><td style="padding:12px 16px;width:24%;"><b>Depends on</b></td><td style="padding:12px 16px;"><code>account</code>, <code>mail</code>, <code>product</code>, <code>purchase_stock</code>, <code>mrp_account</code> (Accounting, Purchase, Inventory, Manufacturing)</td></tr>
       <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:24%;"><b>Price</b></td><td style="padding:12px 16px;">Free</td></tr>
       <tr><td style="padding:12px 16px;width:24%;"><b>New models</b></td><td style="padding:12px 16px;"><code>construction.project</code>, <code>construction.cost.category</code>, <code>construction.budget.line</code>, <code>construction.service.share</code>; reports <code>construction.vendor.ledger</code>, <code>construction.budget.report</code>, <code>construction.service.report</code> (SQL views); wizards for purchase, receipt, work packages, reconciliation statement and closing</td></tr>
       <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:24%;"><b>Extends</b></td><td style="padding:12px 16px;"><code>purchase.order</code> and its lines (project, work package, cost category, % split), <code>mrp.production</code> (work package cost), <code>account.payment</code> (project and purchase tag), <code>product.template</code> (default cost category), <code>stock.location</code>, <code>stock.move</code> (goods bought for a package join its components). Journal entries stay standard Odoo: the module posts nothing itself</td></tr>
       <tr><td style="padding:12px 16px;width:24%;"><b>Access</b></td><td style="padding:12px 16px;">Two groups: <b>User</b> (runs projects: purchases, receipts, work packages) and <b>Administrator</b> (cost categories, closing, cancelling, reopening). Multi-company rules on every model</td></tr>
-      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:24%;"><b>Languages</b></td><td style="padding:12px 16px;">English (source), Russian, Uzbek</td></tr>
-      <tr><td style="padding:12px 16px;width:24%;"><b>Tests</b></td><td style="padding:12px 16px;">23 automated tests: material and service paths, % split, late services after a package is finished, budget report against the project form, vendor ledger with cash and bank payments, returns, foreign currency, other units of measure, closing rules, every menu as a project user</td></tr>
+      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:24%;"><b>Languages</b></td><td style="padding:12px 16px;">English (source), Russian, Uzbek. Odoo 18 ships without Uzbek: add the language first (Settings &rarr; Translations &rarr; Languages, developer mode)</td></tr>
+      <tr><td style="padding:12px 16px;width:24%;"><b>Tests</b></td><td style="padding:12px 16px;">24 automated tests: material and service paths, % split, late services after a package is finished, budget report against the project form, vendor ledger with cash and bank payments, returns, foreign currency, other units of measure, closing rules, every menu as a project user</td></tr>
       <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:24%;"><b>License</b></td><td style="padding:12px 16px;">LGPL-3</td></tr>
       </tbody>
     </table>

@@ -109,8 +109,8 @@ class ConstructionPackageMaterialWizardLine(models.TransientModel):
         "product.product", "Material", required=True, readonly=True
     )
     uom_id = fields.Many2one(related="product_id.uom_id", string="Unit")
-    available = fields.Float("Free Quantity", digits="Product Unit", readonly=True)
-    quantity = fields.Float("Give", digits="Product Unit")
+    available = fields.Float("Free Quantity", digits="Product Unit of Measure", readonly=True)
+    quantity = fields.Float("Give", digits="Product Unit of Measure")
 
 
 class ConstructionPackageFinishWizard(models.TransientModel):
@@ -216,8 +216,8 @@ class ConstructionPackageFinishWizardLine(models.TransientModel):
     product_id = fields.Many2one(related="move_id.product_id", string="Material")
     uom_id = fields.Many2one(related="move_id.product_uom", string="Unit")
     planned = fields.Float(related="move_id.product_uom_qty", string="Planned")
-    available = fields.Float("In the Location", digits="Product Unit", readonly=True)
-    consumed = fields.Float("Actually Consumed", digits="Product Unit")
+    available = fields.Float("In the Location", digits="Product Unit of Measure", readonly=True)
+    consumed = fields.Float("Actually Consumed", digits="Product Unit of Measure")
 
 
 class ConstructionPackageServiceWizard(models.TransientModel):

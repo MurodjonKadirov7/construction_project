@@ -1,7 +1,7 @@
 from markupsafe import Markup
 from odoo import api, fields, models
-from odoo.fields import Domain
 from odoo.exceptions import UserError
+from odoo.osv import expression
 from odoo.tools import format_amount
 
 COST_FIELDS = (
@@ -112,11 +112,19 @@ class MrpProduction(models.Model):
 
     def _search_display_name(self, operator, value):
         """Find a work package by its name too (e.g. "Roof"), not only by the MO reference."""
+        # 18: domen ro'yxat ko'rinishida (odoo/models.py:1810, osv/expression.py:148)
         domain = super()._search_display_name(operator, value)
-        if operator in Domain.NEGATIVE_OPERATORS or not isinstance(value, str) or not value:
+        if (
+            operator in expression.NEGATIVE_TERM_OPERATORS
+            or not isinstance(value, str)
+            or not value
+        ):
             return domain
-        package = Domain("construction_project_id", "!=", False) & Domain("product_id.name", operator, value)
-        return Domain.OR([domain, package])
+        package = [
+            ("construction_project_id", "!=", False),
+            ("product_id.name", operator, value),
+        ]
+        return expression.OR([domain, package])
 
     def _construction_service_lines(self):
         """Confirmed non-stored purchase lines fully linked to the package."""
@@ -151,9 +159,9 @@ class MrpProduction(models.Model):
 
     @api.depends(
         "state",
-        "move_raw_ids.value",
+        "move_raw_ids.stock_valuation_layer_ids.value",
         "move_raw_ids.state",
-        "move_finished_ids.value",
+        "move_finished_ids.stock_valuation_layer_ids.value",
         "construction_purchase_line_ids.construction_received_amount",
         "construction_share_ids.percent",
         "construction_share_ids.line_id.construction_received_amount",
@@ -168,7 +176,8 @@ class MrpProduction(models.Model):
                 lambda m: m.state != "cancel"
             )
             done_moves = raw_moves.filtered(lambda m: m.state == "done")
-            used = sum(done_moves.mapped("value"))
+            # 18 da chiqim qatlamlari manfiy - core kabi (mrp_account/models/mrp_production.py:54)
+            used = -sum(done_moves.stock_valuation_layer_ids.mapped("value"))
             pending = sum(
                 # mahsulot birligidagi miqdor x qism kompaniyasidagi tannarx
                 m.product_qty
@@ -185,7 +194,7 @@ class MrpProduction(models.Model):
                 # Paket yopilgandan keyin qabul qilingan xizmatlar ham shu paket tannarxi
                 late = service - production.construction_service_at_done
                 total = (
-                    (sum(finished.mapped("value")) + late)
+                    (sum(finished.stock_valuation_layer_ids.mapped("value")) + late)
                     if finished
                     else material + service
                 )

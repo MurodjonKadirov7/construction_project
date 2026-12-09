@@ -129,7 +129,7 @@ class ConstructionVendorLedger(models.Model):
         "purchase.order.line": [
             "construction_contract_total",
             "product_qty",
-            "product_uom_id",
+            "product_uom",
             "qty_received",
             "construction_received_total",
             "name",
@@ -182,7 +182,8 @@ class ConstructionVendorLedger(models.Model):
 
     def _query(self):
         # Kirim/qaytarish miqdori xarid qatori birligiga o'tkaziladi: ombor harakati odatda mahsulot
-        # birligida yaratiladi (stock/models/product.py _adjust_uom_quantities), qator esa xarid birligida.
+        # birligida yaratiladi, qator esa xarid birligida. 18 da factor teskari: qty / from.factor *
+        # to.factor (uom/models/uom_uom.py:211-237).
         return """
             SELECT s.id, s.project_id, s.partner_id, s.company_id, c.currency_id, s.date, s.doc_type,
                    s.doc_type = 'payment' AS is_payment,
@@ -202,14 +203,14 @@ class ConstructionVendorLedger(models.Model):
                            CASE WHEN dl.usage = 'supplier' THEN 'return' ELSE 'receipt' END,
                            COALESCE(sp.name, po.name), pol.name, po.id, 0.0,
                            CASE WHEN dl.usage = 'supplier' THEN -1 ELSE 1 END
-                               * sm.quantity * mu.factor / NULLIF(lu.factor, 0)
+                               * sm.quantity * lu.factor / NULLIF(mu.factor, 0)
                                * pol.construction_contract_total / NULLIF(pol.product_qty, 0)
                       FROM stock_move sm
                       JOIN purchase_order_line pol ON pol.id = sm.purchase_line_id
                       JOIN purchase_order po ON po.id = pol.order_id
                       JOIN stock_location dl ON dl.id = sm.location_dest_id
                       JOIN uom_uom mu ON mu.id = sm.product_uom
-                      JOIN uom_uom lu ON lu.id = pol.product_uom_id
+                      JOIN uom_uom lu ON lu.id = pol.product_uom
                  LEFT JOIN stock_picking sp ON sp.id = sm.picking_id
                      WHERE sm.state = 'done' AND po.construction_project_id IS NOT NULL
                     UNION ALL
@@ -273,7 +274,8 @@ class ConstructionBudgetReport(models.Model):
             "state",
             "construction_service_at_done",
         ],
-        "stock.move": ["production_id", "product_id", "state", "value"],
+        "stock.move": ["production_id", "product_id", "state"],
+        "stock.valuation.layer": ["stock_move_id", "value"],
     }
 
     def action_open_direct_costs(self):
@@ -299,11 +301,13 @@ class ConstructionBudgetReport(models.Model):
                       FROM (%(service)s) x
                      WHERE x.package_id IS NULL
                     UNION ALL
-                    -- tugallangan ish paketlari: tayyor paket qiymati (material + yakunlanganda kiritilgan xizmat)
-                    SELECT mp.construction_project_id, mp.construction_category_id, mp.company_id, 0.0, sm.value
+                    -- tugallangan ish paketlari: tayyor paket qiymati (material + yakunlanganda kiritilgan xizmat);
+                    -- 18 da harakat qiymati stock_valuation_layer'da (stock_account/models/stock_move.py:20)
+                    SELECT mp.construction_project_id, mp.construction_category_id, mp.company_id, 0.0, svl.value
                       FROM mrp_production mp
                       JOIN stock_move sm ON sm.production_id = mp.id AND sm.product_id = mp.product_id
                                         AND sm.state = 'done'
+                      JOIN stock_valuation_layer svl ON svl.stock_move_id = sm.id
                      WHERE mp.construction_project_id IS NOT NULL AND mp.state = 'done'
                     UNION ALL
                     -- tugallangan paket: tayyor paket qiymatiga kirgan xizmatlar quyidagi qatorda yana

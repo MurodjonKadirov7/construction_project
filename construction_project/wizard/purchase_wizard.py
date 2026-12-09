@@ -52,14 +52,15 @@ class ConstructionPurchaseWizard(models.TransientModel):
                 "partner_ref": self.partner_ref,
                 "construction_project_id": self.project_id.id,
                 "company_id": self.company_id.id,
-                "note": self.note,
+                # 18 da PO izoh maydoni notes (purchase/models/purchase_order.py:108)
+                "notes": self.note,
                 "order_line": [
                     Command.create(
                         {
                             "product_id": line.product_id.id,
                             "name": line.name,
                             "product_qty": line.quantity,
-                            "product_uom_id": line.uom_id.id,
+                            "product_uom": line.uom_id.id,
                             "price_unit": line.price_unit,
                             "date_planned": self.date_planned,
                             "construction_package_id": line.package_id.id,
@@ -121,7 +122,7 @@ class ConstructionPurchaseWizardLine(models.TransientModel):
         required=True,
         precompute=True,
     )
-    quantity = fields.Float("Quantity", default=1.0, digits="Product Unit")
+    quantity = fields.Float("Quantity", default=1.0, digits="Product Unit of Measure")
     uom_id = fields.Many2one(
         "uom.uom",
         "Unit",

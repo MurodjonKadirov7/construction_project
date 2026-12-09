@@ -73,9 +73,13 @@ class ConstructionCostCategory(models.Model):
     )
     description = fields.Char("Note")
 
-    _code_company_uniq = models.Constraint(
-        "unique(code, company_id)", "A cost category with this code already exists."
-    )
+    _sql_constraints = [
+        (
+            "code_company_uniq",
+            "unique(code, company_id)",
+            "A cost category with this code already exists.",
+        ),
+    ]
 
     @api.model
     def _find_account(self, company, uz_codes, fallback_types):

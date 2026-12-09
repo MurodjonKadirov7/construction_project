@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: todoo.uz\n"
 "Language-Team: Uzbek\n"
@@ -205,7 +205,6 @@ msgstr ""
 "materiallar + bajarilgan va bajarilishi qolgan xizmatlar."
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_display
 #: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_id
 msgid "Account"
 msgstr "Schyot"
@@ -665,7 +664,7 @@ msgstr "Loyiha byudjeti qatori"
 #: code:addons/construction_project/models/construction_project.py:0
 #: model:account.analytic.plan,name:construction_project.analytic_plan_construction
 #: model:ir.actions.act_window,name:construction_project.construction_project_action
-#: model:res.groups.privilege,name:construction_project.res_groups_privilege_construction
+#: model:ir.module.category,name:construction_project.module_category_construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_list
 msgid "Construction Projects"
 msgstr "Loyihalar"
@@ -918,7 +917,6 @@ msgid "Discard"
 msgstr "Bekor"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_account_payment__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__display_name
@@ -937,16 +935,8 @@ msgstr "Bekor"
 #: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_service_report__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_service_share__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_sql_report__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__display_name
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__display_name
-#: model:ir.model.fields,field_description:construction_project.field_product_template__display_name
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order__display_name
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_location__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_move__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_quant__display_name
 msgid "Display Name"
 msgstr "Ko'rinadigan nom"
 
@@ -1086,6 +1076,11 @@ msgstr "Kutilayotgan jami"
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Finish"
 msgstr "Yakunlash"
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Finish Package"
+msgstr "Paketni yakunlash"
 
 #. module: construction_project
 #: model:ir.model,name:construction_project.model_construction_package_finish_wizard
@@ -1299,7 +1294,6 @@ msgid "I have seen the warnings, close anyway"
 msgstr "Ogohlantirishlarni ko'rdim, baribir yopilsin"
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_account_payment__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__id
@@ -1318,16 +1312,8 @@ msgstr "Ogohlantirishlarni ko'rdim, baribir yopilsin"
 #: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_service_report__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_service_share__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_sql_report__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__id
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__id
-#: model:ir.model.fields,field_description:construction_project.field_product_template__id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order__id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_location__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_move__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_quant__id
 msgid "ID"
 msgstr "ID"
 
@@ -2081,7 +2067,11 @@ msgstr "Loyiha xarajati"
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__currency_id
 #: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_currency_id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_currency_id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_currency_id
 msgid "Project Currency"
 msgstr "Loyiha valyutasi"
 
@@ -3272,8 +3262,3 @@ msgid ""
 msgstr ""
 "«%s»: qator yo bitta ish paketiga, yo foizda bir nechta paketga bog'lanadi -"
 " ikkalasi birga bo'lmaydi."
-
-#. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
-msgid "Finish Package"
-msgstr "Paketni yakunlash"

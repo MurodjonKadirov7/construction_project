@@ -191,7 +191,7 @@
                                             invisible="state not in ('draft', 'sent')"/>
                                     <button name="action_construction_receive" type="object" string="Receive"
                                             icon="fa-truck"
-                                            invisible="state != 'purchase' or construction_received_percent &gt;= 99.99"/>
+                                            invisible="state not in ('purchase', 'done') or construction_received_percent &gt;= 99.99"/>
                                 </list>
                             </field>
                         </page>

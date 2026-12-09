@@ -1,7 +1,7 @@
 # Copyright todoo.uz. License LGPL-3.
 {
     "name": "Construction Project Costing | Project Budget, Job Costing and Vendor Ledger",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Accounting/Accounting",
     "summary": "Construction project costing: one project for purchases, inventory and manufacturing; "
     "project budget vs actual by cost category, job costing of work packages (materials + "

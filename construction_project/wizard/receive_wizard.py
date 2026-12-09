@@ -34,7 +34,8 @@ class ConstructionReceiveWizard(models.TransientModel):
     def _pending_lines(self, project, order=None):
         domain = [
             ("order_id.construction_project_id", "=", project.id),
-            ("order_id.state", "=", "purchase"),
+            # 18: po_lock yoqilgan kompaniyada tasdiqlangan buyurtma darhol 'done' (purchase_order.py:528-532)
+            ("order_id.state", "in", ("purchase", "done")),
             ("display_type", "=", False),
             ("product_id", "!=", False),
         ]
@@ -131,10 +132,10 @@ class ConstructionReceiveWizard(models.TransientModel):
                 if float_is_zero(remaining, precision_digits=QTY_DIGITS):
                     break
                 demand = move.product_uom._compute_quantity(
-                    move.product_uom_qty, po_line.product_uom_id
+                    move.product_uom_qty, po_line.product_uom
                 )
                 take = min(remaining, demand)
-                to_receive[move] += po_line.product_uom_id._compute_quantity(
+                to_receive[move] += po_line.product_uom._compute_quantity(
                     take, move.product_uom
                 )
                 remaining -= take
@@ -190,13 +191,13 @@ class ConstructionReceiveWizardLine(models.TransientModel):
     package_id = fields.Many2one(
         related="po_line_id.construction_package_id", string="Work Package"
     )
-    uom_id = fields.Many2one(related="po_line_id.product_uom_id", string="Unit")
+    uom_id = fields.Many2one(related="po_line_id.product_uom", string="Unit")
     qty_ordered = fields.Float(related="po_line_id.product_qty", string="Ordered")
     qty_received = fields.Float(related="po_line_id.qty_received", string="Received")
     qty_remaining = fields.Float(
-        "Expected", compute="_compute_qty_remaining", digits="Product Unit"
+        "Expected", compute="_compute_qty_remaining", digits="Product Unit of Measure"
     )
-    qty_now = fields.Float("Arrived Now", digits="Product Unit")
+    qty_now = fields.Float("Arrived Now", digits="Product Unit of Measure")
 
     @api.depends("qty_ordered", "qty_received")
     def _compute_qty_remaining(self):

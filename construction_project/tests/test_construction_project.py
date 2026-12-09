@@ -150,7 +150,7 @@ class TestConstructionProject(ConstructionCommon):
     def test_07_storable_product_must_use_average_cost(self):
         standard = self.env['product.product'].create({
             'name': 'Standard price (test)', 'type': 'consu', 'is_storable': True,
-            'categ_id': self.env.ref('product.product_category_goods').id})
+            'categ_id': self.env.ref('product.product_category_all').id})
         standard.categ_id.with_company(self.env.company).property_cost_method = 'standard'
         order = self.env['purchase.order'].with_user(self.pm).create({
             'partner_id': self.supplier.id, 'construction_project_id': self.project.id,
@@ -398,9 +398,11 @@ class TestConstructionProject(ConstructionCommon):
         """Bought in boxes of 10, stocked in units: the warehouse move is in the product unit
         (stock/models/product.py _adjust_uom_quantities), the vendor ledger must still show the
         order amount."""
+        # 18: kattaroq birlik category_id + uom_type + factor_inv bilan (stock/tests/common.py:72-77)
         box = self.env['uom.uom'].create({
-            'name': 'Box of 10 (test)', 'relative_factor': 10, 'relative_uom_id': self.tile.uom_id.id})
-        order = self._po([(self.tile, 3, 90.0, {'product_uom_id': box.id})])
+            'name': 'Box of 10 (test)', 'category_id': self.tile.uom_id.category_id.id,
+            'uom_type': 'bigger', 'factor_inv': 10})
+        order = self._po([(self.tile, 3, 90.0, {'product_uom': box.id})])
         self.assertEqual(order.picking_ids.move_ids.product_uom, self.tile.uom_id)
         self.assertEqual(order.picking_ids.move_ids.product_uom_qty, 30)
         self._receive(order)
@@ -414,15 +416,15 @@ class TestConstructionProject(ConstructionCommon):
         self.assertAlmostEqual(project.debt_total, 270)
 
     def test_14_project_in_company_without_warehouse(self):
-        """Odoo 19 has no global “Locations” record: without a warehouse the project root location is
-        a top-level view location (like a warehouse view location, stock_warehouse.py)."""
+        """Without a warehouse the project root location goes under “Physical Locations”, where Odoo 18
+        puts warehouse view locations (stock_warehouse.py)."""
         company = self.env['res.company'].create({'name': 'No warehouse (test)'})
         self.env.user.company_ids |= company
         self.env['stock.warehouse'].search([('company_id', '=', company.id)]).active = False
         self.assertFalse(self.env['stock.warehouse'].search([('company_id', '=', company.id)]))
         root = self.env['construction.project']._locations_root(company)
         self.assertTrue(root.is_construction_root)
-        self.assertFalse(root.location_id)
+        self.assertEqual(root.location_id, self.env.ref('stock.stock_location_locations'))
         self.assertEqual(root.usage, 'view')
         self.assertEqual(self.env['construction.project']._locations_root(company), root, "Found again, not duplicated")
         project = self.env['construction.project'].with_company(company).create(
@@ -497,3 +499,24 @@ class TestConstructionProject(ConstructionCommon):
         report = self.env['construction.service.report'].fields_get(['qty_ordered', 'qty_done'], ['aggregator'])
         self.assertFalse(report['qty_ordered'].get('aggregator'))
         self.assertFalse(report['qty_done'].get('aggregator'))
+
+    def test_30_receive_locked_purchase_order(self):
+        """Odoo 18: with “Lock Confirmed Orders” (po_lock) a confirmed order goes straight to the
+        Locked ('done') state (purchase_order.py button_approve). It must still be received from the
+        project: goods and services."""
+        self.env.company.po_lock = 'lock'
+        order = self._po([
+            (self.tile, 10, 9.0, {}),
+            (self.labour, 1, 500.0, {'construction_category_id': self.c_construction.id}),
+        ])
+        self.assertEqual(order.state, 'done')
+        lines = self.env['construction.receive.wizard']._pending_lines(self.project)
+        self.assertEqual(lines, order.order_line)
+        receive = self.env['construction.receive.wizard'].with_user(self.pm).with_context(
+            default_project_id=self.project.id).create({})
+        receive.action_fill_all()
+        receive.action_receive()
+        self.assertEqual(order.order_line.mapped('qty_received'), [10, 1])
+        project = self._project()
+        self.assertAlmostEqual(project.material_received, 90)
+        self.assertAlmostEqual(project.received_total, 590)

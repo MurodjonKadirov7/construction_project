@@ -11,7 +11,7 @@ class ConstructionCommon(AccountTestInvoicingCommon):
         super().setUpClass()
         company = cls.env.company
         cls.manager = cls.env.user
-        cls.manager.group_ids = [Command.link(cls.env.ref(xmlid).id) for xmlid in (
+        cls.manager.groups_id = [Command.link(cls.env.ref(xmlid).id) for xmlid in (
             'construction_project.group_construction_manager', 'purchase.group_purchase_manager',
             'stock.group_stock_manager', 'mrp.group_mrp_manager')]
         cls.pm = new_test_user(

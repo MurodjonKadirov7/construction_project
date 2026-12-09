@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 11:33+0000\n"
-"PO-Revision-Date: 2026-12-09 11:33+0000\n"
+"POT-Creation-Date: 2026-12-09 13:01+0000\n"
+"PO-Revision-Date: 2026-12-09 13:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -188,7 +188,6 @@ msgid ""
 msgstr ""
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_display
 #: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_id
 msgid "Account"
 msgstr ""
@@ -635,7 +634,7 @@ msgstr ""
 #: code:addons/construction_project/models/construction_project.py:0
 #: model:account.analytic.plan,name:construction_project.analytic_plan_construction
 #: model:ir.actions.act_window,name:construction_project.construction_project_action
-#: model:res.groups.privilege,name:construction_project.res_groups_privilege_construction
+#: model:ir.module.category,name:construction_project.module_category_construction_project
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_list
 msgid "Construction Projects"
 msgstr ""
@@ -882,7 +881,6 @@ msgid "Discard"
 msgstr ""
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_account_payment__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__display_name
@@ -901,16 +899,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_service_report__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_service_share__display_name
-#: model:ir.model.fields,field_description:construction_project.field_construction_sql_report__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__display_name
 #: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__display_name
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__display_name
-#: model:ir.model.fields,field_description:construction_project.field_product_template__display_name
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order__display_name
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_location__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_move__display_name
-#: model:ir.model.fields,field_description:construction_project.field_stock_quant__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -1038,6 +1028,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
 msgid "Finish"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Finish Package"
 msgstr ""
 
 #. module: construction_project
@@ -1229,7 +1224,6 @@ msgid "I have seen the warnings, close anyway"
 msgstr ""
 
 #. module: construction_project
-#: model:ir.model.fields,field_description:construction_project.field_account_payment__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__id
@@ -1248,16 +1242,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_service_report__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_service_share__id
-#: model:ir.model.fields,field_description:construction_project.field_construction_sql_report__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__id
 #: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__id
-#: model:ir.model.fields,field_description:construction_project.field_mrp_production__id
-#: model:ir.model.fields,field_description:construction_project.field_product_template__id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order__id
-#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_location__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_move__id
-#: model:ir.model.fields,field_description:construction_project.field_stock_quant__id
 msgid "ID"
 msgstr ""
 
@@ -1975,7 +1961,11 @@ msgstr ""
 
 #. module: construction_project
 #: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__currency_id
 #: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_currency_id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_currency_id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_currency_id
 msgid "Project Currency"
 msgstr ""
 
@@ -3083,9 +3073,4 @@ msgstr ""
 msgid ""
 "“%s”: a line is linked either to one work package or split between several "
 "packages by percentage, not both."
-msgstr ""
-
-#. module: construction_project
-#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
-msgid "Finish Package"
 msgstr ""

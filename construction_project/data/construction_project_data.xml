@@ -7,10 +7,10 @@
     <!-- Material va ish paketi toifalari: tannarx usuli (AVCO) kompaniya bo'yicha post_init_hook'da qo'yiladi -->
     <record id="product_category_material" model="product.category">
         <field name="name">Project Materials</field>
-        <field name="parent_id" ref="product.product_category_goods"/>
+        <field name="parent_id" ref="product.product_category_all"/>
     </record>
     <record id="product_category_package" model="product.category">
         <field name="name">Work Packages</field>
-        <field name="parent_id" ref="product.product_category_goods"/>
+        <field name="parent_id" ref="product.product_category_all"/>
     </record>
 </odoo>

@@ -258,32 +258,38 @@ class ConstructionProject(models.Model):
         Move = self.env["stock.move"].sudo()
         # Faqat omborda saqlanadigan materiallar: lokatsiyaga kelgan jihozlar (stellaj, POS) material emas
         storable = [("state", "=", "done"), ("product_id.is_storable", "=", True)]
-        received = sum(
+
+        def svl_value(moves):
+            # 18 da qiymat stock.valuation.layer'da: kirim musbat, chiqim manfiy
+            # (stock_account/models/product.py:273-283)
+            return sum(moves.stock_valuation_layer_ids.mapped("value"))
+
+        received = svl_value(
             Move.search(
                 storable
                 + [
                     ("location_dest_id", "=", location.id),
                     ("location_id.usage", "not in", ("internal", "transit")),
                 ]
-            ).mapped("value")
+            )
         )
-        returned = sum(
+        returned = -svl_value(
             Move.search(
                 storable
                 + [
                     ("location_id", "=", location.id),
                     ("location_dest_id.usage", "=", "supplier"),
                 ]
-            ).mapped("value")
+            )
         )
-        used = sum(
+        used = -svl_value(
             Move.search(
                 storable
                 + [
                     ("location_id", "=", location.id),
                     ("raw_material_production_id", "!=", False),
                 ]
-            ).mapped("value")
+            )
         )
         on_hand = sum(
             # tannarx kompaniyaga bog'liq: loyiha kompaniyasi bo'yicha olinadi
@@ -447,15 +453,17 @@ class ConstructionProject(models.Model):
     def _locations_root(self, company):
         """The company's “Construction Projects” location: under the warehouse view location, outside
         Stock, so that sales and other operations do not reserve project materials. Without a
-        warehouse it is a top-level view location, like a warehouse view location in Odoo 19."""
+        warehouse it goes under “Physical Locations”, where Odoo 18 puts warehouse view locations."""
         Location = self.env["stock.location"].sudo()
         warehouse = (
             self.env["stock.warehouse"]
             .sudo()
             .search([("company_id", "=", company.id)], limit=1)
         )
-        # 19 da umumiy “Locations” yozuvi yo'q: ombor yo'q bo'lsa - ota-lokatsiyasiz (stock_warehouse.py:125)
-        parent = warehouse.view_location_id
+        # Ombor yo'q bo'lsa - core ombor view lokatsiyasini qo'yadigan joy (stock/models/stock_warehouse.py:125)
+        parent = warehouse.view_location_id or self.env.ref(
+            "stock.stock_location_locations"
+        )
         root = Location.search(
             [
                 ("is_construction_root", "=", True),

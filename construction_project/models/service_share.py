@@ -62,13 +62,18 @@ class ConstructionServiceShare(models.Model):
         self.ensure_one()
         return self.line_id.order_id.get_formview_action()
 
-    _percent_range = models.Constraint(
-        "CHECK(percent > 0 AND percent <= 100)",
-        "A share must be greater than 0 and at most 100.",
-    )
-    _unique_package = models.Constraint(
-        "UNIQUE(line_id, package_id)", "A work package appears only once on a line."
-    )
+    _sql_constraints = [
+        (
+            "percent_range",
+            "CHECK(percent > 0 AND percent <= 100)",
+            "A share must be greater than 0 and at most 100.",
+        ),
+        (
+            "unique_package",
+            "UNIQUE(line_id, package_id)",
+            "A work package appears only once on a line.",
+        ),
+    ]
 
     @api.constrains("package_id", "line_id")
     def _check_package_project(self):
