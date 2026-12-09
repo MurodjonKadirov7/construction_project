@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_construction" model="ir.ui.view">
+        <field name="name">mrp.production.form.construction</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_construction_add_material" type="object" string="Add Material" icon="fa-cubes"
+                        invisible="not construction_project_id or state in ('done', 'cancel')"/>
+                <button name="action_construction_add_service" type="object" string="Add Service" icon="fa-wrench"
+                        invisible="not construction_project_id or state in ('done', 'cancel')"/>
+                <button name="action_construction_finish" type="object" string="Finish Package"
+                        icon="fa-flag-checkered" invisible="not construction_project_id or state in ('done', 'cancel')"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="before">
+                <field name="construction_project_id" invisible="not construction_project_id"/>
+                <field name="construction_category_id" invisible="not construction_project_id"
+                       options="{'no_create': True, 'no_open': True}" readonly="state in ('done', 'cancel')"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Project Cost" name="construction_cost" invisible="not construction_project_id">
+                    <field name="construction_currency_id" invisible="1"/>
+                    <group>
+                        <group string="Spent So Far">
+                            <field name="construction_material_used"/>
+                            <field name="construction_service_cost"/>
+                            <field name="construction_total_cost" class="fw-bold"/>
+                        </group>
+                        <group string="Still Expected">
+                            <field name="construction_material_pending"/>
+                            <field name="construction_service_pending"/>
+                            <field name="construction_expected_cost" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <div class="text-muted small mb-2">
+                        Materials are consumed from the project location: goods bought for this package are added to
+                        the components automatically when received. A service does not go to stock - it is followed
+                        as “contract / done / left to do”: work done is entered with “Receive” on the project and goes
+                        to the package cost.
+                    </div>
+                    <separator string="Purchases Linked to the Package"/>
+                    <field name="construction_purchase_line_ids" readonly="1">
+                        <list>
+                            <field name="order_id"/>
+                            <button name="action_construction_open_order" type="object" icon="fa-external-link"
+                                    title="Open the Purchase"/>
+                            <field name="partner_id"/>
+                            <field name="name"/>
+                            <field name="product_qty"/>
+                            <field name="qty_received" string="Done / Received"/>
+                            <field name="construction_currency_id" column_invisible="1"/>
+                            <field name="construction_contract_amount" sum="Total" string="Contract"/>
+                            <field name="construction_received_amount" sum="Total" string="Done"/>
+                        </list>
+                    </field>
+                    <separator string="Services Split by Percentage (this package's share)"
+                               invisible="not construction_share_ids"/>
+                    <field name="construction_share_ids" readonly="1" invisible="not construction_share_ids">
+                        <list>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="line_id" string="Purchase Line" optional="hide"/>
+                            <button name="action_open_order" type="object" icon="fa-external-link"
+                                    title="Open the Purchase"/>
+                            <field name="percent"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="contract_amount" sum="Total"/>
+                            <field name="done_amount" sum="Total"/>
+                            <field name="remaining_amount" sum="Total"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_list_construction" model="ir.ui.view">
+        <field name="name">mrp.production.list.construction</field>
+        <field name="model">mrp.production</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Work Package Costs" create="0"
+                  decoration-muted="state == 'cancel'" decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="construction_project_id"/>
+                <field name="product_id" string="Work Package"/>
+                <field name="construction_category_id" optional="hide"/>
+                <field name="construction_currency_id" column_invisible="1"/>
+                <field name="construction_material_used" sum="Total"/>
+                <field name="construction_service_cost" sum="Total"/>
+                <field name="construction_total_cost" sum="Total" class="fw-bold"/>
+                <field name="construction_material_pending" sum="Total" optional="show"/>
+                <field name="construction_service_pending" sum="Total" optional="show"/>
+                <field name="construction_expected_cost" sum="Total" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"
+                       decoration-info="state in ('draft', 'confirmed')"
+                       decoration-warning="state in ('progress', 'to_close')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_production_action" model="ir.actions.act_window">
+        <field name="name">Work Packages</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('construction_project_id', '!=', False)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('mrp_production_list_construction')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('mrp.mrp_production_form_view')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No work package yet</p>
+            <p>Click “New Work Package” on the project, for example “Roof” or “Floor”. The app creates the
+               product and the manufacturing order of the package itself.</p>
+        </field>
+    </record>
+</odoo>

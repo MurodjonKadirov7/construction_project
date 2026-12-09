@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- To'lovda loyiha belgisi: e'lon qilingandan keyin ham o'zgartirsa bo'ladi (tarix chatter'da) -->
+    <record id="view_account_payment_form_construction" model="ir.ui.view">
+        <field name="name">account.payment.form.construction</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group1']/field[@name='memo']" position="after">
+                <field name="construction_project_id" options="{'no_create': True}" readonly="0"
+                       placeholder="Choose if the payment is for a project"/>
+                <field name="construction_purchase_id" invisible="not construction_project_id or not partner_id"
+                       readonly="0" options="{'no_create': True}" placeholder="Optional: which purchase it pays"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_list_construction" model="ir.ui.view">
+        <field name="name">account.payment.list.construction</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="construction_project_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_payment_search_construction" model="ir.ui.view">
+        <field name="name">account.payment.search.construction</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="construction_project_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

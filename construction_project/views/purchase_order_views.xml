@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_construction" model="ir.ui.view">
+        <field name="name">purchase.order.form.construction</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="construction_project_id" options="{'no_create': True}"
+                       readonly="state not in ('draft', 'sent', 'to approve')"
+                       placeholder="Choose if the purchase is for a project"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='name']" position="after">
+                <field name="construction_project_id" column_invisible="1"/>
+                <field name="construction_share_ids" column_invisible="1"/>
+                <field name="construction_is_storable" column_invisible="1"/>
+                <field name="construction_package_id" column_invisible="not parent.construction_project_id"
+                       optional="show" invisible="construction_share_ids"
+                       options="{'no_create': True}" placeholder="For which package"/>
+                <field name="construction_package_text" string="Split between Packages"
+                       column_invisible="not parent.construction_project_id"
+                       optional="show" invisible="not construction_share_ids"/>
+                <button name="action_construction_split" type="object" icon="fa-pie-chart"
+                        title="Split between several work packages by percentage"
+                        column_invisible="not parent.construction_project_id"
+                        invisible="not id or not product_id or construction_is_storable"/>
+                <field name="construction_category_id" column_invisible="not parent.construction_project_id"
+                       optional="show" options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Xizmatni bir nechta ish paketiga foizda bo'lish -->
+    <record id="purchase_order_line_form_construction_split" model="ir.ui.view">
+        <field name="name">purchase.order.line.form.construction.split</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Split between Packages">
+                <field name="construction_project_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="order_id" readonly="1"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="name" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="product_qty" readonly="1"/>
+                        <field name="qty_received" readonly="1" string="Done (quantity)"/>
+                        <field name="price_subtotal" readonly="1"/>
+                        <field name="construction_package_id" readonly="1" invisible="not construction_package_id"/>
+                        <field name="construction_category_id" readonly="1"/>
+                        <field name="construction_free_percent" invisible="not construction_share_ids"/>
+                    </group>
+                </group>
+                <field name="construction_share_ids" context="{'default_line_id': id}">
+                    <list editable="bottom">
+                        <field name="project_id" column_invisible="1"/>
+                        <field name="package_id" options="{'no_create': True}"/>
+                        <field name="percent" sum="Total"/>
+                    </list>
+                </field>
+                <div class="text-muted small">
+                    For example, one contractor did both the roof and the floor: roof 60%, floor 40%. The shares
+                    must not exceed 100%: the part below 100% waits in the cost category and is given later with
+                    “Add Service” on the package. The amount done goes to the packages' cost in these percentages.
+                </div>
+                <footer>
+                    <button string="Save" special="save" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="purchase_order_list_construction" model="ir.ui.view">
+        <field name="name">purchase.order.list.construction</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="construction_project_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="purchase_order_search_construction" model="ir.ui.view">
+        <field name="name">purchase.order.search.construction</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="construction_project_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="construction_purchase_action" model="ir.actions.act_window">
+        <field name="name">Project Purchases</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('construction_project_id', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first purchase order for a project</p>
+            <p>Choose the project on the order: goods are received into the project location, lines linked
+               to a work package go to that package.</p>
+        </field>
+    </record>
+</odoo>

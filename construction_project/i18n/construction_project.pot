@@ -1,0 +1,3091 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:33+0000\n"
+"PO-Revision-Date: 2026-12-09 11:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid "%s finished"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid "%s service(s) given to the package"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/stock.py:0
+msgid "%s: moves"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/purchase_wizard.py:0
+msgid "%s: order confirmed"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/purchase_wizard.py:0
+msgid "%s: saved as a draft"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.report,print_report_name:construction_project.action_report_construction_statement
+msgid "'Reconciliation Statement - %s' % object.project_id.name"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "- advance with the vendor"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "- settled"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "- we owe"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/stock.py:0
+msgid ""
+"<b>%(product)s</b> was received (%(qty)s %(uom)s), but the work package is "
+"already closed: the material stays in the project location."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form
+msgid "<b>To solve first:</b>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "<i>Opening balance</i>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "<span class=\"o_stat_text\">Budget vs Actual</span>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "<span class=\"o_stat_text\">Materials</span>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "<span class=\"o_stat_text\">Vendor Ledger</span>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_kanban
+msgid "<span class=\"text-muted\">Actual</span>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_kanban
+msgid "<span class=\"text-muted\">Budget</span>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "<strong>Period:</strong>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "<strong>Project:</strong>"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+msgid ""
+"A <b>material</b> is received into the project location; with a package chosen it goes to that\n"
+"                    package's components. A <b>service</b> with a package chosen goes to the package cost, otherwise\n"
+"                    to the chosen cost category."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_service_report__unassigned
+msgid ""
+"A construction service (or part of it) not given to any work package yet: "
+"split it with “Add Service” on the package. Equipment, design and "
+"advertising are not given to packages."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.constraint,message:construction_project.constraint_construction_cost_category_code_company_uniq
+msgid "A cost category with this code already exists."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_purchase_wizard_line__package_id
+msgid ""
+"A material bought for this package is added to its components when received."
+" A service goes to its cost."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
+msgid ""
+"A product and a manufacturing order (MO) are created for the package. Its components are taken\n"
+"                    from the project location. Choose this package on a purchase order line and the goods are added\n"
+"                    to its components when they are received."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid ""
+"A service does not go to stock, so what is “left” of it is the work still to do:\n"
+"                                contract - done. Work done is entered with “Receive” on the project.\n"
+"                                A service that belongs to several packages is split by percentage with the\n"
+"                                <i class=\"fa fa-pie-chart\"/> button on the purchase line. We owe = work done (taxes\n"
+"                                included) - paid."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.constraint,message:construction_project.constraint_construction_service_share_percent_range
+msgid "A share must be greater than 0 and at most 100."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_purchase_wizard_line__is_storable
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_is_storable
+msgid "A storable product is a product for which you manage stock."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.constraint,message:construction_project.constraint_construction_service_share_unique_package
+msgid "A work package appears only once on a line."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_expected_cost
+msgid ""
+"About what the package will cost when finished: consumed and waiting "
+"materials + services done and left to do."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_display
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__account_id
+msgid "Account"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__active
+msgid "Active"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__actual
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__actual
+msgid "Actual"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__actual_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__actual_total
+msgid "Actual Cost"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__unbudgeted_total
+msgid "Actual cost in cost categories that have no budget line."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__consumed
+msgid "Actually Consumed"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/mrp_production.py:0
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Add Material"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_package_material_wizard
+msgid "Add Material to a Work Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_package_material_wizard_line
+msgid "Add Material to a Work Package - Line"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/mrp_production.py:0
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Add Service"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_package_service_wizard
+msgid "Add Service to a Work Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_package_service_wizard_line
+msgid "Add Service to a Work Package - Line"
+msgstr ""
+
+#. module: construction_project
+#: model:res.groups,name:construction_project.group_construction_manager
+msgid "Administrator"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__advance_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__advance_total
+msgid "Advances Paid"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "Advances paid to vendors are not settled: %s."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/cost_category.py:0
+msgid "Advertising and Signage"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form
+msgid "All clear: no open document, debt, advance or unused material."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form
+msgid "All vendors"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_service_report__done_amount
+msgid "Amount of the work received, without taxes."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__analytic_account_id
+msgid "Analytic Account"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_cost_category_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__qty_now
+msgid "Arrived Now"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Arrived On"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__balance
+msgid "Balance"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__payment_line_ids
+msgid "Bank and cash payments marked with this project."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__blockers
+msgid "Blocking the Closing"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_receive_wizard_line__package_id
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_package_id
+msgid ""
+"Bought for this work package: goods are added to its components when "
+"received, a service is added to its cost."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__budget_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__budget_total
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Budget"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__budget_left
+msgid "Budget Left"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__budget_line_ids
+msgid "Budget Lines"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__budget_percent
+msgid "Budget Used (%)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_budget_report_action
+#: model:ir.ui.menu,name:construction_project.menu_construction_report_budget
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_graph
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Budget vs Actual"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Budget vs Actual: %s"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Built Packages"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__package_location_id
+msgid "Built Packages Location"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__cancel
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Cancelled"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/cost_category.py:0
+msgid "Cash Registers and IT Equipment"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__category_type
+msgid "Category Type"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid ""
+"Choose a cost category for line “%s” (for example “Construction and Repair "
+"Work”, equipment or advertising) or link it to a work package. A service "
+"that will be given to packages later waits in this category."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.view_account_payment_form_construction
+msgid "Choose if the payment is for a project"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_form_construction
+msgid "Choose if the purchase is for a project"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid "Choose the project on the order first."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_purchase_action
+msgid ""
+"Choose the project on the order: goods are received into the project location, lines linked\n"
+"               to a work package go to that package."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_production_action
+msgid ""
+"Click “New Work Package” on the project, for example “Roof” or “Floor”. The app creates the\n"
+"               product and the manufacturing order of the package itself."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Close Project"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_project_close_wizard
+msgid "Close a Construction Project"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__done
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
+msgid "Closed"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__date_closed
+msgid "Closed On"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__date_closed
+msgid "Closing Date"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "Closing balance"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__code
+msgid "Code"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__color
+msgid "Color"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_service_report__product_type__combo
+msgid "Combo"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__company_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__company_id
+msgid "Company"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__move_id
+msgid "Component"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/stock.py:0
+msgid ""
+"Component added from a purchase: <b>%(product)s</b> - %(qty)s %(uom)s "
+"(%(ref)s)."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.ui.menu,name:construction_project.menu_construction_config
+msgid "Configuration"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Confirm"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+msgid "Confirm Order"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Confirmed Purchases"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Confirmed Purchases: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.ui.menu,name:construction_project.menu_construction_root
+msgid "Construction"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_budget_report
+msgid "Construction Budget vs Actual"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_cost_category
+#: model:ir.model.fields,field_description:construction_project.field_product_product__construction_category_id
+#: model:ir.model.fields,field_description:construction_project.field_product_template__construction_category_id
+msgid "Construction Cost Category"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/cost_category.py:0
+msgid "Construction Materials"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_stock_location__is_construction_material
+msgid "Construction Materials Location"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_project
+#: model:ir.model.fields,field_description:construction_project.field_account_payment__construction_project_id
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_project_id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_project_id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_project_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Construction Project"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_budget_line
+msgid "Construction Project Budget Line"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+#: model:account.analytic.plan,name:construction_project.analytic_plan_construction
+#: model:ir.actions.act_window,name:construction_project.construction_project_action
+#: model:res.groups.privilege,name:construction_project.res_groups_privilege_construction
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_list
+msgid "Construction Projects"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_stock_location__is_construction_root
+msgid "Construction Projects Root"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_sql_report
+msgid "Construction Report (common part)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_service_report
+msgid "Construction Service Status"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_vendor_ledger
+msgid "Construction Vendor Ledger"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/cost_category.py:0
+msgid "Construction and Repair Work"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+msgid "Construction service not given to any work package yet"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_cost_category__type__construction
+msgid "Construction work"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid "Consumption cannot be negative."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__contract_amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__contract_amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__contract_amount
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Contract"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_contract_amount
+msgid "Contract (tax excl.)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_contract_total
+msgid "Contract (tax incl.)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_service_report__remaining_amount
+msgid "Contract - done: the work still to be done."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_service_pending
+msgid "Contracted but not yet done (not received) services, without taxes."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Cost Breakdown"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_cost_category_action
+#: model:ir.ui.menu,name:construction_project.menu_construction_config_category
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_cost_category_view_list
+msgid "Cost Categories"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__category_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__category_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__name
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__category_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__category_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__category_id
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_category_id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_category_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_search
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+msgid "Cost Category"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_product_product__construction_category_id
+#: model:ir.model.fields,help:construction_project.field_product_template__construction_category_id
+msgid ""
+"Cost category set automatically on project purchase lines of this product "
+"(equipment and services). Not needed for stored materials."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
+msgid "Create"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_cost_category_view_list
+msgid "Create Default Categories"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_cost_category_action
+msgid "Create the cost categories"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_purchase_action
+msgid "Create the first purchase order for a project"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_project_action
+msgid "Create your first construction project"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__analytic_account_id
+msgid ""
+"Created automatically with the project. Equipment and service purchases are "
+"posted with this analytic account."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__create_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__create_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__date
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "Date"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_material_wizard_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__name
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__description
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "Description"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/cost_category.py:0
+msgid "Design and Planning"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__direct_cost
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Direct Costs"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Direct Costs: %s"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_close_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+msgid "Discard"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_account_payment__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_sql_report__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__display_name
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__display_name
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:construction_project.field_product_template__display_name
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:construction_project.field_stock_location__display_name
+#: model:ir.model.fields,field_description:construction_project.field_stock_move__display_name
+#: model:ir.model.fields,field_description:construction_project.field_stock_quant__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__document
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "Document"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__done_amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__done_amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__done_amount
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Done"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+msgid "Done (quantity)"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Done / Received"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_receive_wizard__purchase_id
+msgid "Empty - all confirmed orders of the project."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/purchase_wizard.py:0
+msgid "Enter at least one line."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/receive_wizard.py:0
+msgid "Enter how much arrived on which line."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid "Enter how much of which material to give."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form
+msgid ""
+"Enter how much was actually used. Leftover material stays in the project location and can be\n"
+"                    given to another package. Received services are added to the package cost."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
+msgid ""
+"Enter the quantity that arrived in “Arrived Now”. Goods are received into the project location\n"
+"                    (when partial, the rest waits for the next receipt); a service is marked as received."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid "Enter what percentage of which service goes to this package."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_product_action
+msgid "Enter your materials"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_service_report__product_type__consu
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+msgid "Equipment"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_cost_category__type__equipment
+msgid "Equipment / fixed asset"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__direct_cost
+msgid ""
+"Equipment and services not linked to a work package (design, advertising, "
+"permits...)."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_cost_category_action
+msgid ""
+"Every cost category has a type that decides how its purchases are counted, and an account\n"
+"               for information. “Create Default Categories” at the top creates the usual ones."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
+msgid "Everything Arrived"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__qty_remaining
+msgid "Expected"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__date_planned
+msgid "Expected Arrival"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_expected_cost
+msgid "Expected Total"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/mrp_production.py:0
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Finish"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_package_finish_wizard
+msgid "Finish a Work Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_package_finish_wizard_line
+msgid "Finish a Work Package - Line"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_finish_wizard_view_form
+msgid "Finish the Work Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__package_done_cost
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Finished Packages"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_material_cost
+msgid ""
+"Finished package: the actual value consumed. Package in progress: an "
+"estimate at the current cost."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__actual_total
+#: model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__actual_total
+msgid ""
+"Finished work packages + services received for packages in progress + direct"
+" costs (equipment, design, advertising...). Unused materials are not "
+"included."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_purchase_wizard_line__category_id
+msgid "For equipment and services not linked to a work package."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_category_id
+msgid ""
+"For equipment and services not linked to a work package: the project budget "
+"category it goes to."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_project_action
+msgid ""
+"For example “Opening the Downtown Branch”: enter the budget by cost category, then link purchase\n"
+"               orders, work packages and payments to the project."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+msgid ""
+"For example, one contractor did both the roof and the floor: roof 60%, floor 40%. The shares\n"
+"                    must not exceed 100%: the part below 100% waits in the cost category and is given later with\n"
+"                    “Add Service” on the package. The amount done goes to the packages' cost in these percentages."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__code
+msgid "For example: CHL-01"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_wizard__name
+msgid "For example: Roof, Floor, Electrical, Facade"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_cost_category__account_id
+msgid ""
+"For information: the account this category usually ends up in. Purchase, "
+"inventory and manufacturing entries are posted by Odoo from the product and "
+"product category accounts."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_form_construction
+msgid "For which package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__available
+msgid "Free Quantity"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__line_ids
+msgid "Free Services"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__free_percent
+msgid "Free Share (%)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__date_from
+msgid "From"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__quantity
+msgid "Give"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
+msgid "Give to the Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_vendor_ledger__doc_type__receipt
+msgid "Goods Received"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_vendor_ledger__doc_type__return
+msgid "Goods Returned"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_service_share__project_id
+#: model:ir.model.fields,help:construction_project.field_purchase_order__construction_project_id
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_project_id
+msgid ""
+"Goods are received into the project location; equipment and services are "
+"posted with the project analytic account; the amount shows in the project "
+"vendor ledger."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_receive_wizard_line__product_type
+msgid ""
+"Goods are tangible materials and merchandise you provide.\n"
+"A service is a non-material product you provide."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__material_location_id
+msgid ""
+"Goods bought for the project are received here and work packages consume "
+"them from here."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__has_blockers
+msgid "Has Blockers"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__has_warnings
+msgid "Has Warnings"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__confirm_warnings
+msgid "I have seen the warnings, close anyway"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_account_payment__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_sql_report__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__id
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__id
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__id
+#: model:ir.model.fields,field_description:construction_project.field_product_template__id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order__id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:construction_project.field_stock_location__id
+#: model:ir.model.fields,field_description:construction_project.field_stock_move__id
+#: model:ir.model.fields,field_description:construction_project.field_stock_quant__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__message_has_error
+#: model:ir.model.fields,help:construction_project.field_construction_project__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__progress
+msgid "In Progress"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__available
+msgid "In the Location"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_stock_location
+msgid "Inventory Locations"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__is_payment
+msgid "Is a Payment"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__write_uid
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__write_date
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_statement_wizard__partner_id
+msgid "Leave empty for all vendors."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__remaining_amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__remaining_amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__remaining_amount
+msgid "Left to Do"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_contract_total
+msgid "Line amount with taxes, in company currency."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__contract_amount
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_contract_amount
+msgid "Line amount without taxes, in company currency."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__line_ids
+msgid "Lines"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__location_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_search
+msgid "Location"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_stock_location__is_construction_material
+msgid "Location of the materials bought for a construction project."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_material_wizard__location_id
+msgid "Location where the system will look for components."
+msgstr ""
+
+#. module: construction_project
+#: model:res.groups,comment:construction_project.group_construction_manager
+msgid ""
+"Manages cost categories and their accounts, cancels, closes and reopens "
+"projects."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_mrp_production
+msgid "Manufacturing Order"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__product_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__product_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_search
+msgid "Material"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_cost_category__type__material
+msgid "Material (goes to stock)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_budget_report__category_type
+#: model:ir.model.fields,help:construction_project.field_construction_cost_category__type
+msgid ""
+"Material - goes to the project stock when bought and becomes cost when a work package consumes it.\n"
+"Equipment - furniture, shelving, devices: project cost when received, not kept in the project stock.\n"
+"Service - cost as soon as it is received.\n"
+"Construction work - the cost of work packages: materials consumed + contractor services."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__line_ids
+msgid "Material Consumption"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Material Control"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid "Material added from the location: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_budget_line__category_id
+msgid ""
+"Material categories are not budgeted: materials become the actual cost of "
+"the construction work category when a work package consumes them."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_material_cost
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Materials"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_used
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Materials Consumed"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Materials Consumed: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_location_id
+msgid "Materials Location"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_received
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Materials Received"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Materials Received: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_product_action
+#: model:ir.ui.menu,name:construction_project.menu_construction_config_product
+msgid "Materials and Products"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid ""
+"Materials are consumed from the project location: goods bought for this package are added to\n"
+"                        the components automatically when received. A service does not go to stock - it is followed\n"
+"                        as “contract / done / left to do”: work done is entered with “Receive” on the project and goes\n"
+"                        to the package cost."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_material_quant_action
+msgid ""
+"Materials bought for a project but not yet consumed by a work package show here.\n"
+"               Those waiting more than 14 days are red."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__line_ids
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_quant_ids
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Materials in the Location"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_material_wizard_view_form
+msgid ""
+"Materials in the location that are not reserved for any package. Enter in “Give” how much goes\n"
+"                    to this package."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_material_pending
+msgid ""
+"Materials in the package components that are not consumed yet (at the "
+"current cost)."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid ""
+"Materials in the project location. “Reserved for Packages” is the quantity set aside\n"
+"                                for work packages; the rest is free and can be given to any package with “Add Material”."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__material_on_hand
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__material_on_hand
+msgid "Materials on Hand"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_product_action
+msgid ""
+"Materials such as tiles, cement and cable are stored products in the “Project Materials”\n"
+"               category. For services and equipment choose a “Construction Cost Category”."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Materials: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_material_used
+msgid "Materials: Consumed"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_material_pending
+msgid "Materials: Waiting"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "More about the project..."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Move History"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
+msgid "My Projects"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "New Purchase"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+msgid "New Purchase Order"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+#: model:ir.model,name:construction_project.model_construction_package_wizard
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "New Work Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_budget_report_action
+msgid "No data yet"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/receive_wizard.py:0
+msgid "No open receipt found for “%(product)s” (%(order)s)."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_payment_action
+msgid "No payment is marked with a project yet"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_service_report_action
+msgid "No service yet"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_material_quant_action
+msgid "No unused material in the project locations"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_production_action
+msgid "No work package yet"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_free_percent
+msgid "Not Given to Packages (%)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__unassigned
+msgid "Not Given to a Package"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+msgid "Not Linked to a Package"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/reports.py:0
+msgid "Not given to a package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__description
+msgid "Note"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__note
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__note
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Notes"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+msgid "Notes..."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid ""
+"Nothing is waiting to be received: all confirmed purchase orders are fully "
+"received."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_vendor_ledger_action
+msgid "Nothing to reconcile yet"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_purchase_wizard__partner_ref
+msgid "Number of the vendor's invoice or quotation."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__purchase_id
+msgid "Only This Order"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Only a construction project administrator can do this."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
+msgid "Open"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list
+msgid "Open the Document"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
+msgid "Open the Package"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Open the Purchase"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.ui.menu,name:construction_project.menu_construction_operations
+msgid "Operations"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_account_payment__construction_purchase_id
+msgid "Optional: the project purchase order this payment (or advance) is for."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.view_account_payment_form_construction
+msgid "Optional: which purchase it pays"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__order_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__order_id
+msgid "Order"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_service_report__contract_amount
+msgid "Order amount, without taxes."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__ordered_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__qty_ordered
+msgid "Ordered"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/cost_category.py:0
+msgid "Other Costs"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_search
+msgid "Over Budget"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__package_name
+msgid "Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_total_cost
+msgid "Package Cost"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__name
+msgid "Package Name"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__package_wip_cost
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Packages in Progress"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__paid_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__paid_amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__paid
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_paid_amount
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "Paid"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_stock_location__is_construction_root
+msgid "Parent location of the company's construction project locations."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_vendor_ledger__doc_type__payment
+msgid "Payment"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__payment_count
+msgid "Payment Count"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_account_payment
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__payment_ids
+#: model:ir.ui.menu,name:construction_project.menu_construction_payment
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+msgid "Payments"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_vendor_ledger_action
+msgid ""
+"Payments and the goods and services received on project purchases show here by vendor.\n"
+"               A positive balance means we owe the vendor; a negative one means an advance was paid."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid ""
+"Payments are entered in Accounting (bank or cash) with this project in the\n"
+"                                “Construction Project” field. The tag can be changed later - the change is kept in the\n"
+"                                payment history."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_payment_action
+msgid ""
+"Payments are entered in Accounting (bank or cash): choose the project in the “Construction\n"
+"               Project” field of the payment and it shows here and in the vendor ledger. The project can be\n"
+"               changed after the payment is posted."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "Payments not posted: %s."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Payments: %s"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/cost_category.py:0
+msgid "Permits and Paperwork"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__amount
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__planned
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__planned
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_project__state__draft
+msgid "Planned"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_budget_report__remaining
+msgid "Planned - actual. Negative means the budget is exceeded."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__date_end
+msgid "Planned End Date"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form
+msgid "Print"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_product_template
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__product_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__production_count
+msgid "Production Count"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__name
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__project_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__project_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_search
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+msgid "Project"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Project Cost"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__currency_id
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_currency_id
+msgid "Project Currency"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__location_id
+msgid "Project Location"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__user_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
+msgid "Project Manager"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
+msgid "Project Materials"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_payment_action
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__payment_line_ids
+msgid "Project Payments"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_account_payment__construction_purchase_id
+msgid "Project Purchase"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_purchase_action
+msgid "Project Purchases"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "Project closed. Actual cost: <b>%s</b>."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_purchase_order__construction_paid_amount
+msgid "Project payments, in company currency."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid ""
+"Project “%s” has confirmed documents. Cancel them first or finish the "
+"project with “Close Project”."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid ""
+"Project “%s” has documents and cannot be deleted. An administrator can "
+"cancel it."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid "Project “%s” is closed or cancelled."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.ui.menu,name:construction_project.menu_construction_projects
+msgid "Projects"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__purchase_count
+msgid "Purchase Count"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__po_line_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__po_line_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__line_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__line_id
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Purchase Line"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_purchase_order
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__purchase_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__purchase_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+msgid "Purchase Order"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_purchase_wizard
+msgid "Purchase Order from a Construction Project"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_purchase_wizard_line
+msgid "Purchase Order from a Construction Project - Line"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__purchase_ids
+msgid "Purchase Orders"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "Purchase orders not confirmed: %s."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.ui.menu,name:construction_project.menu_construction_purchase
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Purchases"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_purchase_line_ids
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Purchases Linked to the Package"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Purchases: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__qty_ordered
+msgid "Quantity: Contract"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__qty_done
+msgid "Quantity: Done"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_stock_quant
+msgid "Quants"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+msgid "Quotation or invoice number"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+#: code:addons/construction_project/wizard/receive_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_receive_wizard_view_form
+msgid "Receive"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_receive_wizard
+msgid "Receive for a Construction Project"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_receive_wizard_line
+msgid "Receive for a Construction Project - Line"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid "Receive: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__received_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__qty_received
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__received
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "Received"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order__construction_received_percent
+msgid "Received (%)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_received_amount
+msgid "Received (tax excl.)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_received_total
+msgid "Received (tax incl.)"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid ""
+"Received = consumed + on hand in the location.\n"
+"                                Materials should not wait in stock: use them in work packages."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Received: %s"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/receive_wizard.py:0
+msgid "Received: %s line(s)"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/receive_wizard.py:0
+msgid "Received: %s."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+#: model:ir.actions.act_window,name:construction_project.construction_statement_wizard_action
+#: model:ir.actions.report,name:construction_project.action_report_construction_statement
+#: model:ir.model,name:construction_project.model_construction_statement_wizard
+#: model:ir.ui.menu,name:construction_project.menu_construction_report_statement
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "Reconciliation Statement"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__remaining
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_report__remaining
+msgid "Remaining"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Reopen"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.ui.menu,name:construction_project.menu_construction_reports
+msgid "Reporting"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Reserved for Packages"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "Review the warnings and tick “I have seen the warnings, close anyway”."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_vendor_ledger__balance
+msgid ""
+"Running balance: positive - we owe the vendor; negative - an advance was "
+"paid to the vendor."
+msgstr ""
+
+#. module: construction_project
+#: model:res.groups,comment:construction_project.group_construction_user
+msgid ""
+"Runs construction projects: purchase orders, receipts and work packages."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+msgid "Save"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+msgid "Save as Draft"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__sequence
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__product_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__product_id
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_cost_category__type__service
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_service_report__product_type__service
+msgid "Service"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__product_id
+msgid "Service / Equipment"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields.selection,name:construction_project.selection__construction_vendor_ledger__doc_type__service
+msgid "Service Received"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_construction_service_share
+msgid "Service Share of a Work Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_service_report_action
+#: model:ir.ui.menu,name:construction_project.menu_construction_report_service
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_pivot
+msgid "Service Status"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid "Service added: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__service_report_ids
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+msgid "Services"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__service_cost
+msgid "Services (received)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_service_at_done
+msgid "Services Included when Finished"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_share_ids
+msgid "Services Split by Percentage"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Services Split by Percentage (this package's share)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_service_at_done
+msgid ""
+"Services added to the finished package value when it was finished. Services "
+"received later are added to the package cost separately."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Services and equipment in the actual cost"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_service_report_action
+msgid ""
+"Services and equipment on confirmed project purchase orders show here: how much is contracted,\n"
+"               how much is done, what is left and how much is paid."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_service_wizard_view_form
+msgid ""
+"Services bought for the project and not given to any package yet (for example a contractor's\n"
+"                    contract for the whole shop). Enter in “To This Package” what percentage of the service belongs\n"
+"                    to this package - the rest stays free for the next packages. The work done goes to the package\n"
+"                    cost in this percentage. If a service is missing here: when buying it, leave “Work Package”\n"
+"                    empty on the line and choose the “Construction and Repair Work” category."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__package_wip_cost
+msgid ""
+"Services received for work packages that are not finished yet. Materials "
+"become cost when the package is finished."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_service_cost
+msgid "Services: Done"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_mrp_production__construction_service_pending
+msgid "Services: Left to Do"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__share
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__percent
+msgid "Share (%)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__free_percent
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_free_percent
+msgid ""
+"Share not given to any work package yet: give it with “Add Service” on the "
+"package."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_purchase_order__construction_received_percent
+msgid "Share of the order amount already received (goods and services)."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/cost_category.py:0
+msgid "Shop Fittings and Furniture"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__code
+msgid "Short Code"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_statement_wizard_view_form
+msgid "Show on Screen"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.actions.act_window,help:construction_project.construction_budget_report_action
+msgid ""
+"Shows here once a budget is entered, purchases are received and work "
+"packages are finished."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__address
+msgid "Site / Address"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Spent So Far"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_total_cost
+msgid ""
+"Spent so far: consumed materials (in progress: estimate of the components) "
+"and services done."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_form_construction
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+msgid "Split between Packages"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid "Split between Packages: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_share_ids
+msgid "Split between Work Packages"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_form_construction
+msgid "Split between several work packages by percentage"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_wizard__date_start
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Start"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__date_start
+msgid "Start Date"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__state
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_search
+msgid "Status"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__service_report_ids
+msgid ""
+"Status of services and equipment: contracted, done, left to do, paid, owed."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Still Expected"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model,name:construction_project.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_is_storable
+msgid "Stored"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid "Stored materials are not split between packages by percentage."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_cost_category__code
+msgid "Technical code of the default categories."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "The budget is exceeded by %s."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizard.py:0
+msgid "The company has no manufacturing operation type (Manufacturing)."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/mrp_production.py:0
+msgid ""
+"The components of “%(package)s” must be taken from the project location "
+"(%(location)s)."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_finish_wizard__service_cost
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_service_cost
+msgid ""
+"The done part of the services linked to (or split to) the package, without "
+"taxes."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/reports.py:0
+msgid "The original document was not found."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_category_id
+msgid "The package cost goes to this cost category of the project budget."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_service_report__paid_amount
+msgid ""
+"The part of the payments of the order that falls on this line (in proportion"
+" to its amount)."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid ""
+"The project cannot be closed yet:\n"
+"- %s"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "The project is already closed or cancelled."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_account_payment__construction_project_id
+msgid "The project this payment is for. It can be changed after posting."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "The project will be cancelled. Continue?"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__location_id
+msgid ""
+"The project's place in the warehouse; it holds “Materials” and “Built "
+"Packages”."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/purchase_wizard.py:0
+msgid "The quantity on line “%s” must be greater than zero."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/mrp_production.py:0
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid "The work package is already closed."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.constraint,message:construction_project.constraint_construction_budget_line_project_category_uniq
+msgid "This cost category is already in the project budget."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_finish_wizard_line__planned
+msgid ""
+"This is the quantity of product that is planned to be moved.Lowering this "
+"quantity does not generate a backorder.Changing this quantity on assigned "
+"moves affects the product reservation, and should be done with care."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_service_share__contract_amount
+msgid "This package's share, without taxes."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__date_to
+msgid "To"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+msgid "To Give to a Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__percent
+msgid "To This Package (%)"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__amount_total
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction
+#: model_terms:ir.ui.view,arch_db:construction_project.purchase_order_line_form_construction_split
+msgid "Total"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__ordered_total
+msgid "Total of the confirmed purchase orders (taxes included)."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__is_storable
+msgid "Track Inventory"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "Turnover"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_cost_category__type
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__product_type
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__product_type
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__doc_type
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_cost_category_view_search
+msgid "Type"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__unbudgeted_total
+msgid "Unbudgeted Cost"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "Unfinished work packages: %s."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__uom_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__uom_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__uom_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__uom_id
+msgid "Unit"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__price_unit
+msgid "Unit Price"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_material_quant_action
+#: model:ir.ui.menu,name:construction_project.menu_construction_report_material
+msgid "Unused Materials"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid ""
+"Unused material is left in the project location (%s). Move it to another "
+"project or to the main stock, or scrap it."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_budget_line__percent
+msgid "Used (%)"
+msgstr ""
+
+#. module: construction_project
+#: model:res.groups,name:construction_project.group_construction_user
+msgid "User"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__received_total
+msgid "Value of the goods and services actually received (taxes included)."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_mrp_production__construction_material_used
+msgid "Value of the materials actually consumed by the package."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_received_total
+msgid ""
+"Value of the received quantity with taxes, in company currency: vendor "
+"ledger."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__done_amount
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_received_amount
+msgid ""
+"Value of the received quantity without taxes, in company currency: project "
+"cost."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__partner_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__partner_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__partner_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__partner_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__partner_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_statement_wizard__partner_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_vendor_ledger__partner_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_search
+msgid "Vendor"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_vendor_ledger_action
+#: model:ir.ui.menu,name:construction_project.menu_construction_report_ledger
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_vendor_ledger_view_pivot
+msgid "Vendor Ledger"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Vendor Ledger (Money and Goods)"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Vendor Ledger: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard__partner_ref
+msgid "Vendor Reference"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/close_wizard.py:0
+msgid "Vendors are not fully paid: %s."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__debt_total
+#: model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__debt_total
+msgid "Vendors who delivered goods or services that are not fully paid."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__advance_total
+#: model:ir.model.fields,help:construction_project.field_construction_project_close_wizard__advance_total
+msgid ""
+"Vendors who were paid but have not delivered the goods or services yet."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard__line_ids
+msgid "Waiting"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_material_quant_view_search
+msgid "Waiting More than 14 Days"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__warnings
+msgid "Warnings"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__debt_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_project_close_wizard__debt_total
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__debt
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+msgid "We Owe"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_project__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "What the Project Costs"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_purchase_order_line__construction_share_ids
+msgid ""
+"When one service belongs to several work packages: the share of each package"
+" in percent. The amount done goes to the packages' cost in these "
+"percentages."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_purchase_wizard_view_form
+msgid "Who you buy from"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+msgid "Work Left to Do"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_finish_wizard__production_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_material_wizard__production_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_package_service_wizard__production_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_purchase_wizard_line__package_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_receive_wizard_line__package_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_report__package_id
+#: model:ir.model.fields,field_description:construction_project.field_construction_service_share__package_id
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_package_id
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_service_report_view_search
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction
+msgid "Work Package"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.ui.menu,name:construction_project.menu_construction_report_package
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_list_construction
+msgid "Work Package Costs"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.actions.act_window,name:construction_project.construction_production_action
+#: model:ir.model.fields,field_description:construction_project.field_construction_project__production_ids
+#: model:ir.model.fields,field_description:construction_project.field_purchase_order_line__construction_package_text
+#: model:ir.ui.menu,name:construction_project.menu_construction_production
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Work Packages"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/construction_project.py:0
+msgid "Work Packages: %s"
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_service_report__debt
+msgid "Work done (taxes included) - paid. Negative means an advance was paid."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/mrp_production.py:0
+msgid ""
+"Work package finished. Cost: <b>%(total)s</b> (materials %(materials)s, "
+"services %(services)s)."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+#: code:addons/construction_project/models/service_share.py:0
+msgid "Work package “%(package)s” does not belong to project “%(project)s”."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid "Work package “%s” is already closed."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_budget_report_view_list
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "Work packages in the actual cost"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/reports.py:0
+msgid ""
+"You are not allowed to open “%s” (payments are visible to accounting users)."
+msgstr ""
+
+#. module: construction_project
+#: model:ir.model.fields,help:construction_project.field_construction_package_service_wizard_line__partner_id
+#: model:ir.model.fields,help:construction_project.field_construction_receive_wizard_line__partner_id
+#: model:ir.model.fields,help:construction_project.field_construction_service_share__partner_id
+msgid "You can find a vendor by its Name, TIN, Email or Internal Reference."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.report_construction_statement
+msgid "______________________ (signature)"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "e.g. 12 Main Street"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_project_view_form
+msgid "e.g. Opening the Downtown Branch"
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.construction_package_wizard_view_form
+msgid "e.g. Roof, Floor, Electrical"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid "not given %s%%"
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid ""
+"“%(line)s”: the package shares must not exceed 100%% in total (now "
+"%(total)s%%)."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid ""
+"“%(product)s” (%(order)s): %(free)s%% is free, you entered %(percent)s%%."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/receive_wizard.py:0
+msgid ""
+"“%(product)s” (%(order)s): %(remaining)s is expected, you entered %(qty)s. "
+"Order the extra quantity separately."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid ""
+"“%(product)s” is a stored product, but its category (“%(category)s”) uses "
+"the standard price. Move the product to the “Project Materials” category so "
+"that project materials are valued at their purchase price."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid ""
+"“%(product)s”: %(available)s is free in the location, you entered %(qty)s."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/wizard/package_wizards.py:0
+msgid ""
+"“%(product)s”: %(available)s is in the location, %(qty)s entered as "
+"consumed."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/budget_line.py:0
+msgid ""
+"“%s” is a material category: do not put it in the budget. Materials are "
+"counted in the construction work category."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid ""
+"“%s” is a stored material: it is not split between packages by percentage - "
+"a package takes the quantity it needs from the location (“Add Material”)."
+msgstr ""
+
+#. module: construction_project
+#. odoo-python
+#: code:addons/construction_project/models/purchase_order.py:0
+msgid ""
+"“%s”: a line is linked either to one work package or split between several "
+"packages by percentage, not both."
+msgstr ""
+
+#. module: construction_project
+#: model_terms:ir.ui.view,arch_db:construction_project.mrp_production_form_construction
+msgid "Finish Package"
+msgstr ""

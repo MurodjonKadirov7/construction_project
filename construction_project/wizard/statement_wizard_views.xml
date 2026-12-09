@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="construction_statement_wizard_view_form" model="ir.ui.view">
+        <field name="name">construction.statement.wizard.form</field>
+        <field name="model">construction.statement.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reconciliation Statement">
+                <group>
+                    <group>
+                        <field name="project_id" options="{'no_create': True}"/>
+                        <field name="partner_id" placeholder="All vendors" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print" string="Print" type="object" class="btn-primary" icon="fa-print"/>
+                    <button name="action_open" string="Show on Screen" type="object" class="btn-secondary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_statement_wizard_action" model="ir.actions.act_window">
+        <field name="name">Reconciliation Statement</field>
+        <field name="res_model">construction.statement.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

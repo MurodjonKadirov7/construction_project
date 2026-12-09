@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_construction_root" name="Construction" sequence="46"
+              web_icon="construction_project,static/description/icon.png"
+              groups="construction_project.group_construction_user"/>
+
+    <menuitem id="menu_construction_projects" name="Projects" parent="menu_construction_root"
+              action="construction_project_action" sequence="1"/>
+
+    <menuitem id="menu_construction_operations" name="Operations" parent="menu_construction_root" sequence="10"/>
+    <menuitem id="menu_construction_purchase" name="Purchases" parent="menu_construction_operations"
+              action="construction_purchase_action" sequence="1"/>
+    <menuitem id="menu_construction_production" name="Work Packages" parent="menu_construction_operations"
+              action="construction_production_action" sequence="2"/>
+    <menuitem id="menu_construction_payment" name="Payments" parent="menu_construction_operations"
+              action="construction_payment_action" sequence="3"/>
+
+    <menuitem id="menu_construction_reports" name="Reporting" parent="menu_construction_root" sequence="30"/>
+    <menuitem id="menu_construction_report_ledger" name="Vendor Ledger" parent="menu_construction_reports"
+              action="construction_vendor_ledger_action" sequence="1"/>
+    <menuitem id="menu_construction_report_statement" name="Reconciliation Statement" parent="menu_construction_reports"
+              action="construction_statement_wizard_action" sequence="2"/>
+    <menuitem id="menu_construction_report_budget" name="Budget vs Actual" parent="menu_construction_reports"
+              action="construction_budget_report_action" sequence="3"/>
+    <menuitem id="menu_construction_report_material" name="Unused Materials" parent="menu_construction_reports"
+              action="construction_material_quant_action" sequence="4"/>
+    <menuitem id="menu_construction_report_service" name="Service Status" parent="menu_construction_reports"
+              action="construction_service_report_action" sequence="5"/>
+    <menuitem id="menu_construction_report_package" name="Work Package Costs" parent="menu_construction_reports"
+              action="construction_production_action" sequence="6"/>
+
+    <menuitem id="menu_construction_config" name="Configuration" parent="menu_construction_root" sequence="90"
+              groups="construction_project.group_construction_manager"/>
+    <menuitem id="menu_construction_config_category" name="Cost Categories" parent="menu_construction_config"
+              action="construction_cost_category_action" sequence="1"/>
+    <menuitem id="menu_construction_config_product" name="Materials and Products" parent="menu_construction_config"
+              action="construction_product_action" sequence="2"/>
+</odoo>

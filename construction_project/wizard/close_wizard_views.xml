@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="construction_project_close_wizard_view_form" model="ir.ui.view">
+        <field name="name">construction.project.close.wizard.form</field>
+        <field name="model">construction.project.close.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Close Project">
+                <group>
+                    <group>
+                        <field name="project_id" options="{'no_open': True}"/>
+                        <field name="date_closed"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="budget_total"/>
+                        <field name="actual_total" class="fw-bold"/>
+                        <field name="material_on_hand"/>
+                        <field name="debt_total"/>
+                        <field name="advance_total"/>
+                    </group>
+                </group>
+                <field name="has_blockers" invisible="1"/>
+                <field name="has_warnings" invisible="1"/>
+                <div class="alert alert-danger" role="alert" invisible="not has_blockers">
+                    <b>To solve first:</b>
+                    <field name="blockers" nolabel="1" readonly="1"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not has_warnings">
+                    <field name="warnings" nolabel="1" readonly="1"/>
+                </div>
+                <div class="alert alert-success" role="status" invisible="has_blockers or has_warnings">
+                    All clear: no open document, debt, advance or unused material.
+                </div>
+                <group invisible="has_blockers or not has_warnings">
+                    <field name="confirm_warnings"/>
+                </group>
+                <footer>
+                    <button name="action_close" string="Close Project" type="object" class="btn-primary"
+                            invisible="has_blockers"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

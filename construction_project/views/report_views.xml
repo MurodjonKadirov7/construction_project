@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vendor ledger: kontragent bo'yicha pul va tovar/xizmat -->
+    <record id="construction_vendor_ledger_view_list" model="ir.ui.view">
+        <field name="name">construction.vendor.ledger.list</field>
+        <field name="model">construction.vendor.ledger</field>
+        <field name="arch" type="xml">
+            <list string="Vendor Ledger" create="0" edit="0" delete="0"
+                  decoration-success="is_payment" decoration-danger="doc_type == 'return'">
+                <field name="date"/>
+                <field name="project_id" optional="hide"/>
+                <field name="partner_id"/>
+                <field name="is_payment" column_invisible="1"/>
+                <field name="doc_type" widget="badge"/>
+                <field name="document"/>
+                <button name="action_open_document" type="object" icon="fa-external-link" title="Open the Document"
+                        invisible="doc_type == 'payment'"/>
+                <button name="action_open_document" type="object" icon="fa-external-link" title="Open the Document"
+                        invisible="doc_type != 'payment'"
+                        groups="account.group_account_invoice,account.group_account_readonly"/>
+                <field name="description" optional="show"/>
+                <field name="purchase_id" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="paid" sum="Total"/>
+                <field name="received" sum="Total"/>
+                <field name="balance" decoration-danger="balance &gt; 0" decoration-warning="balance &lt; 0"/>
+            </list>
+        </field>
+    </record>
+    <record id="construction_vendor_ledger_view_form" model="ir.ui.view">
+        <field name="name">construction.vendor.ledger.form</field>
+        <field name="model">construction.vendor.ledger</field>
+        <field name="arch" type="xml">
+            <form string="Document" create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_open_document" type="object" string="Open the Document" class="oe_highlight"
+                            invisible="doc_type == 'payment'"/>
+                    <button name="action_open_document" type="object" string="Open the Document" class="oe_highlight"
+                            invisible="doc_type != 'payment'"
+                            groups="account.group_account_invoice,account.group_account_readonly"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="document"/>
+                            <field name="doc_type"/>
+                            <field name="date"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="purchase_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="paid"/>
+                            <field name="received"/>
+                        </group>
+                    </group>
+                    <field name="description" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="construction_vendor_ledger_view_pivot" model="ir.ui.view">
+        <field name="name">construction.vendor.ledger.pivot</field>
+        <field name="model">construction.vendor.ledger</field>
+        <field name="arch" type="xml">
+            <pivot string="Vendor Ledger" disable_linking="1">
+                <field name="partner_id" type="row"/>
+                <field name="paid" type="measure"/>
+                <field name="received" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="construction_vendor_ledger_view_search" model="ir.ui.view">
+        <field name="name">construction.vendor.ledger.search</field>
+        <field name="model">construction.vendor.ledger</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="project_id"/>
+                <field name="document"/>
+                <field name="purchase_id"/>
+                <filter name="filter_payment" string="Payments" domain="[('is_payment', '=', True)]"/>
+                <filter name="filter_received" string="Received" domain="[('is_payment', '=', False)]"/>
+                <separator/>
+                <filter name="filter_date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_purchase" string="Purchase Order" context="{'group_by': 'purchase_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="construction_vendor_ledger_action" model="ir.actions.act_window">
+        <field name="name">Vendor Ledger</field>
+        <field name="res_model">construction.vendor.ledger</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="context">{'search_default_group_partner': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">Nothing to reconcile yet</p>
+            <p>Payments and the goods and services received on project purchases show here by vendor.
+               A positive balance means we owe the vendor; a negative one means an advance was paid.</p>
+        </field>
+    </record>
+
+    <!-- Loyiha to'lovlari: loyiha belgisi qo'yilgan bank va naqd to'lovlar -->
+    <record id="construction_payment_action" model="ir.actions.act_window">
+        <field name="name">Project Payments</field>
+        <field name="res_model">construction.vendor.ledger</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="domain">[('is_payment', '=', True)]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No payment is marked with a project yet</p>
+            <p>Payments are entered in Accounting (bank or cash): choose the project in the “Construction
+               Project” field of the payment and it shows here and in the vendor ledger. The project can be
+               changed after the payment is posted.</p>
+        </field>
+    </record>
+
+    <!-- Budget vs actual -->
+    <record id="construction_budget_report_view_list" model="ir.ui.view">
+        <field name="name">construction.budget.report.list</field>
+        <field name="model">construction.budget.report</field>
+        <field name="arch" type="xml">
+            <list string="Budget vs Actual" create="0" edit="0" delete="0">
+                <field name="project_id"/>
+                <field name="category_id"/>
+                <field name="category_type" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="planned" sum="Total"/>
+                <field name="actual" sum="Total"/>
+                <field name="remaining" sum="Total" decoration-danger="remaining &lt; 0"/>
+                <button name="action_open_direct_costs" type="object" icon="fa-wrench"
+                        title="Services and equipment in the actual cost"/>
+                <button name="action_open_package_costs" type="object" icon="fa-building-o"
+                        title="Work packages in the actual cost"/>
+            </list>
+        </field>
+    </record>
+    <record id="construction_budget_report_view_pivot" model="ir.ui.view">
+        <field name="name">construction.budget.report.pivot</field>
+        <field name="model">construction.budget.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Budget vs Actual" disable_linking="1">
+                <field name="category_id" type="row"/>
+                <field name="project_id" type="col"/>
+                <field name="planned" type="measure"/>
+                <field name="actual" type="measure"/>
+                <field name="remaining" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="construction_budget_report_view_graph" model="ir.ui.view">
+        <field name="name">construction.budget.report.graph</field>
+        <field name="model">construction.budget.report</field>
+        <field name="arch" type="xml">
+            <graph string="Budget vs Actual" type="bar">
+                <field name="category_id"/>
+                <field name="actual" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="construction_budget_report_view_search" model="ir.ui.view">
+        <field name="name">construction.budget.report.search</field>
+        <field name="model">construction.budget.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="category_id"/>
+                <filter name="filter_over" string="Over Budget" domain="[('remaining', '&lt;', 0)]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_category" string="Cost Category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="construction_budget_report_action" model="ir.actions.act_window">
+        <field name="name">Budget vs Actual</field>
+        <field name="res_model">construction.budget.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No data yet</p>
+            <p>Shows here once a budget is entered, purchases are received and work packages are finished.</p>
+        </field>
+    </record>
+
+    <!-- Service status: tovardagi “lokatsiyada qoldi” o'rniga “bajarilishi qoldi” -->
+    <record id="construction_service_report_view_list" model="ir.ui.view">
+        <field name="name">construction.service.report.list</field>
+        <field name="model">construction.service.report</field>
+        <field name="arch" type="xml">
+            <list string="Service Status" create="0" edit="0" delete="0"
+                  decoration-warning="remaining_amount &gt; 0" decoration-danger="debt &gt; 0.01">
+                <field name="project_id"/>
+                <field name="package_id" column_invisible="1"/>
+                <field name="unassigned" column_invisible="1"/>
+                <field name="package_name" decoration-warning="unassigned" decoration-bf="unassigned"/>
+                <button name="action_open_package" type="object" icon="fa-building-o" title="Open the Package"
+                        invisible="not package_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="product_type" optional="hide"/>
+                <field name="purchase_id" optional="show"/>
+                <button name="action_open_purchase" type="object" icon="fa-external-link" title="Open the Purchase"/>
+                <field name="category_id" optional="hide"/>
+                <field name="share" optional="hide"/>
+                <field name="qty_ordered" optional="show"/>
+                <field name="qty_done" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="contract_amount" sum="Total"/>
+                <field name="done_amount" sum="Total"/>
+                <field name="remaining_amount" sum="Total"/>
+                <field name="paid_amount" sum="Total"/>
+                <field name="debt" sum="Total"/>
+            </list>
+        </field>
+    </record>
+    <record id="construction_service_report_view_pivot" model="ir.ui.view">
+        <field name="name">construction.service.report.pivot</field>
+        <field name="model">construction.service.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Service Status" disable_linking="1">
+                <field name="package_id" type="row"/>
+                <field name="contract_amount" type="measure"/>
+                <field name="done_amount" type="measure"/>
+                <field name="remaining_amount" type="measure"/>
+                <field name="paid_amount" type="measure"/>
+                <field name="debt" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="construction_service_report_view_search" model="ir.ui.view">
+        <field name="name">construction.service.report.search</field>
+        <field name="model">construction.service.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="package_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="purchase_id"/>
+                <filter name="filter_remaining" string="Work Left to Do" domain="[('remaining_amount', '&gt;', 0)]"/>
+                <filter name="filter_debt" string="We Owe" domain="[('debt', '&gt;', 0.01)]"/>
+                <separator/>
+                <filter name="filter_service" string="Services" domain="[('product_type', '=', 'service')]"/>
+                <filter name="filter_equipment" string="Equipment" domain="[('product_type', '!=', 'service')]"/>
+                <separator/>
+                <filter name="filter_unassigned" string="To Give to a Package"
+                        domain="[('unassigned', '=', True)]"
+                        help="Construction service not given to any work package yet"/>
+                <filter name="filter_no_package" string="Not Linked to a Package" domain="[('package_id', '=', False)]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_package" string="Work Package" context="{'group_by': 'package_id'}"/>
+                    <filter name="group_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_category" string="Cost Category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="construction_service_report_action" model="ir.actions.act_window">
+        <field name="name">Service Status</field>
+        <field name="res_model">construction.service.report</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_group_project': 1, 'search_default_group_package': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No service yet</p>
+            <p>Services and equipment on confirmed project purchase orders show here: how much is contracted,
+               how much is done, what is left and how much is paid.</p>
+        </field>
+    </record>
+
+    <!-- Loyiha lokatsiyalaridagi materiallar: omborda yotib qolmasin -->
+    <record id="construction_material_quant_view_list" model="ir.ui.view">
+        <field name="name">stock.quant.list.construction</field>
+        <field name="model">stock.quant</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Project Materials" create="0" edit="0" delete="0"
+                  decoration-danger="in_date &lt; (context_today() - relativedelta(days=14)).strftime('%Y-%m-%d')">
+                <field name="location_id"/>
+                <field name="product_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="product_uom_id" groups="uom.group_uom"/>
+                <field name="in_date" string="Arrived On"/>
+                <button name="action_construction_history" type="object" icon="fa-history" title="Move History"/>
+            </list>
+        </field>
+    </record>
+    <record id="construction_material_quant_view_search" model="ir.ui.view">
+        <field name="name">stock.quant.search.construction</field>
+        <field name="model">stock.quant</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <filter name="filter_old" string="Waiting More than 14 Days"
+                        domain="[('in_date', '&lt;', (context_today() - relativedelta(days=14)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_product" string="Material" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="construction_material_quant_action" model="ir.actions.act_window">
+        <field name="name">Unused Materials</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="construction_material_quant_view_list"/>
+        <field name="search_view_id" ref="construction_material_quant_view_search"/>
+        <field name="domain">[('location_id.is_construction_material', '=', True), ('quantity', '!=', 0)]</field>
+        <field name="context">{'search_default_group_location': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No unused material in the project locations</p>
+            <p>Materials bought for a project but not yet consumed by a work package show here.
+               Those waiting more than 14 days are red.</p>
+        </field>
+    </record>
+</odoo>

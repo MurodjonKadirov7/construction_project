@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Loyihadan xarid buyurtmasi -->
+    <record id="construction_purchase_wizard_view_form" model="ir.ui.view">
+        <field name="name">construction.purchase.wizard.form</field>
+        <field name="model">construction.purchase.wizard</field>
+        <field name="arch" type="xml">
+            <form string="New Purchase Order">
+                <group>
+                    <group>
+                        <field name="project_id" options="{'no_open': True}"/>
+                        <field name="partner_id" placeholder="Who you buy from"/>
+                        <field name="partner_ref" placeholder="Quotation or invoice number"/>
+                    </group>
+                    <group>
+                        <field name="date_planned"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="project_id" column_invisible="1"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="is_storable" column_invisible="1"/>
+                        <field name="product_id" options="{'no_create': True}"/>
+                        <field name="name" optional="hide"/>
+                        <field name="quantity"/>
+                        <field name="uom_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="price_unit"/>
+                        <field name="package_id" options="{'no_create': True, 'no_open': True}"
+                               placeholder="For which package"/>
+                        <field name="category_id" invisible="is_storable or package_id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="amount" sum="Total"/>
+                    </list>
+                </field>
+                <div class="text-muted small">
+                    A <b>material</b> is received into the project location; with a package chosen it goes to that
+                    package's components. A <b>service</b> with a package chosen goes to the package cost, otherwise
+                    to the chosen cost category.
+                </div>
+                <field name="note" placeholder="Notes..."/>
+                <footer>
+                    <button name="action_confirm" string="Confirm Order" type="object" class="btn-primary"/>
+                    <button name="action_save_draft" string="Save as Draft" type="object" class="btn-secondary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Qabul qilish -->
+    <record id="construction_receive_wizard_view_form" model="ir.ui.view">
+        <field name="name">construction.receive.wizard.form</field>
+        <field name="model">construction.receive.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Receive">
+                <group>
+                    <field name="project_id" options="{'no_open': True}"/>
+                    <field name="purchase_id" invisible="not purchase_id" options="{'no_open': True}"/>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="po_line_id" column_invisible="1" force_save="1"/>
+                        <field name="order_id" readonly="1"/>
+                        <field name="partner_id" readonly="1" optional="show"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="product_type" readonly="1" optional="hide"/>
+                        <field name="package_id" readonly="1" optional="show"/>
+                        <field name="qty_ordered" readonly="1"/>
+                        <field name="qty_received" readonly="1"/>
+                        <field name="qty_remaining" readonly="1"/>
+                        <field name="uom_id" readonly="1" optional="show"/>
+                        <field name="qty_now" class="fw-bold"/>
+                    </list>
+                </field>
+                <div class="text-muted small">
+                    Enter the quantity that arrived in “Arrived Now”. Goods are received into the project location
+                    (when partial, the rest waits for the next receipt); a service is marked as received.
+                </div>
+                <footer>
+                    <button name="action_receive" string="Receive" type="object" class="btn-primary"/>
+                    <button name="action_fill_all" string="Everything Arrived" type="object" class="btn-secondary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Ish paketiga material qo'shish -->
+    <record id="construction_package_material_wizard_view_form" model="ir.ui.view">
+        <field name="name">construction.package.material.wizard.form</field>
+        <field name="model">construction.package.material.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Material">
+                <group>
+                    <field name="production_id" options="{'no_open': True}"/>
+                    <field name="location_id" options="{'no_open': True}"/>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0">
+                        <field name="product_id" force_save="1"/>
+                        <field name="available" force_save="1"/>
+                        <field name="uom_id"/>
+                        <field name="quantity" class="fw-bold"/>
+                    </list>
+                </field>
+                <div class="text-muted small">
+                    Materials in the location that are not reserved for any package. Enter in “Give” how much goes
+                    to this package.
+                </div>
+                <footer>
+                    <button name="action_add" string="Give to the Package" type="object" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Ish paketiga xizmat qo'shish -->
+    <record id="construction_package_service_wizard_view_form" model="ir.ui.view">
+        <field name="name">construction.package.service.wizard.form</field>
+        <field name="model">construction.package.service.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Service">
+                <group>
+                    <field name="production_id" options="{'no_open': True}"/>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="po_line_id" column_invisible="1" force_save="1"/>
+                        <field name="order_id" readonly="1"/>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="contract_amount" readonly="1"/>
+                        <field name="done_amount" readonly="1"/>
+                        <field name="remaining_amount" readonly="1"/>
+                        <field name="free_percent" readonly="1"/>
+                        <field name="percent" class="fw-bold"/>
+                    </list>
+                </field>
+                <div class="text-muted small">
+                    Services bought for the project and not given to any package yet (for example a contractor's
+                    contract for the whole shop). Enter in “To This Package” what percentage of the service belongs
+                    to this package - the rest stays free for the next packages. The work done goes to the package
+                    cost in this percentage. If a service is missing here: when buying it, leave “Work Package”
+                    empty on the line and choose the “Construction and Repair Work” category.
+                </div>
+                <footer>
+                    <button name="action_add" string="Give to the Package" type="object" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Ish paketini yakunlash -->
+    <record id="construction_package_finish_wizard_view_form" model="ir.ui.view">
+        <field name="name">construction.package.finish.wizard.form</field>
+        <field name="model">construction.package.finish.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Finish the Work Package">
+                <group>
+                    <field name="production_id" options="{'no_open': True}"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="service_cost"/>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="move_id" column_invisible="1" force_save="1"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="planned" readonly="1" force_save="1"/>
+                        <field name="available" readonly="1" force_save="1"/>
+                        <field name="uom_id" readonly="1"/>
+                        <field name="consumed" class="fw-bold"/>
+                    </list>
+                </field>
+                <div class="text-muted small">
+                    Enter how much was actually used. Leftover material stays in the project location and can be
+                    given to another package. Received services are added to the package cost.
+                </div>
+                <footer>
+                    <button name="action_finish" string="Finish" type="object" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

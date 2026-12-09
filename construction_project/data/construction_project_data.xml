@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="analytic_plan_construction" model="account.analytic.plan">
+        <field name="name">Construction Projects</field>
+    </record>
+
+    <!-- Material va ish paketi toifalari: tannarx usuli (AVCO) kompaniya bo'yicha post_init_hook'da qo'yiladi -->
+    <record id="product_category_material" model="product.category">
+        <field name="name">Project Materials</field>
+        <field name="parent_id" ref="product.product_category_goods"/>
+    </record>
+    <record id="product_category_package" model="product.category">
+        <field name="name">Work Packages</field>
+        <field name="parent_id" ref="product.product_category_goods"/>
+    </record>
+</odoo>

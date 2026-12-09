@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_construction" model="ir.ui.view">
+        <field name="name">product.template.form.construction</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="construction_category_id" options="{'no_create': True}"
+                       groups="construction_project.group_construction_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Materiallar ro'yxati: omborda saqlanadigan, “Project Materials” toifasida -->
+    <record id="construction_product_action" model="ir.actions.act_window">
+        <field name="name">Materials and Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="context" eval="{'default_type': 'consu', 'default_is_storable': True,
+                                     'default_categ_id': ref('construction_project.product_category_material'),
+                                     'default_sale_ok': False}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Enter your materials</p>
+            <p>Materials such as tiles, cement and cable are stored products in the “Project Materials”
+               category. For services and equipment choose a “Construction Cost Category”.</p>
+        </field>
+    </record>
+</odoo>

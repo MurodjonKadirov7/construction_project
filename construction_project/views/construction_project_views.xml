@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="construction_project_view_form" model="ir.ui.view">
+        <field name="name">construction.project.form</field>
+        <field name="model">construction.project</field>
+        <field name="arch" type="xml">
+            <form string="Construction Project">
+                <header>
+                    <button name="action_new_purchase" string="New Purchase" type="object" class="btn-primary"
+                            invisible="state not in ('draft', 'progress')"/>
+                    <button name="action_receive" string="Receive" type="object" class="btn-primary"
+                            invisible="state not in ('draft', 'progress')"/>
+                    <button name="action_new_package" string="New Work Package" type="object" class="btn-primary"
+                            invisible="state not in ('draft', 'progress')"/>
+                    <button name="action_print_statement" string="Reconciliation Statement" type="object"
+                            icon="fa-print"/>
+                    <button name="action_start" string="Start" type="object"
+                            invisible="state != 'draft'"/>
+                    <button name="action_open_close_wizard" string="Close Project" type="object"
+                            invisible="state != 'progress'" groups="construction_project.group_construction_manager"/>
+                    <button name="action_reopen" string="Reopen" type="object"
+                            invisible="state not in ('done', 'cancel')"
+                            groups="construction_project.group_construction_manager"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state not in ('draft', 'progress')"
+                            groups="construction_project.group_construction_manager"
+                            confirm="The project will be cancelled. Continue?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_purchases" type="object" class="oe_stat_button"
+                                icon="fa-shopping-cart">
+                            <field name="purchase_count" widget="statinfo" string="Purchases"/>
+                        </button>
+                        <button name="action_open_productions" type="object" class="oe_stat_button"
+                                icon="fa-building">
+                            <field name="production_count" widget="statinfo" string="Work Packages"/>
+                        </button>
+                        <button name="action_open_payments" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="payment_count" widget="statinfo" string="Payments"/>
+                        </button>
+                        <button name="action_open_materials" type="object" class="oe_stat_button" icon="fa-cubes">
+                            <div class="o_stat_info"><span class="o_stat_text">Materials</span></div>
+                        </button>
+                        <button name="action_open_ledger" type="object" class="oe_stat_button"
+                                icon="fa-balance-scale">
+                            <div class="o_stat_info"><span class="o_stat_text">Vendor Ledger</span></div>
+                        </button>
+                        <button name="action_open_budget_report" type="object" class="oe_stat_button"
+                                icon="fa-bar-chart">
+                            <div class="o_stat_info"><span class="o_stat_text">Budget vs Actual</span></div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Closed" bg_color="text-bg-success" invisible="state != 'done'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary"
+                            invisible="state != 'cancel'"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Opening the Downtown Branch"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="address" placeholder="e.g. 12 Main Street"/>
+                            <field name="code"/>
+                            <field name="material_location_id" invisible="not material_location_id"
+                                   options="{'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="date_closed" invisible="not date_closed"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                            <field name="analytic_account_id" groups="account.group_account_readonly"
+                                   invisible="not analytic_account_id"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="What the Project Costs">
+                        <group string="Budget">
+                            <field name="budget_total"/>
+                            <label for="actual_total"/>
+                            <div class="d-flex align-items-center">
+                                <field name="actual_total" class="fw-bold" nolabel="1"/>
+                                <button name="action_open_budget_report" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Budget vs Actual"/>
+                            </div>
+                            <field name="budget_left" decoration-danger="budget_left &lt; 0"/>
+                            <field name="budget_percent" widget="progressbar"/>
+                            <field name="unbudgeted_total" invisible="not unbudgeted_total" decoration-warning="1"/>
+                        </group>
+                        <group string="Cost Breakdown">
+                            <label for="package_done_cost"/>
+                            <div class="d-flex align-items-center">
+                                <field name="package_done_cost" nolabel="1"/>
+                                <button name="action_open_packages_done" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Finished Packages"/>
+                            </div>
+                            <label for="package_wip_cost"/>
+                            <div class="d-flex align-items-center">
+                                <field name="package_wip_cost" nolabel="1"/>
+                                <button name="action_open_packages_wip" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Packages in Progress"/>
+                            </div>
+                            <label for="direct_cost"/>
+                            <div class="d-flex align-items-center">
+                                <field name="direct_cost" nolabel="1"/>
+                                <button name="action_open_direct_costs" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Direct Costs"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Vendor Ledger (Money and Goods)">
+                            <label for="ordered_total"/>
+                            <div class="d-flex align-items-center">
+                                <field name="ordered_total" nolabel="1"/>
+                                <button name="action_open_ordered" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Confirmed Purchases"/>
+                            </div>
+                            <label for="received_total"/>
+                            <div class="d-flex align-items-center">
+                                <field name="received_total" nolabel="1"/>
+                                <button name="action_open_received" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Received"/>
+                            </div>
+                            <label for="paid_total"/>
+                            <div class="d-flex align-items-center">
+                                <field name="paid_total" nolabel="1"/>
+                                <button name="action_open_payments" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Payments"/>
+                            </div>
+                            <label for="debt_total"/>
+                            <div class="d-flex align-items-center">
+                                <field name="debt_total" decoration-danger="debt_total &gt; 0" nolabel="1"/>
+                                <button name="action_open_ledger" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Vendor Ledger"/>
+                            </div>
+                            <label for="advance_total"/>
+                            <div class="d-flex align-items-center">
+                                <field name="advance_total" decoration-warning="advance_total &gt; 0" nolabel="1"/>
+                                <button name="action_open_ledger" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Vendor Ledger"/>
+                            </div>
+                        </group>
+                        <group string="Material Control">
+                            <label for="material_received"/>
+                            <div class="d-flex align-items-center">
+                                <field name="material_received" nolabel="1"/>
+                                <button name="action_open_material_moves" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Materials Received"/>
+                            </div>
+                            <label for="material_used"/>
+                            <div class="d-flex align-items-center">
+                                <field name="material_used" nolabel="1"/>
+                                <button name="action_open_material_used" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Materials Consumed"/>
+                            </div>
+                            <label for="material_on_hand"/>
+                            <div class="d-flex align-items-center">
+                                <field name="material_on_hand" decoration-warning="material_on_hand &gt; 0"
+                                       nolabel="1"/>
+                                <button name="action_open_materials" type="object" icon="fa-external-link"
+                                        class="btn-link p-0 ms-2" title="Materials in the Location"/>
+                            </div>
+                            <div colspan="2" class="text-muted small">
+                                Received = consumed + on hand in the location.
+                                Materials should not wait in stock: use them in work packages.
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Purchases" name="purchases">
+                            <field name="purchase_ids" readonly="1">
+                                <list decoration-muted="state == 'cancel'" decoration-info="state in ('draft', 'sent')">
+                                    <field name="name"/>
+                                    <button name="get_formview_action" type="object" icon="fa-external-link"
+                                            title="Open the Purchase"/>
+                                    <field name="partner_id"/>
+                                    <field name="partner_ref" optional="hide"/>
+                                    <field name="date_order" optional="show"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="amount_total" sum="Total"/>
+                                    <field name="construction_currency_id" column_invisible="1"/>
+                                    <field name="construction_paid_amount" sum="Total" optional="show"/>
+                                    <field name="construction_received_percent" widget="progressbar" string="Received"/>
+                                    <field name="state" widget="badge" decoration-success="state in ('purchase', 'done')"
+                                           decoration-info="state in ('draft', 'sent')"/>
+                                    <button name="button_confirm" type="object" string="Confirm" icon="fa-check"
+                                            invisible="state not in ('draft', 'sent')"/>
+                                    <button name="action_construction_receive" type="object" string="Receive"
+                                            icon="fa-truck"
+                                            invisible="state != 'purchase' or construction_received_percent &gt;= 99.99"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Work Packages" name="packages">
+                            <field name="production_ids" readonly="1">
+                                <list decoration-muted="state == 'cancel'" decoration-success="state == 'done'">
+                                    <field name="name"/>
+                                    <button name="get_formview_action" type="object" icon="fa-external-link"
+                                            title="Open the Package"/>
+                                    <field name="product_id" string="Work Package"/>
+                                    <field name="construction_category_id" optional="hide"/>
+                                    <field name="date_start" optional="show"/>
+                                    <field name="construction_currency_id" column_invisible="1"/>
+                                    <field name="construction_material_used" sum="Total"/>
+                                    <field name="construction_service_cost" sum="Total"/>
+                                    <field name="construction_total_cost" sum="Total" class="fw-bold"/>
+                                    <field name="construction_material_pending" sum="Total" optional="show"/>
+                                    <field name="construction_service_pending" sum="Total" optional="show"/>
+                                    <field name="construction_expected_cost" sum="Total" optional="show"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'done'"
+                                           decoration-info="state in ('draft', 'confirmed')"
+                                           decoration-warning="state in ('progress', 'to_close')"/>
+                                    <button name="action_construction_add_service" type="object" string="Add Service"
+                                            icon="fa-wrench" invisible="state in ('done', 'cancel')"/>
+                                    <button name="action_construction_add_material" type="object" string="Add Material"
+                                            icon="fa-plus" invisible="state in ('done', 'cancel')"/>
+                                    <button name="action_construction_finish" type="object" string="Finish"
+                                            icon="fa-flag-checkered" invisible="state in ('done', 'cancel')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Services" name="services">
+                            <field name="service_report_ids" readonly="1">
+                                <list decoration-warning="remaining_amount &gt; 0" decoration-danger="debt &gt; 0.01">
+                                    <field name="package_id" column_invisible="1"/>
+                                    <field name="unassigned" column_invisible="1"/>
+                                    <field name="package_name" decoration-warning="unassigned" decoration-bf="unassigned"/>
+                                    <button name="action_open_package" type="object" icon="fa-building-o"
+                                            title="Open the Package" invisible="not package_id"/>
+                                    <field name="partner_id"/>
+                                    <field name="product_id"/>
+                                    <field name="purchase_id" optional="show"/>
+                                    <button name="action_open_purchase" type="object" icon="fa-external-link"
+                                            title="Open the Purchase"/>
+                                    <field name="share" optional="hide"/>
+                                    <field name="qty_ordered" optional="show"/>
+                                    <field name="qty_done" optional="show"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="done_amount" sum="Total"/>
+                                    <field name="remaining_amount" sum="Total"/>
+                                    <field name="paid_amount" sum="Total" optional="show"/>
+                                    <field name="debt" sum="Total" optional="show"/>
+                                </list>
+                            </field>
+                            <div class="text-muted small">
+                                A service does not go to stock, so what is “left” of it is the work still to do:
+                                contract - done. Work done is entered with “Receive” on the project.
+                                A service that belongs to several packages is split by percentage with the
+                                <i class="fa fa-pie-chart"/> button on the purchase line. We owe = work done (taxes
+                                included) - paid.
+                            </div>
+                        </page>
+                        <page string="Payments" name="payments">
+                            <field name="payment_line_ids" readonly="1">
+                                <list decoration-danger="paid &lt; 0">
+                                    <field name="date"/>
+                                    <field name="doc_type" widget="badge"/>
+                                    <field name="document"/>
+                                    <button name="action_open_document" type="object" icon="fa-external-link"
+                                            title="Open the Document"
+                                            groups="account.group_account_invoice,account.group_account_readonly"/>
+                                    <field name="partner_id"/>
+                                    <field name="purchase_id" optional="show"/>
+                                    <field name="description" optional="show"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="paid" sum="Total"/>
+                                </list>
+                            </field>
+                            <div class="text-muted small">
+                                Payments are entered in Accounting (bank or cash) with this project in the
+                                “Construction Project” field. The tag can be changed later - the change is kept in the
+                                payment history.
+                            </div>
+                        </page>
+                        <page string="Materials" name="materials">
+                            <field name="material_quant_ids" readonly="1">
+                                <list>
+                                    <field name="location_id" optional="hide"/>
+                                    <field name="product_id"/>
+                                    <field name="quantity" sum="Total"/>
+                                    <field name="reserved_quantity" string="Reserved for Packages" optional="show"/>
+                                    <field name="product_uom_id"/>
+                                    <field name="in_date" string="Arrived On"/>
+                                    <button name="action_construction_history" type="object" icon="fa-history"
+                                            title="Move History"/>
+                                </list>
+                            </field>
+                            <div class="text-muted small">
+                                Materials in the project location. “Reserved for Packages” is the quantity set aside
+                                for work packages; the rest is free and can be given to any package with “Add Material”.
+                            </div>
+                        </page>
+                        <page string="Budget" name="budget">
+                            <field name="budget_line_ids" readonly="state in ('done', 'cancel')">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="category_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="actual" sum="Total"/>
+                                    <field name="remaining" sum="Total" decoration-danger="remaining &lt; 0"/>
+                                    <field name="percent" widget="progressbar"/>
+                                    <button name="action_open_direct_costs" type="object" icon="fa-wrench"
+                                            title="Services and equipment in the actual cost" invisible="not id"/>
+                                    <button name="action_open_package_costs" type="object" icon="fa-building-o"
+                                            title="Work packages in the actual cost" invisible="not id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="note">
+                            <field name="note" placeholder="More about the project..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_project_view_list" model="ir.ui.view">
+        <field name="name">construction.project.list</field>
+        <field name="model">construction.project</field>
+        <field name="arch" type="xml">
+            <list string="Construction Projects" decoration-muted="state in ('done', 'cancel')" sample="1">
+                <field name="name"/>
+                <field name="address" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="date_start" optional="show"/>
+                <field name="date_end" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="budget_total"/>
+                <field name="actual_total"/>
+                <field name="budget_percent" widget="progressbar"/>
+                <field name="debt_total" optional="show"/>
+                <field name="material_on_hand" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'progress'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_project_view_kanban" model="ir.ui.view">
+        <field name="name">construction.project.kanban</field>
+        <field name="model">construction.project</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="address" class="text-muted"/>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span class="text-muted">Budget</span>
+                            <field name="budget_total" widget="monetary"/>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Actual</span>
+                            <field name="actual_total" widget="monetary" class="fw-bold"/>
+                        </div>
+                        <field name="budget_percent" widget="progressbar" class="mt-1"/>
+                        <footer class="pt-2">
+                            <field name="state" widget="badge" decoration-info="state == 'draft'"
+                                   decoration-warning="state == 'progress'" decoration-success="state == 'done'"/>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="construction_project_view_search" model="ir.ui.view">
+        <field name="name">construction.project.search</field>
+        <field name="model">construction.project</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="address"/>
+                <field name="user_id"/>
+                <filter name="filter_active" string="Open" domain="[('state', 'in', ('draft', 'progress'))]"/>
+                <filter name="filter_done" string="Closed" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="filter_my" string="My Projects" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_user" string="Project Manager" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="construction_project_action" model="ir.actions.act_window">
+        <field name="name">Construction Projects</field>
+        <field name="res_model">construction.project</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first construction project</p>
+            <p>For example “Opening the Downtown Branch”: enter the budget by cost category, then link purchase
+               orders, work packages and payments to the project.</p>
+        </field>
+    </record>
+</odoo>
